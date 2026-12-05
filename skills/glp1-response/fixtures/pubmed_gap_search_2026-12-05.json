@@ -1,0 +1,323 @@
+{
+ "database": "PubMed (NCBI E-utilities esearch and efetch)",
+ "run_date": "2026-12-05",
+ "max_queries": 10,
+ "queries_run": 6,
+ "retmax": 20,
+ "policy": [
+  "Middle Eastern evidence is a retest inside the curated discovery paper that names the Middle Eastern group, or a PubMed record whose title or abstract names the variant (rsID or protein change; the gene alone does not count), a Middle Eastern or Gulf population term, a GLP-1 drug term and an outcome term. These rules are this skill's policy, not a published criterion.",
+  "Verdict: no evidence = no data in this population. Otherwise, conflicting if the variant's own evidence grade is CONFLICTING in the source or the retests disagree in direction. Otherwise one independent item = small single study, two or more = adequately studied. The verdict counts studies; it does not weigh their size or quality.",
+  "'No study found' means no qualifying record in a PubMed title/abstract search on the date shown. A study that names the variant only in its full text, or only by gene, would not be found.",
+  "At most 10 PubMed queries are sent in total (one per variant). Each query string and the date it was run are recorded."
+ ],
+ "searches": {
+  "rs10305420": {
+   "query": "(\"rs10305420\"[tiab] OR GLP1R[tiab] OR Pro7Leu[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 5,
+   "examined": [
+    "43027420",
+    "38172377",
+    "35598685",
+    "33421754",
+    "28744963"
+   ],
+   "complete": true,
+   "records": [
+    {
+     "pmid": "43027420",
+     "screen": {
+      "variant_named": false,
+      "population_term": false,
+      "glp1_term": true,
+      "outcome_term": true
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "38172377",
+     "screen": {
+      "variant_named": true,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false,
+     "related": true,
+     "doi": "10.1007/s12325-023-02761-1",
+     "title": "Glucagon-Like Peptide 1 (GLP-1) Receptor Variants and Glycemic Response to Liraglutide: A Pharmacogenetics Study in Iranian People with Type 2 Diabetes Mellitus.",
+     "quote": "CONCLUSION: GLP-1R rs10305420 polymorphism can explain some of the inter-individual differences in glycemic response to liraglutide in a population of Iranian people with T2DM.",
+     "variant_quote": null
+    },
+    {
+     "pmid": "35598685",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": false,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "33421754",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "28744963",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    }
+   ]
+  },
+  "rs1800437": {
+   "query": "(\"rs1800437\"[tiab] OR GIPR[tiab] OR Glu354Gln[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 1,
+   "examined": [
+    "28744963"
+   ],
+   "complete": true,
+   "records": [
+    {
+     "pmid": "28744963",
+     "screen": {
+      "variant_named": true,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false,
+     "related": true,
+     "doi": "10.1002/jgm.2973",
+     "title": "Association of incretin receptors genetic polymorphisms with type 2 diabetes mellitus in Egyptian patients.",
+     "quote": "Association of incretin receptors genetic polymorphisms with type 2 diabetes mellitus in Egyptian patients.",
+     "variant_quote": "The present study aimed to assess whether there is an association between GIPR rs2302382, GIPR rs1800437 and GLP-1R rs367543060 polymorphisms with T2DM or not and also to determine the effect of these polymorphisms on gastric inhibitory polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) levels."
+    }
+   ]
+  },
+  "rs11760106": {
+   "query": "(\"rs11760106\"[tiab] OR GLP1R[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 5,
+   "examined": [
+    "43027420",
+    "38172377",
+    "35598685",
+    "33421754",
+    "28744963"
+   ],
+   "complete": true,
+   "records": [
+    {
+     "pmid": "43027420",
+     "screen": {
+      "variant_named": false,
+      "population_term": false,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "38172377",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "35598685",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": false,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "33421754",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "28744963",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    }
+   ]
+  },
+  "rs9357296": {
+   "query": "(\"rs9357296\"[tiab] OR GLP1R[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 5,
+   "examined": [
+    "43027420",
+    "38172377",
+    "35598685",
+    "33421754",
+    "28744963"
+   ],
+   "complete": true,
+   "records": [
+    {
+     "pmid": "43027420",
+     "screen": {
+      "variant_named": false,
+      "population_term": false,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "38172377",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "35598685",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": false,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "33421754",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "28744963",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    }
+   ]
+  },
+  "rs6923761": {
+   "query": "(\"rs6923761\"[tiab] OR GLP1R[tiab] OR Gly168Ser[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 5,
+   "examined": [
+    "43027420",
+    "38172377",
+    "35598685",
+    "33421754",
+    "28744963"
+   ],
+   "complete": true,
+   "records": [
+    {
+     "pmid": "43027420",
+     "screen": {
+      "variant_named": false,
+      "population_term": false,
+      "glp1_term": true,
+      "outcome_term": true
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "38172377",
+     "screen": {
+      "variant_named": true,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": true
+     },
+     "qualifies": true,
+     "doi": "10.1007/s12325-023-02761-1",
+     "title": "Glucagon-Like Peptide 1 (GLP-1) Receptor Variants and Glycemic Response to Liraglutide: A Pharmacogenetics Study in Iranian People with Type 2 Diabetes Mellitus.",
+     "quote": "We aimed to examine the potential role of genetic variability of glucagon-like peptide 1 receptor (GLP-1R) on glycemic response to GLP-1 RAs in a population of Iranian people with type 2 diabetes mellitus (T2DM).",
+     "variant_quote": "No significant association was found between rs6923761 variant and HbA1c reduction."
+    },
+    {
+     "pmid": "35598685",
+     "screen": {
+      "variant_named": true,
+      "population_term": true,
+      "glp1_term": false,
+      "outcome_term": false
+     },
+     "qualifies": false,
+     "related": true,
+     "doi": "10.1016/j.gene.2022.146597",
+     "title": "GLP-1R polymorphism (rs1042044) and expression are associated with the risk of papillary thyroid cancer among the Egyptian population.",
+     "quote": "AIM: The goal of this study was to determine if there was an association between GLP-1R gene polymorphism and expression with the risk of papillary thyroid carcinoma (PTC) and its clinical characteristics among the Egyptian population.",
+     "variant_quote": "The polymorphisms rs1042044 and rs6923761 in the GLP-1R gene were determined using PCR -restriction fragment length polymorphism (PCR-RFLP)."
+    },
+    {
+     "pmid": "33421754",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    },
+    {
+     "pmid": "28744963",
+     "screen": {
+      "variant_named": false,
+      "population_term": true,
+      "glp1_term": true,
+      "outcome_term": false
+     },
+     "qualifies": false
+    }
+   ]
+  },
+  "rs140226575": {
+   "query": "(\"rs140226575\"[tiab] OR ARRB1[tiab] OR Thr370Met[tiab]) AND (Arab*[tiab] OR \"Middle East\"[tiab] OR \"Middle Eastern\"[tiab] OR Gulf[tiab] OR Saudi[tiab] OR Emirati[tiab] OR Qatari[tiab] OR Kuwaiti[tiab] OR Bahraini[tiab] OR Omani[tiab] OR Yemeni[tiab] OR Iraqi[tiab] OR Jordanian[tiab] OR Lebanese[tiab] OR Egyptian[tiab] OR Iranian[tiab]) AND (GLP-1[tiab] OR GLP1[tiab] OR semaglutide[tiab] OR tirzepatide[tiab] OR liraglutide[tiab] OR dulaglutide[tiab] OR exenatide[tiab] OR \"glucagon-like peptide\"[tiab])",
+   "run_date": "2026-12-05",
+   "count": 0,
+   "examined": [],
+   "complete": true,
+   "records": []
+  }
+ }
+}

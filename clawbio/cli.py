@@ -602,9 +602,12 @@ SKILLS = {
         "description": "GLP-1 response: per-person genetic contribution to weight loss, HbA1c response and nausea or vomiting on semaglutide or tirzepatide, each with a published-CI interval, evidence grade, ancestry from the genotype and a REPORT / RAW_ONLY / ABSTAIN transferability verdict; every source value is quoted verbatim or withheld",
         "allowed_extra_flags": {
             "--age", "--sex", "--bmi", "--diabetes", "--drug", "--self-reported-ancestry", "--min-proxy-r2", "--ld-provider",
-            "--verify-live",
+            "--verify-live", "--gap-map", "--population-analysis", "--gap-map-fixture",
         },
-        "allowed_extra_flags_without_values": {"--verify-live"},
+        "allowed_extra_flags_without_values": {"--verify-live", "--gap-map", "--population-analysis"},
+        "extra_path_flags": {"--gap-map-fixture"},
+        # --gap-map and --population-analysis run without a genome; the script itself asks for --input when neither is given
+        "no_input_required": True,
         "accepts_genotypes": False,  # needs a genotype FILE (23andMe, AncestryDNA or VCF), not a genotype dict
     },
     "clinpgx": {

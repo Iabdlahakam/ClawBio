@@ -25,8 +25,10 @@ for _p in (str(REPO_ROOT), str(SKILL_DIR)):
 
 import glp1_ancestry  # noqa: E402
 import glp1_fixtures  # noqa: E402
+import glp1_gapmap  # noqa: E402
 import glp1_genotype  # noqa: E402
 import glp1_ld  # noqa: E402
+import glp1_popgen  # noqa: E402
 import glp1_report  # noqa: E402
 import glp1_sources  # noqa: E402
 from clawbio.common.report import DISCLAIMER, skill_version  # noqa: E402
@@ -153,8 +155,13 @@ def _write_tables(out: Path, data: dict) -> list[Path]:
 
 def run(input_path: Path, output_dir: Path, *, person: Person | None = None, self_reported_ancestry: str | None = None,
         ld_provider="published", min_proxy_r2: float = 0.8, label: str | None = None, repro_args: list | None = None,
-        write_repro: bool = True, live_fetcher=None, verify_live: bool = False) -> dict:
-    """Run one genome. Returns the `data` dict that was written to result.json."""
+        write_repro: bool = True, live_fetcher=None, verify_live: bool = False, gap_map: bool = False,
+        population_analysis: bool = False, gap_fixture: Path | None = None, gap_fetcher=None) -> dict:
+    """Run one genome. Returns the `data` dict that was written to result.json.
+
+    gap_map / population_analysis add the evidence-gap table and the gnomAD population analysis as sections and files. They do
+    not depend on the genome, so the byte-identity properties below are unaffected.
+    """
     input_path, out = Path(input_path), Path(output_dir)
     person = person or Person()
     _prepare_output(out)
@@ -199,13 +206,15 @@ def run(input_path: Path, output_dir: Path, *, person: Person | None = None, sel
     }
     if live:
         data["live_verification"] = live
+    data.update(_extras(verified, gap_map, population_analysis, gap_fixture, verify_live, gap_fetcher))
     summary = {"verdicts": {k: data["outcomes"][k]["verdict"] for k in OUTCOMES}, "ancestry": anc.superpop,
                "ancestry_method": anc.method, "synthetic": bool(label)}
     envelope = {"skill": SKILL, "version": skill_version(__file__), "summary": summary, "data": data, "disclaimer": DISCLAIMER}
     write_text_lf_atomic(out / "result.json", json.dumps(envelope, indent=2, sort_keys=True, default=str) + "\n")
+    extra_files = _write_extras(out, data)
     blocks = glp1_report.build_blocks(data)
     write_text_lf_atomic(out / "report.md", glp1_report.render_markdown(blocks))
-    write_text_lf_atomic(out / "report.html", glp1_report.render_html(blocks))
+    write_text_lf_atomic(out / "report.html", glp1_report.render_html(blocks, assets_dir=out))
     qc = {"input_file": input_path.name, "input_sha256": _sha256(input_path), "format": parsed.fmt, "declared_build": parsed.declared_build,
           "build": vcalls.build, "positions_verified": vcalls.positions_verified, "build_conflict": vcalls.build_conflict,
           "n_calls_read": len(parsed.calls), "n_no_call": parsed.n_no_call, "notes": vcalls.notes,
@@ -215,14 +224,27 @@ def run(input_path: Path, output_dir: Path, *, person: Person | None = None, sel
     write_text_lf_atomic(out / "input_qc.json", json.dumps(qc, indent=2, sort_keys=True) + "\n")
     tables = _write_tables(out, data)
     if write_repro:
-        _write_repro(out, [out / "report.md", out / "report.html", out / "result.json", out / "input_qc.json", *tables],
-                     repro_args if repro_args is not None else _args_for(input_path, out, person, self_reported_ancestry, ld_provider, min_proxy_r2))
+        _write_repro(out, [out / "report.md", out / "report.html", out / "result.json", out / "input_qc.json", *tables, *extra_files],
+                     repro_args if repro_args is not None else _args_for(input_path, out, person, self_reported_ancestry, ld_provider, min_proxy_r2,
+                                                                         gap_map, population_analysis, gap_fixture))
     if live and live["gnomad_differences"]:
         raise glp1_fixtures.ProvenanceMismatch("gnomAD re-fetch disagrees with the pinned fixture: " + "; ".join(live["gnomad_differences"]))
     return data
 
 
-def _args_for(input_path: Path, out: Path, person: Person, anc: str | None, ld: str, r2: float) -> list:
+def _extra_flags(gap_map: bool, population_analysis: bool, gap_fixture: Path | None) -> list:
+    a: list = []
+    if gap_map:
+        a.append("--gap-map")
+    if gap_fixture is not None:
+        a += ["--gap-map-fixture", ReproPath(Path(gap_fixture), "auto")]
+    if population_analysis:
+        a.append("--population-analysis")
+    return a
+
+
+def _args_for(input_path: Path, out: Path, person: Person, anc: str | None, ld: str, r2: float, gap_map: bool = False,
+              population_analysis: bool = False, gap_fixture: Path | None = None) -> list:
     a: list = ["--input", ReproPath(input_path, "auto"), "--output", ReproPath(out, "output_dir")]
     for flag, val in (("--age", person.age), ("--sex", person.sex), ("--bmi", person.bmi), ("--drug", person.drug),
                       ("--self-reported-ancestry", anc)):
@@ -234,7 +256,58 @@ def _args_for(input_path: Path, out: Path, person: Person, anc: str | None, ld: 
         a += ["--ld-provider", ld]
     if r2 != 0.8:
         a += ["--min-proxy-r2", str(r2)]
-    return a
+    return a + _extra_flags(gap_map, population_analysis, gap_fixture)
+
+
+def _extras(verified: dict, gap_map: bool, population_analysis: bool, gap_fixture: Path | None, verify_live: bool, gap_fetcher) -> dict:
+    """The optional sections' data. Offline: the saved gnomAD fixture and the saved, dated PubMed search."""
+    extra: dict = {}
+    if not (gap_map or population_analysis):
+        return extra
+    gnomad = glp1_fixtures.load_gnomad()
+    if gap_map:
+        search = glp1_gapmap.load_search_fixture(gap_fixture)
+        gm = glp1_gapmap.build_gap_map(verified, gnomad, search)
+        if verify_live:
+            gm["live_verification"] = glp1_gapmap.verify_quotes_live(search, gap_fetcher or glp1_gapmap.pubmed_efetch)
+        extra["gap_map"] = gm
+    if population_analysis:
+        pa = glp1_popgen.analyse(verified, gnomad)
+        pa["figure"] = "figures/population_forest.png"
+        extra["population_analysis"] = pa
+    return extra
+
+
+def _write_extras(out: Path, data: dict) -> list[Path]:
+    files: list[Path] = []
+    if data.get("gap_map"):
+        glp1_gapmap.write_csv(data["gap_map"], out / "gap_map.csv")
+        files.append(out / "gap_map.csv")
+    if data.get("population_analysis"):
+        glp1_popgen.write_csv(data["population_analysis"], out / "population_analysis.csv")
+        glp1_popgen.forest_figure(data["population_analysis"], out / data["population_analysis"]["figure"])
+        files += [out / "population_analysis.csv", out / data["population_analysis"]["figure"]]
+    return files
+
+
+def run_standalone(out: Path, *, gap_map: bool, population_analysis: bool, gap_fixture: Path | None = None, verify_live: bool = False,
+                   gap_fetcher=None) -> dict:
+    """The two new outputs without a genome. With verify_live only the PubMed quotes are re-checked (sources and gnomAD need a genome run)."""
+    out = Path(out)
+    _prepare_output(out)
+    cur = glp1_sources.load_curation()
+    verified = glp1_sources.finalise(glp1_sources.verify_curation(cur, glp1_sources.load_source_texts(cur)))
+    data = _extras(verified, gap_map, population_analysis, gap_fixture, verify_live, gap_fetcher)
+    files = _write_extras(out, data)
+    blocks = glp1_report.standalone_blocks(data)
+    write_text_lf_atomic(out / "report.md", glp1_report.render_markdown(blocks))
+    write_text_lf_atomic(out / "report.html", glp1_report.render_html(blocks, assets_dir=out))
+    summary = {"gap_map": bool(gap_map), "population_analysis": bool(population_analysis), "genotype_analysed": False}
+    write_text_lf_atomic(out / "result.json", json.dumps({"skill": SKILL, "version": skill_version(__file__), "summary": summary, "data": data,
+                                                          "disclaimer": DISCLAIMER}, indent=2, sort_keys=True, default=str) + "\n")
+    _write_repro(out, [out / "report.md", out / "report.html", out / "result.json", *files],
+                 ["--output", ReproPath(out, "output_dir")] + _extra_flags(gap_map, population_analysis, gap_fixture))
+    return data
 
 
 def _write_repro(out: Path, files: list[Path], args: list) -> None:
@@ -309,6 +382,12 @@ def _build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--min-proxy-r2", type=float, default=0.8, help="r2 floor for using an LD proxy (default 0.8)")
     ap.add_argument("--ld-provider", choices=["published", "1000g"], default="published",
                     help="'1000g' chains to ld-1000g-region-compute (needs plink); otherwise published r2 only")
+    ap.add_argument("--gap-map", action="store_true",
+                    help="add the sourced evidence-gap table for Arab, Middle Eastern and Gulf populations (writes gap_map.csv); needs no genome")
+    ap.add_argument("--population-analysis", action="store_true",
+                    help="add effect-allele frequencies across gnomAD groups with ratios, 95% CIs and Hardy-Weinberg expectations "
+                         "(writes population_analysis.csv and figures/population_forest.png); needs no genome")
+    ap.add_argument("--gap-map-fixture", type=Path, help="a saved PubMed search fixture (default: the newest fixtures/pubmed_gap_search_*.json)")
     ap.add_argument("--verify-live", action="store_true",
                     help="re-fetch the source papers and gnomAD, re-resolve every quote, and fail if gnomAD disagrees with the pinned fixture (network)")
     return ap
@@ -317,18 +396,36 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     ap = _build_parser()
     args = ap.parse_args(argv)
+    extras = args.gap_map or args.population_analysis
     if args.demo:
+        if extras:
+            ap.error("--demo cannot be combined with --gap-map or --population-analysis")
         run_demo(args.output)
         print(f"Demo written to {args.output}")
         return 0
     if not args.input:
-        ap.error("--input is required unless --demo is given")
+        if not extras:
+            ap.error("--input is required unless --demo, --gap-map or --population-analysis is given")
+        try:
+            run_standalone(args.output, gap_map=args.gap_map, population_analysis=args.population_analysis, gap_fixture=args.gap_map_fixture,
+                           verify_live=args.verify_live)
+        except (ValueError, FileNotFoundError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        print(f"Wrote {args.output / 'report.md'}")
+        return 0
     person = Person(age=args.age, sex=args.sex, bmi=args.bmi, drug=args.drug,
                     diabetes={"yes": True, "no": False, "unknown": None}[args.diabetes])
     try:
         run(args.input, args.output, person=person, self_reported_ancestry=args.self_reported_ancestry, ld_provider=args.ld_provider,
-            min_proxy_r2=args.min_proxy_r2, verify_live=args.verify_live)
+            min_proxy_r2=args.min_proxy_r2, verify_live=args.verify_live, gap_map=args.gap_map,
+            population_analysis=args.population_analysis, gap_fixture=args.gap_map_fixture)
     except glp1_genotype.GenotypeFileError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except (ValueError, FileNotFoundError) as exc:           # a stale or missing search fixture; anything else keeps its traceback
+        if not extras:
+            raise
         print(f"error: {exc}", file=sys.stderr)
         return 2
     except glp1_fixtures.ProvenanceMismatch as exc:

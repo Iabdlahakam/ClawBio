@@ -247,3 +247,184 @@ def test_a_foreign_folder_with_a_result_json_is_still_not_clobbered(pipeline, tm
     src = write_23andme(tmp_path / "g.txt", PERSON)
     with pytest.raises(FileExistsError):
         pipeline.run(src, out, person=pipeline.Person(), self_reported_ancestry="EUR")
+
+
+# --- --gap-map and --population-analysis ------------------------------------------------------------------------------------------
+
+import csv as _csv
+
+
+@pytest.fixture
+def both(pipeline, tmp_path):
+    src = write_23andme(tmp_path / "g.txt", PERSON)
+    out = tmp_path / "both"
+    data = pipeline.run(src, out, person=pipeline.Person(age=52, sex="F", bmi=35.1, diabetes=True, drug="tirzepatide"),
+                        self_reported_ancestry="EUR", gap_map=True, population_analysis=True)
+    return data, out
+
+
+def test_the_flags_write_the_csvs_and_the_figure_and_put_both_in_result_json(both):
+    data, out = both
+    assert (out / "gap_map.csv").is_file() and (out / "population_analysis.csv").is_file()
+    assert (out / "figures" / "population_forest.png").read_bytes()[:4] == b"\x89PNG"
+    assert len(data["gap_map"]["rows"]) == 6 and data["population_analysis"]["figure"] == "figures/population_forest.png"
+    on_disk = json.loads((out / "result.json").read_text())["data"]
+    assert on_disk["gap_map"]["rows"][0]["rsid"] == "rs10305420" and on_disk["population_analysis"]["rows"]
+
+
+def test_without_the_flags_nothing_new_is_written_and_no_section_appears(pipeline, tmp_path):
+    src = write_23andme(tmp_path / "g.txt", PERSON)
+    pipeline.run(src, tmp_path / "plain", self_reported_ancestry="EUR")
+    out = tmp_path / "plain"
+    assert not (out / "gap_map.csv").exists() and not (out / "population_analysis.csv").exists() and not (out / "figures").exists()
+    assert "Evidence-gap map" not in (out / "report.md").read_text() and "gap_map" not in (out / "result.json").read_text()
+
+
+def test_both_sections_are_in_report_md_and_report_html(both):
+    _, out = both
+    md, html = (out / "report.md").read_text(), (out / "report.html").read_text()
+    for text in (md, html):
+        assert "Evidence-gap map" in text and "Population frequencies and Hardy-Weinberg expectations" in text
+        assert "Allele frequency is not clinical response" in text and "Hardy-Weinberg equilibrium" in text
+        assert "non-Middle-Eastern cohorts" in text
+    assert "![" in md and "(figures/population_forest.png)" in md
+    assert 'src="data:image/png;base64,' in html and "figures/population_forest.png" not in html      # the html is self-contained
+
+
+def test_the_report_carries_every_row_s_query_date_quote_and_link(both):
+    data, out = both
+    md = (out / "report.md").read_text()
+    for r in data["gap_map"]["rows"]:
+        assert r["pubmed"]["query"] in md and r["pubmed"]["run_date"] in md
+        assert r["verdict"] in md and r["gnomad_mid"]["link"] in md
+        for e in r["me_evidence"]:
+            assert e["quote"] in md and e["link"] in md
+    assert "Middle Eastern" in md and "PMID 38172377" in md
+
+
+def test_a_quote_used_for_two_claims_is_printed_once_with_both_attributions(both):
+    _, out = both
+    md = (out / "report.md").read_text()
+    section = md.split("### rs10305420 (GLP1R)")[1].split("### rs1800437")[0]
+    q = "We retested rs10305420 for association in each of five additional populations"
+    assert section.count(q) == 1
+    assert "discovery population" in section and "[curated_retest]" in section        # both reasons it is quoted are still stated
+
+
+def test_zero_counts_and_missing_intervals_are_spelled_out_not_shown_as_a_bare_zero(both):
+    _, out = both
+    md = (out / "report.md").read_text()
+    assert "no interval (zero allele count)" in md and "0 of 3,770" in md
+
+
+def test_the_sections_do_not_depend_on_the_genome_so_the_identity_properties_still_hold(pipeline, tmp_path):
+    outs = []
+    for name, build, flipped in (("a", 37, False), ("b", 38, True)):
+        src = write_23andme(tmp_path / f"{name}.txt", PERSON, build=build, flipped=flipped)
+        o = tmp_path / f"o_{name}"
+        pipeline.run(src, o, self_reported_ancestry="EUR", gap_map=True, population_analysis=True)
+        outs.append(o)
+    for f in ("result.json", "report.md", "report.html", "gap_map.csv", "population_analysis.csv", "figures/population_forest.png"):
+        assert read(outs[0], f) == read(outs[1], f), f
+
+
+def test_a_second_run_of_the_same_inputs_is_byte_identical(pipeline, tmp_path):
+    outs = []
+    for name in ("a", "b"):
+        src = write_23andme(tmp_path / f"{name}.txt", PERSON)
+        o = tmp_path / f"r_{name}"
+        pipeline.run(src, o, self_reported_ancestry="EUR", gap_map=True, population_analysis=True)
+        outs.append(o)
+    for f in ("report.md", "report.html", "gap_map.csv", "population_analysis.csv", "figures/population_forest.png"):
+        assert read(outs[0], f) == read(outs[1], f), f
+
+
+def test_csv_files_hold_what_the_report_shows(both):
+    data, out = both
+    gap = list(_csv.DictReader((out / "gap_map.csv").open(encoding="utf-8")))
+    assert [r["rsid"] for r in gap] == [r["rsid"] for r in data["gap_map"]["rows"]] and len(gap) == 6
+    pa = list(_csv.DictReader((out / "population_analysis.csv").open(encoding="utf-8")))
+    assert len(pa) == len(data["population_analysis"]["rows"])
+
+
+def test_the_bundle_replays_with_the_flags_and_checksums_cover_the_new_files(pipeline, tmp_path):
+    src = write_23andme(tmp_path / "g.txt", PERSON)
+    out = tmp_path / "rep"
+    pipeline.run(src, out, self_reported_ancestry="EUR", gap_map=True, population_analysis=True)
+    cmd = (out / "reproducibility" / "commands.sh").read_text()
+    assert "--gap-map" in cmd and "--population-analysis" in cmd
+    sums = (out / "reproducibility" / "checksums.sha256").read_text()
+    assert all(n in sums for n in ("gap_map.csv", "population_analysis.csv", "figures/population_forest.png"))
+    for f in ("report.md", "gap_map.csv", "figures/population_forest.png"):
+        (out / f).unlink()
+    env = dict(os.environ, CLAWBIO_ROOT=str(REPO_ROOT), PYTHON=sys.executable)
+    r = subprocess.run(["bash", str(out / "reproducibility" / "commands.sh")], capture_output=True, text=True, env=env, cwd=tmp_path)
+    assert r.returncode == 0, r.stdout[-400:] + r.stderr[-800:]
+    assert "OK: every output reproduced" in r.stdout
+
+
+def test_standalone_mode_needs_no_genome_and_writes_only_the_new_outputs(pipeline, tmp_path):
+    out = tmp_path / "solo"
+    assert pipeline.main(["--gap-map", "--population-analysis", "--output", str(out)]) == 0
+    assert (out / "gap_map.csv").is_file() and (out / "population_analysis.csv").is_file() and (out / "report.html").is_file()
+    assert not (out / "input_qc.json").exists()
+    md = (out / "report.md").read_text()
+    assert "Evidence-gap map" in md and "ClawBio is a research and educational tool" in md and "Nothing here is a treatment recommendation" in md
+    assert "Genetic estimates" not in md                                       # there is no genome, so no per-person section
+    env = dict(os.environ, CLAWBIO_ROOT=str(REPO_ROOT), PYTHON=sys.executable)
+    (out / "gap_map.csv").unlink()
+    r = subprocess.run(["bash", str(out / "reproducibility" / "commands.sh")], capture_output=True, text=True, env=env, cwd=tmp_path)
+    assert r.returncode == 0 and "OK: every output reproduced" in r.stdout, r.stdout[-300:] + r.stderr[-600:]
+
+
+def test_gap_map_alone_does_not_write_the_population_files(pipeline, tmp_path):
+    out = tmp_path / "gm"
+    assert pipeline.main(["--gap-map", "--output", str(out)]) == 0
+    assert (out / "gap_map.csv").is_file() and not (out / "population_analysis.csv").exists() and not (out / "figures").exists()
+
+
+def test_no_input_and_no_flag_is_still_an_error_and_demo_cannot_be_mixed_with_them(pipeline, tmp_path):
+    with pytest.raises(SystemExit):
+        pipeline.main(["--output", str(tmp_path / "x")])
+    with pytest.raises(SystemExit):
+        pipeline.main(["--demo", "--gap-map", "--output", str(tmp_path / "y")])
+
+
+def test_a_custom_search_fixture_can_be_given(pipeline, tmp_path, gapmap, verified):
+    fx = gapmap.run_searches(verified["variants"], lambda q: {"count": 0, "pmids": []}, lambda p: {}, "2030-01-01")
+    p = tmp_path / "fx.json"
+    p.write_text(json.dumps(fx))
+    out = tmp_path / "c"
+    assert pipeline.main(["--gap-map", "--gap-map-fixture", str(p), "--output", str(out)]) == 0
+    assert "2030-01-01" in (out / "gap_map.csv").read_text()
+
+
+def test_verify_live_rechecks_the_pubmed_quotes_without_a_search(pipeline, tmp_path, monkeypatch, gapmap, fixtures_mod):
+    """Fakes for every network call: the saved excerpt stands in for the upstream text, a rebuilt record for each PubMed hit."""
+    import urllib.request
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(AssertionError("a test reached the network")))
+    fx = gapmap.load_search_fixture()
+    texts = {}
+    for e in fx["searches"].values():                       # one PMID can be a hit for one variant and a near miss for another
+        for r in e["records"]:
+            if r["qualifies"] or r.get("related"):
+                t = texts.setdefault(r["pmid"], {"pmid": r["pmid"], "title": r["title"], "abstract": "", "doi": r["doi"]})
+                t["abstract"] += " " + " ".join(q for q in (r["quote"], r["variant_quote"]) if q)
+    sources = pipeline.glp1_sources
+    cur = sources.load_curation()
+    by_url = {m["fetch_url"]: (sources.SOURCES_DIR / m["file"]).read_bytes() for m in cur["sources"].values()}
+    monkeypatch.setattr(fixtures_mod, "refetch_and_compare", lambda *a, **k: [])
+    searched = []
+    monkeypatch.setattr(gapmap, "pubmed_esearch", lambda *a, **k: searched.append(a) or (_ for _ in ()).throw(AssertionError("searched")))
+    out = tmp_path / "live"
+    data = pipeline.run(write_23andme(tmp_path / "g.txt", PERSON), out, self_reported_ancestry="EUR", gap_map=True, verify_live=True,
+                        live_fetcher=lambda url: by_url[url], gap_fetcher=lambda pmids: {p: texts[p] for p in pmids if p in texts})
+    lv = data["gap_map"]["live_verification"]
+    assert lv["failed"] == [] and lv["checked"] >= 2 and not searched
+    assert "PubMed quotes re-checked" in (out / "report.md").read_text()
+    bad = dict(texts["38172377"], abstract="nothing relevant")
+    out2 = tmp_path / "live2"
+    data2 = pipeline.run(write_23andme(tmp_path / "g2.txt", PERSON), out2, self_reported_ancestry="EUR", gap_map=True, verify_live=True,
+                         live_fetcher=lambda url: by_url[url], gap_fetcher=lambda pmids: {p: (bad if p == "38172377" else texts[p]) for p in pmids if p in texts})
+    assert {f["pmid"] for f in data2["gap_map"]["live_verification"]["failed"]} == {"38172377"}
+    assert "did not re-resolve" in (out2 / "report.md").read_text()

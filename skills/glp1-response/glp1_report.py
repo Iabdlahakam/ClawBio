@@ -4,12 +4,14 @@ The report is built from the run's `data` dict only (the same dict written to re
 here, and nothing about the input file's name, path, build or strand appears (those live in input_qc.json), which is what makes
 the same individual's outputs byte-identical across builds and strands.
 
-Public surface: build_blocks, render_markdown, render_html
+Public surface: build_blocks, standalone_blocks, gap_map_blocks, population_blocks, render_markdown, render_html
 """
 
 from __future__ import annotations
 
+import base64
 import html
+from pathlib import Path
 
 from clawbio.common.report import DISCLAIMER
 from glp1_estimate import OUTCOMES
@@ -56,6 +58,121 @@ def _published(v: dict) -> str:
     unit = e["unit"]
     ci = f" (95% CI {_g(e['ci_low'])} to {_g(e['ci_high'])})" if e["ci_low"] is not None and e["ci_high"] is not None else " (no CI printed in the open text)"
     return f"{_g(e['value'], 3)} {unit}{ci}"
+
+
+def _pct(x: float) -> str:
+    return "0%" if x == 0 else (f"{x * 100:.4f}%" if x < 0.001 else f"{x * 100:.2f}%")
+
+
+def _sig(x: float) -> str:
+    return f"{x:.3g}"
+
+
+RATIO_NOTES = {"zero_allele_count": "no interval (zero allele count)", "frequency_of_one": "no interval (frequency of 1)",
+               "group_absent_from_gnomad_source": "group not in the gnomAD source", "reference_population_absent": "reference group absent"}
+
+
+def _ratio_text(r: dict) -> str:
+    if r["ratio_note"] == "reference":
+        return "reference"
+    if r["ratio_lo"] is not None:
+        return f"{_sig(r['ratio'])} ({_sig(r['ratio_lo'])} to {_sig(r['ratio_hi'])})"
+    lead = "undefined" if r["ratio"] is None else _sig(r["ratio"])
+    return f"{lead}; {RATIO_NOTES.get(r['ratio_note'], r['ratio_note'])}" if r["af"] is not None else RATIO_NOTES.get(r["ratio_note"], "n/a")
+
+
+def gap_map_blocks(gm: dict) -> list[tuple]:
+    B: list[tuple] = [("h", 2, "Evidence-gap map: Arab, Middle Eastern and Gulf populations"),
+                      ("p", "Where the evidence for each curated variant stands in Arab, Middle Eastern and Gulf populations. It maps where "
+                            "evidence exists; it says nothing about how any person will respond. "
+                            f"PubMed was searched on {gm['run_date']}: {gm['queries_used']} of the {gm['max_queries']} permitted queries were used."),
+                      ("ul", gm["policy"])]
+    rows = []
+    for r in gm["rows"]:
+        d, g = r["discovery"], r["gnomad_mid"]
+        n = f"n = {d['n']:,}" if d["n"] is not None else "n not printed in the open text read"
+        freq = "not in gnomAD" if not g else f"{_pct(g['effect_af'])} ({g['effect_ac']:,} of {g['an']:,} alleles; {g['source']})"
+        rows.append([f"{r['rsid']} ({r['gene']})", r["outcome"], f"{d['label']} ({n})", freq,
+                     f"yes ({len(r['me_evidence'])})" if r["arab_me_gulf_study_exists"] else "no", r["verdict"]])
+    B.append(("table", ["Variant", "Outcome", "Discovery population", "gnomAD Middle Eastern effect-allele frequency",
+                        "Middle Eastern study found", "Verdict"], rows))
+    for r in gm["rows"]:
+        d, g = r["discovery"], r["gnomad_mid"]
+        B.append(("h", 3, f"{r['rsid']} ({r['gene']}): {r['verdict']}"))
+        B.append(("p", f"Why: {r['verdict_reason']}."))
+        B.append(("p", r["pubmed"]["statement"]))
+        shown: dict[str, list[str]] = {}                       # one sentence can back several claims: print it once, say why each time
+
+        def cite(q, why):
+            if q:
+                shown.setdefault(q, []).append(why)
+        cite(d["n_quote"], f"discovery sample size, {d['source_url']}")
+        cite(d["quote"], f"discovery population, {d['source_url']}")
+        for e in r["me_evidence"]:
+            for q in (e["quote"], e.get("variant_quote")):
+                cite(q, f"{e['label']} [{e['kind']}], {e['link']}")
+        if r["conflict"]:
+            cite(r["conflict"]["quote"], f"conflicting earlier evidence, {r['conflict']['source_url']}")
+        for q, whys in shown.items():
+            B.append(("quote", q, "; ".join(dict.fromkeys(whys))))
+        if g:
+            B.append(("p", f"gnomAD record: {g['quote']} ({g['link']})"))
+        if r["related_not_counted"]:
+            B.append(("p", "Related records, shown and not counted:"))
+            for x in r["related_not_counted"]:
+                B.append(("p", f"PMID {x['pmid']} (lacks: {', '.join(x['missing'])}): {x['title']} {x['link']}"))
+                for q in (x["quote"], x["variant_quote"]):
+                    if q:
+                        B.append(("quote", q, f"PMID {x['pmid']}, {x['link']}"))
+    lv = gm.get("live_verification")
+    if lv:
+        if lv["failed"]:
+            B.append(("alert", "PubMed quotes that did not re-resolve on the live record (treat those rows with care): "
+                      + "; ".join(f"{f['rsid']} PMID {f['pmid']} ({f['reason']})" for f in lv["failed"])))
+        else:
+            B.append(("p", f"PubMed quotes re-checked: {lv['checked']} record(s) fetched and every quote re-resolved (a fetch, not a search query)."))
+    return B
+
+
+def population_blocks(pa: dict) -> list[tuple]:
+    B: list[tuple] = [("h", 2, "Population frequencies and Hardy-Weinberg expectations"),
+                      ("alert", "Allele frequency is not clinical response. These are population facts about how common each allele is, "
+                                "not how well anyone responds to a medicine."),
+                      ("h", 3, "Assumptions"), ("ul", pa["assumptions"]),
+                      ("p", f"{pa['dataset']}, {pa['reference_genome']}, fetched {pa['fetched']} (pinned fixture). Ratios are Middle Eastern ÷ the group named, "
+                            "with 95% confidence intervals; carriers and genotypes are Hardy-Weinberg expectations, not observed counts."),
+                      ("img", "Forest plot: effect-allele frequency ratio, Middle Eastern over each other group, with 95% CI, one panel per variant",
+                       pa["figure"])]
+    order = {"weight": 0, "hba1c": 1, "nausea": 2, "vomiting": 3}
+    for rsid in sorted(dict.fromkeys(r["rsid"] for r in pa["rows"]), key=lambda x: order[next(r["outcome_kind"] for r in pa["rows"] if r["rsid"] == x)]):
+        rows = [r for r in pa["rows"] if r["rsid"] == rsid]
+        B.append(("h", 3, f"{rsid} ({rows[0]['gene']}), effect allele {rows[0]['effect_allele']}: the allele is associated with {rows[0]['direction']}"))
+        out = []
+        for r in rows:
+            if r["af"] is None:
+                out.append([r["population_label"], "not in the gnomAD source", "n/a", "n/a", "n/a", "n/a"])
+                continue
+            h = r["hwe"]
+            out.append([r["population_label"],
+                        f"{_pct(r['af'])} [{_pct(r['af_lo'])} to {_pct(r['af_hi'])}] ({r['ac']:,} of {r['an']:,} alleles; {r['source']})",
+                        _ratio_text(r), _pct(h["carrier"]), f"{_pct(h['non_carrier'])} / {_pct(h['het'])} / {_pct(h['hom'])}",
+                        "n/a" if r["hom_observed"] is None else f"{r['hom_observed']:,} / {r['hom_expected']:,.{1 if r['hom_expected'] < 10 else 0}f}"])
+        B.append(("table", ["Group", "Effect-allele frequency [95% CI] (alleles counted)", "Middle Eastern ÷ group (95% CI)",
+                            "Expected carriers (HWE)", "Expected 0 / 1 / 2 copies (HWE)", "Homozygotes observed / expected"], out))
+    return B
+
+
+def standalone_blocks(data: dict) -> list[tuple]:
+    B: list[tuple] = [("h", 1, "GLP-1 response: evidence-gap map and population analysis (research use only)"),
+                      ("alert", NOT_A_RECOMMENDATION),
+                      ("p", "No genotype was analysed in this run. These sections describe the six curated variants and the populations "
+                            "around them, not any person.")]
+    if data.get("gap_map"):
+        B += gap_map_blocks(data["gap_map"])
+    if data.get("population_analysis"):
+        B += population_blocks(data["population_analysis"])
+    B += [("h", 2, "Disclaimer"), ("p", DISCLAIMER)]
+    return B
 
 
 def build_blocks(data: dict) -> list[tuple]:
@@ -179,6 +296,10 @@ def build_blocks(data: dict) -> list[tuple]:
         drift = ", ".join(f"{k}: {v}" for k, v in sorted(lv["drift"].items()))
         B.append(("p", f"Upstream text compared with the hash recorded when the excerpts were cut ({drift}). Every quote was re-resolved against the live text; any that did not "
                        f"resolve are listed under WITHHELD. gnomAD re-fetch differences from the pinned fixture: {len(lv['gnomad_differences'])}."))
+    if data.get("gap_map"):
+        B += gap_map_blocks(data["gap_map"])
+    if data.get("population_analysis"):
+        B += population_blocks(data["population_analysis"])
     B.append(("h", 2, "Disclaimer"))
     B.append(("p", DISCLAIMER))
     B.append(("p", "Per-file details (build, strand, file hash) are in input_qc.json."))
@@ -199,6 +320,8 @@ def render_markdown(blocks: list[tuple]) -> str:
             out.append("\n".join(f"- {x}" for x in b[1]))
         elif t == "quote":
             out.append(f"> “{b[1]}”\n> — {b[2]}")
+        elif t == "img":
+            out.append(f"![{b[1]}]({b[2]})")
         elif t == "table":
             head, rows = b[1], b[2]
             esc = lambda s: str(s).replace("|", "\\|")
@@ -212,7 +335,12 @@ _CSS = ("body{font:15px/1.5 system-ui,sans-serif;max-width:1000px;margin:2rem au
         ".alert{padding:.6rem .9rem;margin:.8rem 0;border:2px solid #9a6700;background:#fff8c5;font-weight:600}h1{font-size:1.5rem}")
 
 
-def render_html(blocks: list[tuple]) -> str:
+def _data_uri(path: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def render_html(blocks: list[tuple], assets_dir: Path | None = None) -> str:
+    """With assets_dir, an image block is embedded as a data URI so the page is self-contained; without it, it is a relative link."""
     e = html.escape
     out = ["<!DOCTYPE html>", '<html lang="en"><head><meta charset="utf-8">',
            "<title>GLP-1 response: genetic estimate (research use only)</title>", f"<style>{_CSS}</style></head><body>"]
@@ -228,6 +356,9 @@ def render_html(blocks: list[tuple]) -> str:
             out.append("<ul>" + "".join(f"<li>{e(x)}</li>" for x in b[1]) + "</ul>")
         elif t == "quote":
             out.append(f"<blockquote>“{e(b[1])}”<br><small>— {e(b[2])}</small></blockquote>")
+        elif t == "img":
+            src = _data_uri(Path(assets_dir) / b[2]) if assets_dir is not None and (Path(assets_dir) / b[2]).is_file() else b[2]
+            out.append(f'<p><img alt="{e(b[1])}" src="{src}" style="max-width:100%"></p>')
         elif t == "table":
             out.append("<table><thead><tr>" + "".join(f"<th>{e(h)}</th>" for h in b[1]) + "</tr></thead><tbody>"
                        + "".join("<tr>" + "".join(f"<td>{e(str(c))}</td>" for c in r) + "</tr>" for r in b[2]) + "</tbody></table>")

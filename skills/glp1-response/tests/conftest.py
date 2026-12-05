@@ -62,3 +62,13 @@ def report_mod(estimate):
 @pytest.fixture(scope="session")
 def pipeline(sources, genotype, gate, estimate, ancestry, ld, fixtures_mod, report_mod):
     return load("glp1_response")
+
+
+@pytest.fixture(scope="session")
+def popgen(sources, fixtures_mod):
+    return load("glp1_popgen")
+
+
+@pytest.fixture(scope="session")
+def gapmap(sources, fixtures_mod, popgen):
+    return load("glp1_gapmap")

@@ -82,6 +82,7 @@ You are **GLP-1 Response**, a specialised ClawBio agent for the pharmacogenomics
 - "genetic risk of nausea or vomiting on a GLP-1 drug"
 - "analyse my 23andMe / AncestryDNA / VCF for GLP-1 response"
 - "pharmacogenomics of weight-loss injections"
+- "evidence gap for GLP-1 genetics in Arab, Middle Eastern or Gulf populations", "how common is GLP1R rs10305420 in Middle Eastern people"
 
 **Do NOT fire when:**
 - The user wants a drug choice, dose or "should I take it": this skill never recommends treatment. Say so and stop.
@@ -104,6 +105,8 @@ You are **GLP-1 Response**, a specialised ClawBio agent for the pharmacogenomics
 5. **Uncertainty**: published CIs scaled by dosage and combined; no CI printed means no interval and no number.
 6. **LD proxies**: a missing variant is reported with tag SNP and r2; used only when allele phase is known.
 7. **Equity context**: gnomAD v4 frequencies for every ancestry group including Middle Eastern, from a dated fixture.
+8. **Evidence-gap map** (`--gap-map`): one sourced row per variant for Arab, Middle Eastern and Gulf populations: discovery population and n, whether a study exists, gnomAD Middle Eastern frequency, one of four verdicts. `gap_map.csv`.
+9. **Population analysis** (`--population-analysis`): effect-allele frequency ratios (Middle Eastern vs every other gnomAD group) with 95% CIs and Hardy-Weinberg carrier and genotype expectations, assumptions stated. `population_analysis.csv` and a forest-style figure.
 
 ## Scope
 
@@ -127,6 +130,7 @@ Optional: `--age`, `--sex F|M`, `--bmi`, `--diabetes yes|no|unknown`, `--drug se
 4. **Gate** (prescriptive): per variant, compare ancestry with the discovery population and the source's own retests.
 5. **Estimate** (prescriptive): dosage x published per-allele effect, interval from the published CI; missing variants go through the proxy search.
 6. **Report**: `report.md`, `report.html`, `result.json`, `input_qc.json`, `tables/`, `reproducibility/`. Open the report, explain it, and say what was refused and why.
+7. **Optional sections** (`--gap-map`, `--population-analysis`, prescriptive): independent of the genome, so they can be added to a run or run alone with no input file. They read the dated gnomAD fixture and the dated PubMed search fixture and need no network.
 
 **Freedom level:** steps 1 to 5 are exact; the agent may only explain step 6, never change a verdict, interval or reason.
 
@@ -139,6 +143,10 @@ uv run python clawbio.py run glp1-response --input genome.txt --output out \
 uv run python clawbio.py run glp1-response --demo --output /tmp/glp1_demo
 uv run python skills/glp1-response/glp1_response.py --input genome.txt --output out --verify-live   # network
 uv run python skills/glp1-response/glp1_fixtures.py --check-live                                     # gnomAD vs pinned fixture
+
+# Equity outputs: add to a genome run, or run alone (no --input needed)
+uv run python clawbio.py run glp1 --gap-map --population-analysis --output out_equity
+uv run python skills/glp1-response/glp1_gapmap.py --search-pubmed                                     # maintainer: network, at most 10 queries, writes a NEW dated fixture
 ```
 
 ## Demo
@@ -167,6 +175,13 @@ uv run python skills/glp1-response/glp1_fixtures.py --check-live                
 - Proxy: used only if r2 >= 0.8 (`--min-proxy-r2`), allele phase is known, and the tag call resolves; the interval then covers dosage - 1 to dosage + 1.
 - An inferred ancestry below posterior 0.9 (or confidence low) is ABSTAIN.
 - The weight CI is in kg; the %BMI effect (-0.641) has no printed CI and is shown only as context.
+
+**Evidence-gap map** (policy of this skill, not a published criterion; the same text is printed in the report):
+- Middle Eastern evidence is (a) a retest inside the discovery paper that names the Middle Eastern group, or (b) a PubMed record whose title or abstract names the variant (rsID or protein change; the gene alone does not count), a Middle Eastern or Gulf population term, a GLP-1 drug term and an outcome term. A record that names the variant and a Middle Eastern population but lacks another facet is listed as *related, not counted*.
+- Verdict: nothing found = `no data in this population`; else `conflicting` if the variant's own grade is CONFLICTING or retests disagree in direction; else one item = `small single study`; two or more = `adequately studied`. It counts studies and does not weigh size or quality; PubMed items carry no extracted direction.
+- One PubMed query per variant (six of the permitted ten). "No study found" records the exact query and the date; the search is saved as `fixtures/pubmed_gap_search_<date>.json` and reports read it offline. `--verify-live` re-fetches the hit records (a fetch, not a query) and re-resolves each quote.
+
+**Population analysis**: effect-allele frequency from gnomAD v4 (exome or genome, whichever has the larger allele number for that group, never summed); Wilson 95% interval; ratio Middle Eastern ÷ group by the Katz log method (no interval for a zero count or a frequency of 1); Hardy-Weinberg expectations (1-p)^2, 2p(1-p), p^2 and carriers 1-(1-p)^2, with the observed homozygote count beside the expected. Stated in the output: HWE, allele frequency is not clinical response, effect sizes come from non-Middle-Eastern cohorts (derived from the curation), gnomAD "Middle Eastern" is a label and not a claim about Arab or Gulf populations.
 
 **Strand rule**: try forward and opposite strand; a hypothesis is valid only if every called allele is one of the two reference alleles. Both valid (A/T, C/G sites): accept only if the dosage is identical (a heterozygote), else `ambiguous_strand`.
 
@@ -198,6 +213,9 @@ output_directory/
 ├── result.json                    # structured findings; no input name, path, build or strand
 ├── input_qc.json                  # (single-genome runs) file name, SHA-256, build, strand, refusals
 ├── tables/                        # (single-genome runs) variant_calls, outcomes, population_frequencies (.tsv)
+├── gap_map.csv                    # (--gap-map, optional) one sourced row per variant; every claim has a link and a verbatim quote
+├── population_analysis.csv        # (--population-analysis, optional) frequencies, ratios with 95% CI, Hardy-Weinberg expectations
+├── figures/population_forest.png  # (--population-analysis, optional) forest-style figure, one panel per variant
 ├── synthetic_all_six/             # (--demo) each holds report.md, report.html, result.json, input_qc.json, tables/
 ├── synthetic_missing_rs10305420/  # (--demo)
 ├── george_church/                 # (--demo)
@@ -210,6 +228,7 @@ output_directory/
 ## Dependencies
 
 **Required**: Python 3.12+ standard library, plus the repo's `clawbio.common` and the chained skill `ancestry-risk-profiler`.
+`matplotlib` (core repo dependency) for the forest figure.
 **Optional**: `plink` 1.9 and `pysam` for `--ld-provider 1000g` (chains to `ld-1000g-region-compute`; reports r2 only).
 
 ## Gotchas
@@ -220,6 +239,10 @@ output_directory/
 - **The model will want to read C/G or A/T genotypes at face value.** Do not. rs1800437 is G/C: a homozygous call cannot be oriented and is refused. A heterozygous call is strand-invariant and is accepted.
 - **The model will want to quote the gnomAD frequency as the chance the drug works.** Do not. It is a population fact, labelled as such in the report.
 - **The model will want to add age, sex or BMI into the number.** Do not. The sources print no model to do it with. They are shown beside the estimate and quoted as the larger predictors.
+- **The model will want to say "no study exists" for a Middle Eastern population.** Do not. Say "no qualifying record was found in a PubMed title/abstract search run on <date> with <query>". A study that names the variant only in its full text, or only by gene, is invisible to that search, and the table says so.
+- **The model will want to read a gnomAD frequency, a carrier proportion or a frequency ratio as a response rate.** Do not. They say how common an allele is. The effect sizes come from non-Middle-Eastern cohorts; nothing here measures the effect in a Middle Eastern cohort.
+- **The model will want to treat "adequately studied" as "enough evidence to act on".** Do not. The verdict counts studies (two or more); it does not weigh their size, quality or direction, and PubMed items carry no extracted direction. Read the quotes. Likewise `related, not counted` records (for example an Iranian liraglutide study that genotyped rs10305420 for HbA1c, not weight) are shown because they matter, not because they count.
+- **The model will want to print a ratio of 0 as "absent from Middle Eastern people".** Do not. A zero count has no interval and the report says so; rs140226575 has 0 of 3,770 Middle Eastern alleles in gnomAD v4 exomes, which is a count, not a proof of absence.
 - **The Church file is build 36.** Positions are not verified (no build-36 coordinates are curated); variants are matched by rsid and `input_qc.json` says so.
 
 ## Safety
@@ -228,7 +251,8 @@ output_directory/
 - **Disclaimer**: every report carries the ClawBio medical disclaimer: *ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.*
 - **Not a treatment recommendation**: nothing here says whether to start, continue, change or stop a medicine.
 - **Source licences**: the repo is MIT and the papers are not (Nature 2026 is CC BY-NC-ND 4.0), so `curation/sources/` holds only the sentences that back a curated value, each file carrying the DOI, PMC or PubMed id, retrieval date and licence line (see `curation/sources/NOTICE.md`). No paper or abstract is redistributed whole.
-- **No hallucinated science**: a value that cannot be found verbatim in its saved source is withheld.
+- **No hallucinated science**: a value that cannot be found verbatim in its saved source is withheld. A PubMed hit keeps only its title, DOI and the verbatim sentences quoted; abstracts are not redistributed.
+- **PubMed queries carry no personal data**: only rsIDs, gene names and fixed population, drug and outcome terms. At most 10 are ever sent, by the maintainer command, never by an ordinary run.
 
 ## Agent Boundary
 
@@ -246,6 +270,7 @@ The agent dispatches and explains; the skill executes. The agent must NOT change
 
 - **Review**: when a source is updated or a new GLP-1 GWAS appears; at least every 6 months.
 - **Staleness signals**: `--verify-live` reports `sha256_changed` (the live text differs from the upstream hash recorded when the excerpt was cut) or withheld quotes; `glp1_fixtures.py --check-live` disagrees with the fixture.
+- **Refreshing the PubMed search**: `glp1_gapmap.py --search-pubmed` writes a new dated fixture (it never overwrites one); review the diff, read the new hits, and re-run the tests. A changed query or variant set makes the reports refuse the old fixture.
 - **Refreshing sources**: re-cut an excerpt with `glp1_sources.build_excerpt` from a fresh fetch; it refuses if any quote is missing. **Refreshing gnomAD**: fetch a fixture to a new dated file and review the diff by hand; the pinned file is never overwritten.
 - **Deprecate** when a maintained, source-verified GLP-1 pharmacogenomics skill supersedes it.
 
