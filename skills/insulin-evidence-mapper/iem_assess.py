@@ -24,19 +24,21 @@ READY = "READY_TO_ANALYZE"
 MISSING = "MISSING_INFORMATION"
 DIFFERENT = "DIFFERENT_QUESTION"
 
-VARIABLES = ("bmi", "triglycerides", "hdl_cholesterol", "clamp_outcome")
+# Every variable this module can read. Which of them an analysis needs comes from indices.json (iem_indices),
+# plus the reference outcome: the clamp outcome, or FSIVGTT Si for the secondary reference.
+VARIABLES = ("bmi", "triglycerides", "hdl_cholesterol", "fasting_glucose", "fasting_insulin",
+             "clamp_outcome", "fsivgtt_si")
 LABELS = {"bmi": "BMI", "triglycerides": "triglycerides", "hdl_cholesterol": "HDL cholesterol",
-          "clamp_outcome": "clamp outcome"}
-
-ANALYSES = {
-    "spise-vs-clamp": "SPISE versus measured clamp insulin sensitivity",
-    "clamp-outcome-vs-expression": "Clamp outcome versus molecular profile (same participants)",
-}
+          "fasting_glucose": "fasting glucose", "fasting_insulin": "fasting insulin",
+          "clamp_outcome": "clamp outcome", "fsivgtt_si": "FSIVGTT Si (not a clamp outcome)"}
+REFERENCE_OUTCOME = {"clamp": "clamp_outcome", "fsivgtt": "fsivgtt_si"}
+_NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 # --------------------------------------------------------------------------- key classification
 _RULES: list[tuple[str, re.Pattern]] = [
     ("subject_id", re.compile(r"^(subject|patient|participant|donor|individual|person|volunteer|case)"
                               r"( id| identifier| number| no| code| name)?$")),
+    ("fsivgtt_si", re.compile(r"^si$|\bsi\b|fsivgtt|minimal model")),
     ("other_is_index", re.compile(r"\bhoma\b|homa ?ir|quicki|matsuda|\bisi\b|insulin sensitivity index|adipo ?ir|"
                                   r"stumvoll|gutt|avignon|belfiore|\bspise\b|cederholm")),
     ("timepoint_or_condition", re.compile(r"clamp status|time ?point|\bvisit\b|\btreatment\b|\bagent\b|\bgroup\b|"
@@ -46,6 +48,9 @@ _RULES: list[tuple[str, re.Pattern]] = [
     ("bmi", re.compile(r"^bmi\b|body mass index")),
     ("triglycerides", re.compile(r"triglycerid|triacylglycerol|\btgs?\b")),
     ("hdl_cholesterol", re.compile(r"(?<!non )(?<!non-)\bhdl\b")),
+    ("fasting_glucose", re.compile(r"^(?:fasting |fpg |plasma |serum |blood )*glucose$|\bfpg\b|\bfbg\b|"
+                                   r"fasting (?:plasma |blood |serum )?glucose")),
+    ("fasting_insulin", re.compile(r"^(?:fasting |plasma |serum )*insulin$|\bfasting (?:plasma |serum )?insulin\b|\bi0\b")),
     ("diagnosis_label", re.compile(r"insulin resist|insulin sensitiv|\bir\b|diabet|\bt2d|disease|diagnos|"
                                    r"glucose tolerance|\bngt\b|metabolic syndrome|obes|health status|phenotype")),
 ]
@@ -81,6 +86,8 @@ _UNIT_SETS = {
     "bmi": {"kg/m2"},
     "triglycerides": {"mg/dl", "mmol/l"},
     "hdl_cholesterol": {"mg/dl", "mmol/l"},
+    "fasting_glucose": {"mg/dl", "mmol/l"},
+    "fasting_insulin": {"uu/ml", "uiu/ml", "miu/l", "mu/l", "pmol/l"},
 }
 
 
@@ -117,9 +124,14 @@ def parse_measurement(canonical: str, key: str, raw: str) -> dict:
     if rest:
         unit, src = _norm_unit(rest), "value"
     else:
-        km = re.search(r"\(([^)]*)\)", key)
-        if km and _UNITLIKE.match(km.group(1).strip()):
-            unit, src = _norm_unit(km.group(1)), "key"
+        if canonical == "fsivgtt_si":  # Si units nest brackets: "Si (10-4 min-1/(uU/ml))"
+            km = re.search(r"\((.*)\)", key)
+            if km and "min" in km.group(1).lower():
+                unit, src = _norm_unit(km.group(1)), "key"
+        else:
+            km = re.search(r"\(([^)]*)\)", key)
+            if km and _UNITLIKE.match(km.group(1).strip()):
+                unit, src = _norm_unit(km.group(1)), "key"
     if unit is None and canonical == "bmi":
         unit, src = "kg/m2", "implicit"  # BMI is defined as kg/m2
     res["unit"], res["unit_source"] = unit, src
@@ -127,6 +139,8 @@ def parse_measurement(canonical: str, key: str, raw: str) -> dict:
         res["status"] = "unit_missing"
     elif canonical == "clamp_outcome":
         res["status"] = "ok" if "/min" in unit else "unit_unrecognised"
+    elif canonical == "fsivgtt_si":
+        res["status"] = "ok" if "min" in unit else "unit_unrecognised"
     elif unit in _UNIT_SETS.get(canonical, {unit}):
         res["status"] = "ok"
     else:
