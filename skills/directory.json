@@ -1475,6 +1475,31 @@
       ]
     },
     {
+      "name": "insulin-index-review",
+      "slug": "insulin-index-review",
+      "license": "MIT",
+      "description": "Review surrogate insulin-sensitivity indices (HOMA-IR, QUICKI, Matsuda, SPISE, TyG, TyG-BMI, METS-IR, TG/HDL, Stumvoll, Gutt, OGIS, Avignon) and omics markers against the hyperinsulinemic-euglycemic clamp, with a source link and verbatim quote for every value.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "insulin sensitivity index validation",
+        "surrogate index versus clamp",
+        "HOMA-IR QUICKI Matsuda SPISE formula",
+        "TyG METS-IR clamp validation",
+        "proteomic metabolomic lipidomic insulin sensitivity marker",
+        "which index approximates the euglycemic clamp"
+      ],
+      "tags": [
+        "insulin-sensitivity",
+        "insulin-resistance",
+        "euglycemic-clamp",
+        "surrogate-index",
+        "proteomics",
+        "metabolomics",
+        "lipidomics",
+        "pubmed"
+      ]
+    },
+    {
       "name": "just-prs-mcp",
       "slug": "just-prs-mcp",
       "license": "MIT",

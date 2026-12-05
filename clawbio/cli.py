@@ -567,6 +567,14 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,
     },
+    "insulin-index": {
+        "script": SKILLS_DIR / "insulin-index-review" / "insulin_index_review.py",
+        "demo_args": ["--demo"],
+        "description": "Insulin-sensitivity index review: surrogate indices and omics markers against the euglycemic clamp, with a source link and verbatim quote for every value",
+        "allowed_extra_flags": {"--query", "--max-papers", "--curation"},
+        "no_input_required": True,
+        "accepts_genotypes": False,
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],
