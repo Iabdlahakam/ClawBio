@@ -46,6 +46,7 @@ imb_pipeline = _load_sibling("imb_pipeline")
 imb_export = _load_sibling("imb_export")
 imb_report = _load_sibling("imb_report")
 imb_tripod = _load_sibling("imb_tripod")
+imb_equity = _load_sibling("imb_equity")
 
 from clawbio.common.checksums import sha256_file  # noqa: E402
 from clawbio.common.report import DISCLAIMER, skill_version, write_result_json  # noqa: E402
@@ -182,13 +183,23 @@ def main(argv: list[str] | None = None) -> None:
             outcome_unit=ds.m_unit, insulin_pmol_per_uU=args.insulin_pmol_per_uU, created_by=f"{SKILL_NAME} {SKILL_VERSION}")
     imb_report.write_tables(out, ds, analysis, exports)
     imb_report.write_figures(out, ds, analysis)
+    try:
+        equity = imb_equity.equity_check(ds, analysis, n_boot=args.bootstrap, seed=args.seed)
+    except ValueError as exc:
+        print(f"Error: equity check: {exc}", file=sys.stderr)
+        sys.exit(2)
+    if equity is None:
+        _say("[equity] the dictionary has neither SEX nor a population column; no equity check")
+    else:
+        imb_report.write_equity_table(out, equity)
+        imb_report.write_equity_figure(out, equity)
 
     synthetic = bool(args.demo or truth is not None)
     tctx = {"synthetic": synthetic, "n_participants": len(ds.frame), "n_events": analysis.ir["n_events"],
             "tiers": list(analysis.tiers), "has_groups": ds.groups is not None, "outer_folds": args.outer_folds,
             "inner_folds": args.inner_folds, "n_boot": args.bootstrap, "ir_rule": analysis.ir["rule"],
             "skipped_indices": len(analysis.comparators.skipped), "comparators": len(analysis.comparators.computed),
-            "methods": list(imb_pipeline.METHOD_ORDER)}
+            "methods": list(imb_pipeline.METHOD_ORDER), "equity": equity is not None}
     rows = imb_tripod.checklist(tctx)
     (out / "tripod_ai_checklist.md").write_text(imb_tripod.render_markdown(rows, tctx), encoding="utf-8")
     counts = {s: sum(1 for r in rows if r["status"] == s) for s in imb_tripod.STATUSES}
@@ -210,7 +221,7 @@ def main(argv: list[str] | None = None) -> None:
         "ds": ds, "analysis": analysis, "exports": exports, "synthetic": synthetic, "input_name": args.input.name,
         "dictionary_name": args.dictionary.name, "indices_name": args.indices.name,
         "indices_schema": indices.get("schema", ""), "insulin_pmol_per_uU": args.insulin_pmol_per_uU,
-        "has_groups": ds.groups is not None, "recovery_summary": recovery_summary, "tripod_counts": tripod_counts})
+        "has_groups": ds.groups is not None, "equity": equity, "recovery_summary": recovery_summary, "tripod_counts": tripod_counts})
 
     best = {}
     for t, tr in analysis.tiers.items():
@@ -226,6 +237,7 @@ def main(argv: list[str] | None = None) -> None:
                         "n_tiers": len(analysis.tiers), "tiers": [f"T{t}" for t in analysis.tiers],
                         "n_comparators": len(analysis.comparators.computed),
                         "n_skipped_indices": len(analysis.comparators.skipped),
+                        "n_equity_flags": len(equity["flags"]) if equity else None,
                         "best_spearman": {k: v["spearman"]["estimate"] for k, v in best.items()},
                         "synthetic": synthetic}),
         data=_clean({"input_name": args.input.name, "dictionary_name": args.dictionary.name,
@@ -233,6 +245,8 @@ def main(argv: list[str] | None = None) -> None:
                      "tiers_skipped": analysis.tiers_skipped, "skipped_indices": analysis.comparators.skipped,
                      "computed_indices": [{k: c[k] for k in ("id", "name", "tier", "expression", "assumed_units")}
                                           for c in analysis.comparators.computed],
+                     "equity": ({k: v for k, v in equity.items() if k != "rows"} | {"n_rows": len(equity["rows"]), "table": "tables/equity.csv"}
+                            if equity else None),
                      "planted_recovery": recovery, "synthetic_planted": truth is not None,
                      "settings": analysis.settings, "m_unit": ds.m_unit, "data_quality": ds.quality,
                      "tripod_ai": counts,

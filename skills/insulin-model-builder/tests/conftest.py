@@ -77,4 +77,4 @@ def tripod():
 def demo_files(tmp_path_factory, synth):
     """The synthetic demo dataset written once: (csv, dictionary, truth_json)."""
     d = tmp_path_factory.mktemp("synth")
-    return synth.write_demo_files(d, n=500, seed=7)
+    return synth.write_demo_files(d, n=500, seed=10)

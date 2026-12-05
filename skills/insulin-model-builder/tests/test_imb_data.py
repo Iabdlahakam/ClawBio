@@ -152,3 +152,40 @@ def test_ids_default_to_row_numbers_and_input_is_not_modified(tmp_path, data_mod
     ds = data_mod.load_dataset(csv, dic)
     assert list(ds.frame.index[:3]) == ["1", "2", "3"] or list(ds.frame.index[:3]) == ["0", "1", "2"]
     assert Path(csv).read_bytes() == before
+
+
+# ---- population (equity stratifier) ------------------------------------------------------------------------------
+
+def _pop_rows(n=6):
+    return [dict(r, ancestry=("pop_A" if i < 4 else "pop_B") if i != 5 else "") for i, r in enumerate(_rows(n))]
+
+
+@pytest.mark.parametrize("alias", ["population", "ancestry", "Ethnicity", "COUNTRY"])
+def test_population_column_is_kept_as_a_label_and_never_becomes_a_feature(tmp_path, data_mod, alias):
+    csv, dic = _write(tmp_path, _pop_rows(), DICT + [{"column": "ancestry", "variable": alias, "unit": "category"}])
+    ds = data_mod.load_dataset(csv, dic)
+    assert list(ds.population.iloc[:4]) == ["pop_A"] * 4 and list(ds.population.index) == list(ds.frame.index)
+    assert pd.isna(ds.population.iloc[5])                              # a blank label is "not recorded", not a group
+    assert "population" not in ds.variables and "ancestry" not in ds.frame.columns
+    assert all(c in ds.variables or c == "M" for c in ds.frame.columns)
+
+
+def test_no_population_column_means_no_population(tmp_path, data_mod):
+    csv, dic = _write(tmp_path, _rows(), DICT)
+    assert data_mod.load_dataset(csv, dic).population is None
+
+
+def test_two_population_columns_are_refused(tmp_path, data_mod):
+    rows = [dict(r, country="x") for r in _pop_rows()]
+    csv, dic = _write(tmp_path, rows, DICT + [{"column": "ancestry", "variable": "ancestry", "unit": "category"},
+                                              {"column": "country", "variable": "country", "unit": "category"}])
+    with pytest.raises(ValueError, match="more than once"):
+        data_mod.load_dataset(csv, dic)
+
+
+def test_population_label_rows_follow_the_kept_participants(tmp_path, data_mod):
+    rows = _pop_rows()
+    rows[1]["Mval"] = ""                                               # no outcome: participant dropped
+    csv, dic = _write(tmp_path, rows, DICT + [{"column": "ancestry", "variable": "population", "unit": "category"}])
+    ds = data_mod.load_dataset(csv, dic)
+    assert "p1" not in ds.population.index and len(ds.population) == len(ds.frame) == 5

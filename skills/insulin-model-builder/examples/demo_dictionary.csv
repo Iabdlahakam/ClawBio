@@ -2,6 +2,7 @@ column,variable,unit,tier,min,max,description
 participant,id,,,,,participant code
 M_umol_kg_min,m_value,umol/kg/min,,,,steady-state clamp M value (synthetic)
 age_y,AGE,years,,,,
+population,population,category,,,,"synthetic population label, used only by the equity check"
 sex,SEX,category,,,,F or M
 bmi,BMI,kg/m2,,,,
 waist_cm,WAIST,cm,,,,

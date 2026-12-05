@@ -13,7 +13,7 @@ References
 
 Public surface:
     pearson, spearman, auc, delong_auc, delong_paired, williams_test, paired_bootstrap_delta,
-    bland_altman, calibration, agreement, correlations, auc_bootstrap, holm, ir_labels
+    bland_altman, calibration, agreement, correlations, auc_bootstrap, bootstrap_draws, holm, ir_labels
 """
 
 from __future__ import annotations
@@ -276,6 +276,26 @@ def auc_bootstrap(y, s, *, n_boot: int = 1000, seed: int = 0) -> dict:
         boot = ((R * Y).sum(axis=1) - n1 * (n1 + 1) / 2) / (n1 * n0)
     lo, hi = _ci(boot[valid])
     return {"auc": auc(y, s), "ci_low": lo, "ci_high": hi}
+
+
+def bootstrap_draws(m, x, labels, *, n_boot: int = 1000, seed: int = 0) -> tuple[np.ndarray, np.ndarray]:
+    """The raw bootstrap draws behind correlations() and auc_bootstrap(): Spearman of x with m and the AUC of -x for
+    labels (1 = insulin resistant), one value per resample. Same seed, same resamples as those functions. A resample
+    that cannot be scored (constant, or one class missing) is NaN, so draws from two groups can be differenced."""
+    m, x = _pair(m, x, "bootstrap draws")
+    y = np.asarray(labels).astype(int)
+    if y.shape != m.shape or not np.isin(y, (0, 1)).all():
+        raise ValueError("bootstrap draws: labels must be 0 or 1 and match m")
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(m), size=(n_boot, len(m)))
+    sp = _corr_rows(m[idx], x[idx], "spearman")
+    Y, R = y[idx], stats.rankdata(-x[idx], axis=1)
+    n1 = Y.sum(axis=1)
+    n0 = len(y) - n1
+    with np.errstate(all="ignore"):
+        au = ((R * Y).sum(axis=1) - n1 * (n1 + 1) / 2) / (n1 * n0)
+    au = np.where((n1 > 0) & (n0 > 0), au, np.nan)
+    return sp, au
 
 
 def holm(pvalues) -> list[float]:

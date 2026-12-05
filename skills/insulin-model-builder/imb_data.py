@@ -6,6 +6,8 @@ a dataset such as RISC is dropped in by writing that dictionary, not by editing 
 Dictionary columns (CSV): column, variable, unit, and optionally tier, min, max, description.
     variable   one of the catalogue names in imb_runtime.VARIABLES (BMI, G0, TG, I0, G120, ...), or
                id (participant id), m_value (clamp M, exactly one), group (cluster/family id for grouped folds),
+               population (also written ancestry, ethnicity or country: a label used only for the equity check, never
+               a model input; at most one),
                or any other name: a dataset-specific candidate, which then needs `tier` (1-4) and is not converted.
     unit       the unit the column is stored in; converted to the catalogue's canonical unit on load.
     tier       1 anthropometric, 2 fasting glucose and lipids, 3 fasting insulin, 4 OGTT (or T1..T4 / names).
@@ -42,7 +44,8 @@ def _sibling(name: str):
 rt = _sibling("imb_runtime")
 
 TIER_NAMES = {1: "T1 anthropometrics", 2: "T2 + fasting glucose and lipids", 3: "T3 + fasting insulin", 4: "T4 + OGTT"}
-_SPECIAL = {"id", "m_value", "group"}
+_SPECIAL = {"id", "m_value", "group", "population"}
+_POPULATION_ALIASES = {"population", "ancestry", "ethnicity", "country"}
 _MISSING_TOKENS = {"", "na", "nan", "null", "none", "."}
 _TIER_WORDS = {"anthropometric": 1, "anthropometrics": 1, "fasting_routine_lab": 2, "fasting": 2, "lab": 2,
                "insulin": 3, "ogtt": 4}
@@ -56,6 +59,7 @@ class Dataset:
     m_unit: str                              # unit of the M column in `frame` (mg/kg/min unless not convertible)
     quality: dict
     groups: pd.Series | None = None
+    population: pd.Series | None = None      # label per participant (NaN = not recorded); equity check only, never a feature
     rows: pd.Series | None = None            # 1-based position of each kept row in the input file
     source_name: str = ""
     notes: list[str] = field(default_factory=list)
@@ -78,6 +82,8 @@ def _parse_tier(text: str, variable: str) -> int:
 
 def _canonical_variable_name(raw: str) -> str:
     v = raw.strip()
+    if v.lower() in _POPULATION_ALIASES:
+        return "population"
     if v.lower() in _SPECIAL:
         return v.lower()
     if v.upper() in rt.VARIABLES:
@@ -171,7 +177,7 @@ def load_dataset(csv_path, dictionary_path, *, insulin_pmol_per_uU: float = rt.D
     quality: dict = {"n_rows_read": n_rows, "variables": {}}
     variables: dict[str, dict] = {}
     cols: dict[str, pd.Series] = {}
-    groups = None
+    groups = population = None
     m_source_unit, m_unit, m_series = "", rt.M_CANONICAL_UNIT, None
 
     for r in rows:
@@ -181,6 +187,11 @@ def load_dataset(csv_path, dictionary_path, *, insulin_pmol_per_uU: float = rt.D
         if var == "group":
             groups = raw[col].astype(str).str.strip()
             groups.index = range(n_rows)
+            continue
+        if var == "population":
+            lab = raw[col].astype(str).str.strip()
+            population = lab.where(~lab.str.lower().isin(_MISSING_TOKENS))
+            population.index = range(n_rows)
             continue
         lo_in, hi_in = _limit(r["min"], f"{var} min"), _limit(r["max"], f"{var} max")
         if var == "m_value":
@@ -270,6 +281,8 @@ def load_dataset(csv_path, dictionary_path, *, insulin_pmol_per_uU: float = rt.D
     frame.index = ids.to_numpy()
     if groups is not None:
         groups.index = frame.index
+    if population is not None:
+        population.index = frame.index
     rows_all = pd.Series(np.arange(1, n_rows + 1), index=frame.index)
     keep = frame["M"].notna()
     quality["n_missing_outcome"] = int((~keep).sum())
@@ -277,6 +290,8 @@ def load_dataset(csv_path, dictionary_path, *, insulin_pmol_per_uU: float = rt.D
     rows_kept = rows_all[keep]
     if groups is not None:
         groups = groups[keep]
+    if population is not None:
+        population = population[keep]
     quality["n_rows"] = len(frame)
     if len(frame) == 0:
         raise ValueError("no row has a usable M value")
@@ -284,7 +299,7 @@ def load_dataset(csv_path, dictionary_path, *, insulin_pmol_per_uU: float = rt.D
     frame = frame[["M"] + order]
     variables = {v: variables[v] for v in order}
     return Dataset(frame=frame, variables=variables, m_source_unit=m_source_unit, m_unit=m_unit, quality=quality,
-                   groups=groups, rows=rows_kept, source_name=csv_path.name)
+                   groups=groups, population=population, rows=rows_kept, source_name=csv_path.name)
 
 
 def available_tiers(ds: Dataset) -> dict[int, list[str]]:

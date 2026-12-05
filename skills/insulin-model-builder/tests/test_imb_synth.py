@@ -52,6 +52,7 @@ def test_planted_truth_is_the_formula_that_made_the_outcome(synth, data_mod, run
     truth = json.loads(truth_path.read_text())
     ds = data_mod.load_dataset(csv, dic)
     f = ds.frame.dropna(subset=["BMI", "HDL_C", "I0", "M"])
+    f = f[ds.population.reindex(f.index) == "pop_A"]                     # the formula is exact in the reference population
     pred = truth["intercept"] + sum(t["coef"] * np.array([runtime.safe_eval(t["expr"], r) for r in f[["BMI", "HDL_C", "I0"]].to_dict("records")]) for t in truth["terms"])
     resid = f["M"].to_numpy() - pred
     assert abs(resid.mean()) < 0.15 and resid.std() == pytest.approx(truth["noise_sd"], rel=0.2)
@@ -80,3 +81,40 @@ def test_recovery_checker(synth):
     assert not r2["recovered"] and r2["missing_terms"] == ["BMI"]
     wrong_coef = {"intercept": 1.5, "terms": [dict(t, coef=t["coef"] * 1.6) for t in truth["terms"]]}
     assert not synth.compare_recovery(truth, wrong_coef)["recovered"]
+
+
+def _group_fit(f, mask):
+    """OLS of M on ln(HDL_C), ln(I0), BMI within one population: coefficients and residual SD."""
+    g = f[mask].dropna(subset=["BMI", "HDL_C", "I0", "M"])
+    g = g[(g.BMI > 10) & (g.BMI < 60)]
+    X = np.column_stack([np.ones(len(g)), np.log(g.HDL_C), np.log(g.I0), g.BMI])
+    b, *_ = np.linalg.lstsq(X, g.M.to_numpy(), rcond=None)
+    return b, float(np.std(g.M.to_numpy() - X @ b, ddof=4)), len(g)
+
+
+def test_demo_has_two_populations_with_different_insulin_sensitivity_relationships(synth, data_mod, demo_files):
+    csv, dic, truth_path = demo_files
+    d = pd.read_csv(dic).fillna("")
+    assert d.loc[d["column"] == "population", "variable"].tolist() == ["population"]
+    ds = data_mod.load_dataset(csv, dic)
+    pop = ds.population.reindex(ds.frame.index)
+    assert sorted(pop.dropna().unique()) == ["pop_A", "pop_B"]
+    nA, nB = (pop == "pop_A").sum(), (pop == "pop_B").sum()
+    assert nA > 2 * nB > 100                                           # a majority and a clear minority, both estimable
+    bA, sdA, _ = _group_fit(ds.frame, pop == "pop_A")
+    bB, sdB, _ = _group_fit(ds.frame, pop == "pop_B")
+    truth = json.loads(truth_path.read_text())
+    assert bA[2] == pytest.approx(-1.6, abs=0.3)                       # the reference population follows the planted formula
+    assert sdA == pytest.approx(truth["noise_sd"], rel=0.25)
+    assert abs(bB[2]) < abs(bA[2]) - 0.4                               # weaker insulin term in pop_B ...
+    assert sdB > 1.4 * sdA                                             # ... and noisier
+    assert truth["population_effect"]["reference"] == "pop_A" and truth["population_effect"]["differs"] == "pop_B"
+
+
+def test_sex_carries_no_planted_difference(synth, data_mod, demo_files):
+    csv, dic, _ = demo_files
+    ds = data_mod.load_dataset(csv, dic)
+    bF, _, _ = _group_fit(ds.frame, ds.frame.SEX == 0)
+    bM, _, _ = _group_fit(ds.frame, ds.frame.SEX == 1)
+    assert abs(bF[2] - bM[2]) < 0.5
+

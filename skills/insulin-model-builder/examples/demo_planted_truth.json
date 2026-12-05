@@ -23,6 +23,14 @@
     "I0": "uU/mL",
     "BMI": "kg/m2"
   },
-  "seed": 7,
-  "n": 500
+  "seed": 10,
+  "n": 500,
+  "population_effect": {
+    "reference": "pop_A",
+    "differs": "pop_B",
+    "pop_B_share": 0.3,
+    "pop_B_insulin_coef": -1.0,
+    "pop_B_extra_noise_sd": 0.8,
+    "description": "The formula above is exact in pop_A. In pop_B the ln(I0) coefficient is weaker and the noise is larger. Sex has no planted effect."
+  }
 }

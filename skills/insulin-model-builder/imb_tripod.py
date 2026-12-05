@@ -144,7 +144,14 @@ def _rule(item: str, ctx: dict) -> tuple[str, str, str]:
                                           "model (checked at export)."),
         "13": ("not_applicable", "", "The outcome is continuous. No resampling or weighting for class imbalance was used; "
                                      "the IR classification is a threshold on a predicted M."),
-        "14": ("authors_to_complete", "", "No fairness analysis is run. Performance by sex, ancestry or age group is not computed."),
+        "14": (("partly", "report.md: Equity check; tables/equity.csv",
+                "Performance of each tier's best model and of every comparator index is reported by sex and/or population "
+                "label, with bootstrap CIs and a flag where a subgroup falls materially below the others. This is a "
+                "descriptive screen: no fairness criterion is set, nothing is re-weighted or mitigated, and the authors "
+                "must say why these subgroups matter.")
+               if ctx.get("equity") else
+               ("authors_to_complete", "", "No fairness analysis is run. The dictionary has neither SEX nor a population "
+                                           "variable, so performance by sex or ancestry is not computed.")),
         "15": ("addressed", "report.md: Outcome",
                f"Output is a predicted M (unit stated). IR classification uses {ctx.get('ir_rule', 'the configured rule')}; "
                "a cut-off given by the user is taken as given, a sample quantile is data-dependent and said to be."),
@@ -162,9 +169,11 @@ def _rule(item: str, ctx: dict) -> tuple[str, str, str]:
                f"n and number of events per tier; {folds} for tuning and evaluation."),
         "22": ("addressed", "exports/model_T*.json", "Intercept, terms, units, plausible and training ranges, and a "
                                                      "standalone scoring function that refuses invalid input."),
-        "23a": ("partly", "report.md: Model performance by tier; tables/performance.csv",
+        "23a": ("partly", "report.md: Model performance by tier; Equity check; tables/performance.csv; tables/equity.csv",
                 f"Estimates with bootstrap 95% CIs ({ctx.get('n_boot')} resamples; participants resampled, models not "
-                "refitted). Overall only; no subgroup performance."),
+                "refitted). " + ("Subgroup performance by sex and/or population is in the equity check; other key "
+                                 "subgroups (age, centre) are not." if ctx.get("equity") else
+                                 "Overall only; no subgroup performance.")),
         "23b": (("partly", "report.md: How the models were built", "Grouped folds; no per-cluster performance.")
                 if grouped else ("authors_to_complete", "", "No group variable: not examined.")),
         "24": ("not_applicable", "", "No model updating."),

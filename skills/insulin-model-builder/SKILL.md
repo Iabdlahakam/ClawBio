@@ -128,11 +128,12 @@ Published indices are tested one at a time, in different populations, against di
 4. **Nested cross-validation**: every participant is predicted by a model that never saw them; all tuning happens inside the outer training rows.
 5. **Evaluation**: Pearson and Spearman with M, AUC for clamp-defined insulin resistance (cut-off configurable), calibration, Bland-Altman, bootstrap 95% CIs, and a paired comparison with each index (DeLong for AUC, Williams for correlations, paired bootstrap for Spearman, Holm-adjusted across indices).
 6. **Export**: the best exportable model per tier as `model_T<n>.json` plus a standalone `imb_scoring.py` that validates inputs and units and refuses missing, unit-less, non-finite, implausible or out-of-training-range values.
-7. **Reporting**: a TRIPOD+AI checklist and `report.md` with figures.
+7. **Equity check**: when the dictionary has SEX and/or a population column (`population`, `ancestry`, `ethnicity` or `country`), each tier's best model and every comparator index are reported by subgroup (n, Spearman, AUC for IR, bootstrap 95% CIs) and subgroups that fall materially below all other participants are flagged. The label is never a model input.
+8. **Reporting**: a TRIPOD+AI checklist and `report.md` with figures.
 
 ## Scope
 
-One skill, one task: build and evaluate models of the clamp M value on a dataset the user supplies. It does not fetch data, does not extract formulas from papers (that is `insulin-index-review`), does not recommend a clinical cut-off, and does not do subgroup, centre or fairness analysis.
+One skill, one task: build and evaluate models of the clamp M value on a dataset the user supplies. It does not fetch data, does not extract formulas from papers (that is `insulin-index-review`) and does not recommend a clinical cut-off. Its equity check is a descriptive screen by sex and population label only; it does no centre analysis and no bias mitigation.
 
 ## Input Formats
 
@@ -172,8 +173,9 @@ Conversion constants are molar-mass or unit-definition factors, not thresholds: 
 6. Score the out-of-fold predictions and each oriented index on the same participants: agreement, AUC, calibration, Bland-Altman, bootstrap CIs. Prescriptive.
 7. Pair each method with each index: DeLong, Williams, paired bootstrap, Holm across indices. Prescriptive.
 8. Refit elastic net and symbolic regression on all participants of the tier, choose the best exportable by out-of-fold RMSE, and export it. The export is checked against the fitted model before it is written. Prescriptive.
-9. Write the tables, figures, `report.md`, TRIPOD+AI checklist and `result.json`, then the reproducibility bundle last so its checksums cover every output. Prescriptive.
-10. Show the user the report. Say which tiers ran, which indices were skipped, whether the IR cut-off was supplied or sample-defined, and that results are internal validation only. Flexible.
+9. Equity check (only if SEX or a population column is mapped): score the best model and each index in each subgroup against all other participants, with a bootstrap CI on the drop. Prescriptive.
+10. Write the tables, figures, `report.md`, TRIPOD+AI checklist and `result.json`, then the reproducibility bundle last so its checksums cover every output. Prescriptive.
+11. Show the user the report. Say which tiers ran, which indices were skipped, whether the IR cut-off was supplied or sample-defined, and that results are internal validation only. Flexible.
 
 ## CLI Reference
 
@@ -208,7 +210,7 @@ model.score({"BMI": (27.1, "kg/m2"), "HDL_C": (1.3, "mmol/L"), "I0": (60, "pmol/
 
 ## Demo
 
-`--demo` reads `examples/demo_clamp.csv`, `demo_dictionary.csv` and `indices_iir_demo.json` (a saved insulin-index-review output). The cohort is synthetic: 500 rows built from one latent adiposity factor, with the clamp M value generated as `6.5 + 2.2 ln(HDL_C) - 1.6 ln(I0) - 0.15 BMI + noise (SD 0.6)` (mg/dL, uU/mL, kg/m2, mg/kg/min). Waist, triglycerides, glucose, LDL-C, blood pressure, age, sex and the OGTT samples correlate with M through the latent factor but never enter the formula. The file is stored in mmol/L, pmol/L and umol/kg/min with blanks, a free-text `<0.3` and two BMI entry errors, so unit conversion and validation run. The demo takes about 40 s and proves the pipeline works; the numbers say nothing about people. `tests/` checks that the bundled files equal what `imb_synth.write_demo_files` regenerates.
+`--demo` reads `examples/demo_clamp.csv`, `demo_dictionary.csv` and `indices_iir_demo.json` (a saved insulin-index-review output). The cohort is synthetic: 500 rows built from one latent adiposity factor, with the clamp M value generated as `6.5 + 2.2 ln(HDL_C) - 1.6 ln(I0) - 0.15 BMI + noise (SD 0.6)` (mg/dL, uU/mL, kg/m2, mg/kg/min). A `population` label (`pop_A` about 70%, `pop_B` about 30%) carries a planted difference: the formula is exact in `pop_A`, while in `pop_B` the insulin term is weaker (-1.0 instead of -1.6 on ln(I0)) and the noise larger, so the equity check flags `pop_B`. Sex has no planted difference. Waist, triglycerides, glucose, LDL-C, blood pressure, age, sex and the OGTT samples correlate with M through the latent factor but never enter the formula. The file is stored in mmol/L, pmol/L and umol/kg/min with blanks, a free-text `<0.3` and two BMI entry errors, so unit conversion and validation run. The demo seed (10) was chosen because the symbolic search recovers the planted formula at T3 with it; across seeds 1 to 40 only about half do, because with two populations mixed the search can swap `ln(HDL_C)` and `ln(I0)` for a ratio. Say so if asked why recovery is shown. The demo takes about 40 s and proves the pipeline works; the numbers say nothing about people. `tests/` checks that the bundled files equal what `imb_synth.write_demo_files` regenerates.
 
 ## Algorithm / Methodology
 
@@ -222,7 +224,8 @@ model.score({"BMI": (27.1, "kg/m2"), "HDL_C": (1.3, "mmol/L"), "I0": (60, "pmol/
 8. **Paired tests** on the same participants: DeLong (1988) for AUC, Williams (1959; Steiger 1980) for dependent overlapping Pearson correlations, paired bootstrap for the Spearman difference. Holm adjustment across indices within one tier and one model.
 9. **Bland-Altman** of predicted minus observed M with Bland and Altman (1986) CIs and a proportional-bias slope; **calibration** by regressing observed M on the prediction, plus quantile bins.
 10. **Best exportable per tier**: lowest out-of-fold RMSE among elastic net and symbolic regression; the closed form wins a tie within 1%.
-11. **TRIPOD+AI**: item numbers and sections follow Table 2 of Collins et al., BMJ 2024;385:e078378. Requirement text is paraphrased, not copied: the article's licence text says CC BY 4.0 but its copyright line says "No commercial re-use", so the safe course is to paraphrase.
+11. **Equity check**: for each tier, the best model's out-of-fold prediction and each index's oriented score are scored in each subgroup of SEX (F, M) and of the population label, against all other participants with a recorded label. The drop is others minus subgroup, with a percentile bootstrap 95% CI on the difference (groups resampled independently). Flagged: Spearman drop of at least 0.10 or AUC drop of at least 0.05, with the CI of the drop wholly above 0. Watch: the same drop with a CI that includes 0. Under 20 participants, or fewer than 5 in an IR class (AUC), is not estimated. The IR rule is the cohort-wide one. No multiplicity correction; thresholds are screening defaults.
+12. **TRIPOD+AI**: item numbers and sections follow Table 2 of Collins et al., BMJ 2024;385:e078378. Requirement text is paraphrased, not copied: the article's licence text says CC BY 4.0 but its copyright line says "No commercial re-use", so the safe course is to paraphrase.
 
 ## Example Output
 
@@ -256,8 +259,8 @@ output_dir/
 ├── report.md                  # summary, cohort, outcome, comparators and skipped indices, performance, best models, paired tests, agreement, planted recovery, method, limitations
 ├── tripod_ai_checklist.md     # 52 items with status, where, and what the authors must add
 ├── result.json                # envelope: IR definition, best model per tier, skipped indices, data quality, planted recovery
-├── tables/                    # performance, paired_tests, comparators, skipped_indices, models, oof_predictions (row positions, no ids), data_quality
-├── figures/                   # performance_by_tier, observed_vs_predicted, bland_altman, calibration, roc (PNG)
+├── tables/                    # equity (when SEX or population is mapped), performance, paired_tests, comparators, skipped_indices, models, oof_predictions (row positions, no ids), data_quality
+├── figures/                   # equity, performance_by_tier, observed_vs_predicted, bland_altman, calibration, roc (PNG)
 ├── exports/                   # model_T1..T4.json and the standalone imb_scoring.py
 └── reproducibility/
     ├── commands.sh            # replay command
@@ -280,6 +283,9 @@ output_dir/
 - **The model will want to make the scoring function lenient** (default a missing unit, impute a blank, clip a value, accept `bmi` for `BMI`). Do not. Refusal is the feature; `allow_extrapolation=True` is the only switch, and it lifts only the training-range check.
 - **The model will want to assume insulin in pmol/L converts at 6.0.** Do not. The default is 6.945 and the report states it; pass `--insulin-pmol-per-uU` to change it.
 - **The model will want to treat the recovered-formula check as proof of discovery.** Do not. The grammar contains the planted terms, by design; recovery shows the search finds them among 18 variables and their ratios, not that it can find a form outside the grammar.
+
+- **The model will want to call a flagged subgroup proof of bias, or a clean equity check proof of fairness.** Do not. It is a descriptive screen with no multiplicity correction and fixed screening thresholds. A subgroup can differ by chance, case mix or measurement; report the numbers and the caveats, and do not recommend mitigation.
+- **The model will want to feed the population label to the model as a feature.** Do not. It is a stratifier only; using it would turn the equity check into a different model.
 
 ## Safety
 

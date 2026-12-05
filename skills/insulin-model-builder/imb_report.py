@@ -67,6 +67,13 @@ LIMITS = [
     "data-dependent and is labelled as such. No clinical cut-off is recommended here.",
     "No subgroup, centre or fairness analysis is run. Performance by sex, age or ancestry is not reported.",
 ]
+LIMIT_EQUITY = (
+    "The equity check is descriptive. Subgroups are the dictionary's labels only, each is compared with all other "
+    "participants on the same score, and the flag thresholds (Spearman 0.10, AUC 0.05, difference CI above 0) are "
+    "screening defaults, not clinical or regulatory limits. There is no multiplicity correction across the many "
+    "subgroup rows, so an occasional flag can be chance and a clean result does not show a model is fair. A "
+    "population label is a stand-in for ancestry, ethnicity or country and says nothing about biology; the "
+    "clamp-defined IR rule is the cohort-wide one. No subgroup was used to fit or select a model.")
 
 
 def _f(x, nd: int = 3) -> str:
@@ -314,6 +321,102 @@ def _hyper_summary(tr, name: str) -> str:
     return f"max depth chosen: {depth}; learning rate chosen: {lr}"
 
 
+def _sg(r: dict) -> str:
+    return f"{_f(r['spearman'], 2)} ({_f(r['spearman_ci_low'], 2)} to {_f(r['spearman_ci_high'], 2)})" if math.isfinite(r["spearman"]) else "n/a"
+
+
+def _sa(r: dict) -> str:
+    return f"{_f(r['auc'], 2)} ({_f(r['auc_ci_low'], 2)} to {_f(r['auc_ci_high'], 2)})" if math.isfinite(r["auc"]) else "n/a"
+
+
+def equity_section(eq: dict, ds) -> list[str]:
+    """Markdown for the equity check: one table per tier for the best model, then every flag, then the full-table pointer."""
+    L = ["## Equity check", "",
+         "Performance of each tier's best model (out-of-fold predictions) and of every comparator index, by subgroup. "
+         "Stratifiers: " + "; ".join(
+             f"**{x['name']}** ({', '.join(x['levels'])}" + (f"; {x['n_unrecorded']} unrecorded, left out" if x["n_unrecorded"] else "") + ")"
+             for x in eq["stratifiers"]) + ". The stratifiers are never model inputs.", "",
+         f"Each subgroup is compared with {eq['reference']}. *Drop* is the others' value minus the subgroup's, with a "
+         f"bootstrap 95% CI on the difference ({eq['n_boot']} resamples). **Flagged**: drop of at least "
+         f"{eq['drop_spearman']:g} in Spearman or {eq['drop_auc']:g} in AUC and its CI wholly above 0. **Watch**: the same "
+         f"drop, CI includes 0 (often a small subgroup). Subgroups under {eq['min_n']} participants are not estimated. "
+         f"{eq['ir_rule_note'].capitalize()}.", ""]
+    n_flag, n_watch = len(eq["flags"]), len(eq["watch"])
+    L += [f"**Result: {n_flag} flagged and {n_watch} to watch of {len(eq['rows'])} subgroup rows.**", ""]
+    tiers = list(dict.fromkeys(r["tier"] for r in eq["rows"]))
+    L += ["### Best model by subgroup", ""]
+    rows = []
+    for r in eq["rows"]:
+        if r["kind"] != "model":
+            continue
+        rows.append([r["tier"], r["subject"], f"{r['stratifier']} = {r['subgroup']}", r["n"], r["n_events"], _sg(r), _sa(r),
+                     f"{_f(r['drop_spearman'], 2)} ({_f(r['drop_spearman_ci_low'], 2)} to {_f(r['drop_spearman_ci_high'], 2)})"
+                     if math.isfinite(r["drop_spearman"]) else "n/a",
+                     f"**{r['status']}**" if r["status"] in ("flagged", "watch") else r["status"].replace("_", " ")])
+    L += _md_table(["Tier", "Model", "Subgroup", "n", "IR events", "Spearman ρ (95% CI)", "AUC for IR (95% CI)",
+                    "Spearman drop (95% CI)", "Status"], rows) + [""]
+    L += ["### Comparator indices by subgroup", ""]
+    flagged_idx = [r for r in eq["flags"] + eq["watch"] if r["kind"] == "index"]
+    if flagged_idx:
+        L += _md_table(["Tier", "Index", "Subgroup", "n", "Spearman ρ (95% CI)", "AUC for IR (95% CI)", "Status"],
+                       [[r["tier"], r["subject"], f"{r['stratifier']} = {r['subgroup']}", r["n"], _sg(r), _sa(r), f"**{r['status']}**"]
+                        for r in flagged_idx]) + [""]
+        L += ["Only indices with a flagged or watch subgroup are listed; every index in every subgroup is in `tables/equity.csv`.", ""]
+    else:
+        L += ["No comparator index is flagged in any subgroup. Every row is in `tables/equity.csv`.", ""]
+    if eq["flags"]:
+        L += ["### What was flagged", ""]
+        for r in eq["flags"][:12]:
+            what = f"Spearman {_f(r['spearman'], 2)} against {_f(r['others_spearman'], 2)} in the others"
+            if r["status_auc"] == "flagged":
+                what += f"; AUC {_f(r['auc'], 2)} against {_f(r['others_auc'], 2)}"
+            L += [f"- {r['tier']} {r['kind']} `{r['subject']}`, {r['stratifier']} = {r['subgroup']} (n = {r['n']}): {what}."]
+        if len(eq["flags"]) > 12:
+            L += [f"- ... and {len(eq['flags']) - 12} more in `tables/equity.csv`."]
+        L += [""]
+    L += ["![Equity check](figures/equity.png)", ""]
+    return L
+
+
+def write_equity_table(out: Path, equity: dict) -> Path:
+    d = out / "tables"
+    d.mkdir(parents=True, exist_ok=True)
+    p = d / "equity.csv"
+    pd.DataFrame(equity["rows"]).to_csv(p, index=False, float_format="%.6g")
+    return p
+
+
+def write_equity_figure(out: Path, equity: dict) -> Path:
+    """Best model's Spearman by subgroup per tier, flagged subgroups in red, the others' value as a grey tick."""
+    d = out / "figures"
+    d.mkdir(parents=True, exist_ok=True)
+    rows = [r for r in equity["rows"] if r["kind"] == "model"]
+    tiers = list(dict.fromkeys(r["tier"] for r in rows))
+    fig, axes = _grid(len(tiers), w=4.6, h=3.6)
+    for ax, t in zip(axes, tiers):
+        sub = [r for r in rows if r["tier"] == t]
+        for i, r in enumerate(sub):
+            if not math.isfinite(r["spearman"]):
+                continue
+            col = {"flagged": "#D55E00", "watch": "#E69F00"}.get(r["status"], "#0072B2")
+            ax.errorbar(r["spearman"], i, xerr=[[r["spearman"] - r["spearman_ci_low"]], [r["spearman_ci_high"] - r["spearman"]]],
+                        fmt="o", color=col, lw=1.4, capsize=2, ms=6)
+            if math.isfinite(r["others_spearman"]):
+                ax.plot([r["others_spearman"]], [i], marker="|", color="#8c8c8c", ms=14, mew=2)
+        ax.set_yticks(range(len(sub)))
+        ax.set_yticklabels([f"{r['stratifier']}={r['subgroup']} (n={r['n']})" for r in sub], fontsize=7.5)
+        ax.invert_yaxis()
+        ax.set_title(f"{t}: {sub[0]['subject']}", fontsize=9)
+        ax.set_xlabel("Spearman with clamp M (95% CI)", fontsize=8)
+        ax.grid(axis="x", alpha=.3)
+    fig.suptitle("Equity check: best model by subgroup (red = flagged, amber = watch, grey tick = all other participants)", fontsize=9.5)
+    fig.tight_layout()
+    p = d / "equity.png"
+    fig.savefig(p, dpi=130)
+    plt.close(fig)
+    return p
+
+
 def write_report(out: Path, ctx: dict) -> Path:
     ds, an = ctx["ds"], ctx["analysis"]
     ir = an.ir
@@ -511,6 +614,9 @@ def write_report(out: Path, ctx: dict) -> Path:
         L += ["Below tier T3 the insulin term does not exist in the data, so the planted formula cannot be recovered there; "
               "that is expected.", ""]
 
+    if ctx.get("equity"):
+        L += equity_section(ctx["equity"], ds)
+
     # how built
     s = an.settings
     L += ["## How the models were built", "",
@@ -531,7 +637,8 @@ def write_report(out: Path, ctx: dict) -> Path:
         L += [f"- T{t}: " + "; ".join(f"{n}: {_hyper_summary(tr, n)}" for n in tr.methods)]
     L += [""]
 
-    L += ["## Limitations", ""] + [f"- {x}" for x in LIMITS] + [""]
+    limits = LIMITS[:-1] + [LIMIT_EQUITY] if ctx.get("equity") else LIMITS
+    L += ["## Limitations", ""] + [f"- {x}" for x in limits] + [""]
     L += ["## Reporting checklist", "",
           "`tripod_ai_checklist.md` lists every TRIPOD+AI item with what this run produced and what the authors must "
           f"supply ({ctx['tripod_counts']}).", ""]

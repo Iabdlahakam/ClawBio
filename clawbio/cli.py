@@ -588,6 +588,14 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,
     },
+    "insulin-pipeline": {
+        "script": SKILLS_DIR / "insulin-pipeline" / "insulin_pipeline.py",
+        "demo_args": ["--demo"],
+        "description": "Insulin pipeline demo: insulin-index-review, insulin-evidence-mapper and insulin-model-builder end to end on synthetic data, with one presentation-ready HTML report (workflow, results per tier, planted-formula recovery, equity check, skipped indices)",
+        "allowed_extra_flags": {"--outer-folds", "--inner-folds", "--bootstrap", "--seed"},
+        "no_input_required": True,
+        "accepts_genotypes": False,
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],

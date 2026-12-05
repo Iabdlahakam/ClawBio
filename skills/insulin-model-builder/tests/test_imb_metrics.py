@@ -238,3 +238,26 @@ def test_correlations_match_agreement_and_have_cis(metrics):
     a = metrics.agreement(m, x, n_boot=500, seed=1)
     assert c["pearson"]["estimate"] == pytest.approx(a["pearson"]["estimate"]) and c["pearson"]["estimate"] < -0.5
     assert c["spearman"]["ci_low"] < c["spearman"]["estimate"] < c["spearman"]["ci_high"] and c["n"] == 300
+
+
+def test_bootstrap_draws_reproduce_the_published_cis(metrics):
+    """The raw draws behind correlations() and auc_bootstrap(): same seed, same resamples, same percentile CIs."""
+    import numpy as np
+    rng = np.random.default_rng(5)
+    m = rng.normal(size=90)
+    x = m + rng.normal(size=90)
+    lab = (m < np.quantile(m, 0.3)).astype(int)
+    sp, au = metrics.bootstrap_draws(m, x, lab, n_boot=300, seed=4)
+    c = metrics.correlations(m, x, n_boot=300, seed=4)["spearman"]
+    a = metrics.auc_bootstrap(lab, -x, n_boot=300, seed=4)
+    lo, hi = np.percentile(sp[np.isfinite(sp)], [2.5, 97.5])
+    assert (lo, hi) == pytest.approx((c["ci_low"], c["ci_high"]))
+    lo, hi = np.percentile(au[np.isfinite(au)], [2.5, 97.5])
+    assert (lo, hi) == pytest.approx((a["ci_low"], a["ci_high"]))
+    assert sp.shape == au.shape == (300,)
+
+
+def test_bootstrap_draws_refuse_non_finite_input(metrics):
+    import numpy as np
+    with pytest.raises(ValueError):
+        metrics.bootstrap_draws(np.array([1.0, 2, np.nan, 4]), np.arange(4.0), np.array([0, 1, 0, 1]), n_boot=50, seed=0)

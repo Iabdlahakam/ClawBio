@@ -1537,6 +1537,27 @@
       ]
     },
     {
+      "name": "insulin-pipeline",
+      "slug": "insulin-pipeline",
+      "license": "MIT",
+      "description": "Run insulin-index-review, insulin-evidence-mapper and insulin-model-builder end to end on bundled synthetic demo data and write one presentation-ready HTML report with the problem, workflow, key results per tier, planted-formula recovery, equity check and skipped indices.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "insulin pipeline demo",
+        "run the insulin skills end to end",
+        "insulin sensitivity workflow report",
+        "index review evidence map model builder together",
+        "presentation report insulin sensitivity models"
+      ],
+      "tags": [
+        "insulin-sensitivity",
+        "euglycemic-clamp",
+        "pipeline",
+        "demo",
+        "equity-check"
+      ]
+    },
+    {
       "name": "just-prs-mcp",
       "slug": "just-prs-mcp",
       "license": "MIT",
