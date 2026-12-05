@@ -133,3 +133,28 @@ def test_property_saved_paths_never_escape_the_destination(accession, name):
         root = Path(tmp) / "public"
         p = D.safe_path(root, accession, name)
         assert root.resolve() in p.resolve().parents
+
+
+# --------------------------------------------------------------------------- repository checksums (Mendeley lists SHA-256)
+def _with_sha(rec, sha):
+    rec["files"][0]["sha256"] = sha
+    return rec
+
+
+def test_file_whose_sha256_differs_from_the_repository_listing_is_not_kept(tmp_path):
+    rec = _with_sha(record([("p.csv", INDIVIDUAL)]), hashlib.sha256(b"something else").hexdigest())
+    res = D.download_open_individual_level([rec], tmp_path, fetch=Fetcher({"p.csv": INDIVIDUAL}), today="2026-12-05")
+    assert res["downloaded"] == [] and not (tmp_path / "zenodo_42").exists()
+    assert "checksum" in res["skipped"][0]["reason"].lower()
+
+
+def test_file_whose_sha256_matches_the_listing_is_kept(tmp_path):
+    rec = _with_sha(record([("p.csv", INDIVIDUAL)]), hashlib.sha256(INDIVIDUAL).hexdigest())
+    res = D.download_open_individual_level([rec], tmp_path, fetch=Fetcher({"p.csv": INDIVIDUAL}), today="2026-12-05")
+    assert [d["accession"] for d in res["downloaded"]] == ["zenodo:42"]
+
+
+def test_a_record_without_a_listed_checksum_is_unaffected(tmp_path):
+    rec = record([("p.csv", INDIVIDUAL)])
+    res = D.download_open_individual_level([rec], tmp_path, fetch=Fetcher({"p.csv": INDIVIDUAL}), today="2026-12-05")
+    assert len(res["downloaded"]) == 1

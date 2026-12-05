@@ -76,6 +76,37 @@
    "files": [],
    "acronym": "SYNTH",
    "access_note": "Data are released on request through BioLINCC. Not downloaded."
+  },
+  {
+   "repository": "Mendeley Data",
+   "accession": "mendeley:synthmdy01",
+   "title": "SYNTHETIC: Plasma metabolomics with participant demographics (no clamp or index variables)",
+   "url": "https://example.invalid/synthetic/mendeley-1",
+   "license_text": "CC BY 4.0 http://creativecommons.org/licenses/by/4.0",
+   "access": "open",
+   "description": "Synthetic deposit. 8 participants with demographics and relative metabolite abundances; no glucose, insulin, lipid or clamp measurement.",
+   "files": [
+    {
+     "name": "SYNTH_mendeley_demographics.csv",
+     "url": "fixture://supplementary/SYNTH_mendeley_demographics.csv",
+     "ext": "csv"
+    }
+   ]
+  },
+  {
+   "repository": "NIDDK Central Repository",
+   "accession": "niddk:9001",
+   "title": "SYNTHETIC: Insulin sensitivity cohort with clamp visits",
+   "url": "https://example.invalid/synthetic/niddk-9001",
+   "license_text": "",
+   "access": "request",
+   "description": "Synthetic catalogue entry that states a clamp; its type is on the study page.",
+   "files": [],
+   "acronym": "SYNTH-NIDDK",
+   "clamp_stated": true,
+   "euglycemic_stated": false,
+   "data_availability": "Data Available for Request",
+   "access_note": "Access by application through the NIDDK Central Repository: the data are not public. Not downloaded; this skill makes no application."
   }
  ],
  "supplements": {

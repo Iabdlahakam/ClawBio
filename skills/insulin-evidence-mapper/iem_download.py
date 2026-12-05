@@ -7,7 +7,8 @@ The rules, in the order they are applied to every repository record:
 2. Fetch only data-table files (csv, tsv, txt, xlsx, zip), each under a size limit.
 3. Open the file. Keep it only if a table in it is individual-level (subject identifier, enough participants,
    individual numeric values). Group summaries are discarded.
-4. Never overwrite a file that is already there with different content.
+4. Never overwrite a file that is already there with different content. A file whose SHA-256 differs from the one
+   the repository lists for it (Mendeley lists one per file) is discarded.
 5. Record the licence, source URL, file URL, SHA-256 and download date next to the data (provenance.json) and
    list every kept dataset in SUMMARY.md and SUMMARY.csv.
 
@@ -99,6 +100,10 @@ def download_open_individual_level(records: list[dict], dest_root, fetch=None, t
                 parsed = tables.read_tables(f["name"], data)
             except (ValueError, requests.RequestException) as exc:
                 skipped.append({**base, "reason": f"could not be fetched or opened: {exc}"})
+                continue
+            listed = (f.get("sha256") or "").lower()
+            if listed and hashlib.sha256(data).hexdigest() != listed:
+                skipped.append({**base, "reason": "checksum does not match the SHA-256 the repository lists for this file"})
                 continue
             analyses = [tables.analyse_table(t, (), min_participants) for t in parsed]
             yes = [a for a in analyses if a["individual_level"] == "yes"]

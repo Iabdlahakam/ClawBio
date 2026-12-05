@@ -23,7 +23,7 @@ def test_demo_output_matches_snapshot(tmp_path):
 - PubMed query: `(synthetic demo; no PubMed query was run)`
 - Records matching: 6; retrieved and followed: 6
 - Datasets inspected: 6; papers with no GEO series: 0
-- Other repositories searched: Zenodo, Figshare, Dryad, dbGaP, BioLINCC
+- Other repositories searched: Zenodo, Figshare, Dryad, dbGaP, BioLINCC, Mendeley Data, NIDDK Central Repository
 - Papers whose supplementary files were looked up: 6
 - These counts describe what this one search returned. They do not establish novelty: few records is not evidence that a question is unstudied, and this skill makes no novelty or research-gap claim.
 
@@ -193,6 +193,8 @@ Zenodo, Figshare and Dryad deposits and paper supplements are opened only when a
 | Figshare | [figshare:SYNTH-3](https://example.invalid/synthetic/figshare-3): SYNTHETIC: Restricted-licence participant table | open | CC BY-NC 4.0 | not opened | none stated | not_found | licence is not open (licence restricts commercial use or derivatives; text: 'CC BY-NC 4.0') |
 | dbGaP | [phsSYNTH.v1.p1](https://example.invalid/synthetic/dbgap-1): SYNTHETIC: Controlled-access cohort with SNP genotypes | controlled | none stated | not opened | genotype | not_found | access is 'controlled': Controlled access: requires a dbGaP data access request. Not downloaded. |
 | BioLINCC | [biolincc:synth-study](https://example.invalid/synthetic/biolincc-1): SYNTHETIC: Cohort available on request (SYNTH) | request | none stated | not opened | none stated | not_found | access is 'request': Data are released on request through BioLINCC. Not downloaded. |
+| Mendeley Data | [mendeley:synthmdy01](https://example.invalid/synthetic/mendeley-1): SYNTHETIC: Plasma metabolomics with participant demographics (no clam… | open | [CC BY 4.0 http://creativecommons.org/licenses/by/4.0](http://creativecommons.org/licenses/by/4.0) | no | metabolome | not_found | `spise-vs-clamp`: no_mapped_columns (0 complete) |
+| NIDDK Central Repository | [niddk:9001](https://example.invalid/synthetic/niddk-9001): SYNTHETIC: Insulin sensitivity cohort with clamp visits | request | none stated | not opened | none stated | not_found | access is 'request': Access by application through the NIDDK Central Repository: the data are not public. Not downloaded; this skill makes no application. |
 | Paper supplement (Europe PMC) | [supplement:PMCSYNTH1](skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json): SYNTHETIC: Clamp insulin sensitivity and muscle gene expression in ad… | open | [CC BY 4.0 https://creativecommons.org/licenses/by/4.0/](https://creativecommons.org/licenses/by/4.0/) | unverified (no subject identifier) | none stated | not_found | `spise-vs-clamp`: individual_no_subject_id (0 complete) |
 | GEO supplementary files | [geo-supplement:GSE_SYNTH_B](skills/insulin-evidence-mapper/examples/synthetic_demo/soft/GSE_SYNTH_B.soft.txt): Supplementary files of GSE_SYNTH_B | open | none stated | not opened | none stated | not_found | not opened: only fixture:// URLs are available offline |
 
@@ -201,6 +203,8 @@ Zenodo, Figshare and Dryad deposits and paper supplements are opened only when a
 - figshare:SYNTH-3: licence is not open (licence restricts commercial use or derivatives; text: 'CC BY-NC 4.0')
 - phsSYNTH.v1.p1: access is 'controlled': Controlled access: requires a dbGaP data access request. Not downloaded.
 - biolincc:synth-study: access is 'request': Data are released on request through BioLINCC. Not downloaded.
+- mendeley:synthmdy01: SYNTH_mendeley_demographics.csv → SYNTH_mendeley_demographics.csv: no_mapped_columns
+- niddk:9001: access is 'request': Access by application through the NIDDK Central Repository: the data are not public. Not downloaded; this skill makes no application.
 - supplement:PMCSYNTH1: SYNTH_P1_clinical.xlsx → SYNTH_P1_clinical.xlsx [Clinical]: individual_no_subject_id
 - geo-supplement:GSE_SYNTH_B: not opened: only fixture:// URLs are available offline
 
@@ -229,6 +233,8 @@ Dryad,doi:10.0000/SYNTH.dryad2,SYNTHETIC: Clinical characteristics table (group 
 Figshare,figshare:SYNTH-3,SYNTHETIC: Restricted-licence participant table,https://example.invalid/synthetic/figshare-3,open,CC BY-NC 4.0,False,not_opened,False,,,,,,licence is not open (licence restricts commercial use or derivatives; text: 'CC BY-NC 4.0')
 dbGaP,phsSYNTH.v1.p1,SYNTHETIC: Controlled-access cohort with SNP genotypes,https://example.invalid/synthetic/dbgap-1,controlled,,False,not_opened,False,,,,,,access is 'controlled': Controlled access: requires a dbGaP data access request. Not downloaded.
 BioLINCC,biolincc:synth-study,SYNTHETIC: Cohort available on request (SYNTH),https://example.invalid/synthetic/biolincc-1,request,,False,not_opened,False,,,,,,access is 'request': Data are released on request through BioLINCC. Not downloaded.
+Mendeley Data,mendeley:synthmdy01,SYNTHETIC: Plasma metabolomics with participant demographics (no clamp or index variables),https://example.invalid/synthetic/mendeley-1,open,CC BY 4.0 http://creativecommons.org/licenses/by/4.0,True,no,True,spise-vs-clamp,no_mapped_columns,0,bmi;triglycerides;hdl_cholesterol;clamp_outcome,hyperinsulinemic-euglycemic clamp (reference standard),"no column matches a variable this skill reads (BMI, lipids, glucose, insulin, clamp outcome, Si)"
+NIDDK Central Repository,niddk:9001,SYNTHETIC: Insulin sensitivity cohort with clamp visits,https://example.invalid/synthetic/niddk-9001,request,,False,not_opened,False,,,,,,access is 'request': Access by application through the NIDDK Central Repository: the data are not public. Not downloaded; this skill makes no application.
 Paper supplement (Europe PMC),supplement:PMCSYNTH1,SYNTHETIC: Clamp insulin sensitivity and muscle gene expression in adults,skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json,open,CC BY 4.0 https://creativecommons.org/licenses/by/4.0/,True,unverified,True,spise-vs-clamp,individual_no_subject_id,0,,hyperinsulinemic-euglycemic clamp (reference standard),numeric per-row values but no subject identifier on every row; participants are never inferred from rows
 GEO supplementary files,geo-supplement:GSE_SYNTH_B,Supplementary files of GSE_SYNTH_B,skills/insulin-evidence-mapper/examples/synthetic_demo/soft/GSE_SYNTH_B.soft.txt,open,,False,not_opened,False,,,,,,not opened: only fixture:// URLs are available offline
 """, 'tables/evidence_table.csv': """\
@@ -252,6 +258,8 @@ Dryad,doi:10.0000/SYNTH.dryad2,https://example.invalid/synthetic/dryad-2,False,,
 Figshare,figshare:SYNTH-3,https://example.invalid/synthetic/figshare-3,False,,,,,,not_found,,
 dbGaP,phsSYNTH.v1.p1,https://example.invalid/synthetic/dbgap-1,True,genotype,SNP Genotypes (Array),,,1200,not_found,,
 BioLINCC,biolincc:synth-study,https://example.invalid/synthetic/biolincc-1,False,,,,,,not_found,,
+Mendeley Data,mendeley:synthmdy01,https://example.invalid/synthetic/mendeley-1,True,metabolome,,,,,not_found,,
+NIDDK Central Repository,niddk:9001,https://example.invalid/synthetic/niddk-9001,False,,,,,,not_found,,
 Paper supplement (Europe PMC),supplement:PMCSYNTH1,skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json,False,,,,,,not_found,,
 GEO supplementary files,geo-supplement:GSE_SYNTH_B,skills/insulin-evidence-mapper/examples/synthetic_demo/soft/GSE_SYNTH_B.soft.txt,False,,,,,,not_found,,
 """, 'tables/verdict_checks.csv': """\

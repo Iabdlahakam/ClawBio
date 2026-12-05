@@ -1,0 +1,88 @@
+[
+ {
+  "_index": "study_v001",
+  "_id": "361",
+  "_score": null,
+  "_source": {
+   "study_cohort_size_range": "1001 - 2000",
+   "clinical_trials_url": "{https://clinicaltrials.gov/study/NCT00427193}",
+   "study_procedure_array": [
+    "Caloric Restriction"
+   ],
+   "study_keywords_array": [
+    "Dietary Restriction",
+    "Insulin Sensitivity",
+    "Disease and Disorder Prevention and Control",
+    "Bioenergetics",
+    "Disease and Disorder Proneness and Risk",
+    "Insulin Resistance",
+    "Cardiovascular Function",
+    "Nutrition of Aging"
+   ],
+   "study_genomic_types": null,
+   "study_end_date": null,
+   "external_repository_array": null,
+   "study_research_area_array": [
+    "Aging",
+    "Nutrition"
+   ],
+   "study_type": "Interventional",
+   "slug": "calerie",
+   "modified_at": null,
+   "external_repository_name": "AgingResearchBiobank",
+   "study_condition": "None",
+   "acronym": "CALERIE",
+   "study_network": null,
+   "@version": "1",
+   "study_start_date": null,
+   "study_medication_array": [
+    "None"
+   ],
+   "division_array": null,
+   "objective_secondary": null,
+   "study_genomic_types_array": null,
+   "objective_primary": "The CALERIE study tested the hypothesis that two years of sustained 25% caloric restriction reduces resting metabolic rate and core temperature indicative of metabolic adaptation. Secondary hypotheses included proposed favorable adaptations reflecting primary aging and leading to improvements in aging biomarkers and chronic diseases of aging.",
+   "doi": null,
+   "study_image_types_array": null,
+   "image_availability": null,
+   "study_target_population_array": [
+    "Adults"
+   ],
+   "specimen_availability": null,
+   "network_id": null,
+   "study_population_size": 1069,
+   "study_procedure": "Caloric Restriction",
+   "study_medication": "None",
+   "external_repository": null,
+   "resource_use_acknowledgment": null,
+   "study_website": null,
+   "@timestamp": "2026-12-03T15:40:03.002Z",
+   "study_specimen_types_array": null,
+   "study_citation": null,
+   "study_target_population": "Adults",
+   "has_data": "Data Available Externally",
+   "name": "Comprehensive Assessment of the Long-term Effects of Reducing Intake of Energy Study",
+   "study_image_types": null,
+   "division": null,
+   "study_specimen_types": null,
+   "study_sites_number": "4",
+   "selection_criteria_exclusion": "- History or clinical manifestation of cardiovascular disease or an elevated blood pressure (greater than 140/90 mmHg)\r\n- Abnormal resting ECG\r\n- History or clinical manifestation of diabetes, cholelithiasis, or any other significant metabolic, hematologic, pulmonary, cardiovascular, gastrointestinal, neurologic, immune, hepatic, renal, urologic disorders, or cancer\r\n- History of anaphylaxis, severe allergies, or asthma\r\n- History of stomach or intestinal surgery (except appendectomy) or major abdominal, thoracic or non-peripheral vascular surgery within one year prior to the randomization date\r\n- Any disease or condition that seriously affects body weight and/or body composition\r\n- Potassium level above the upper limit of normal at the screening visit confirmed by a test repeated within two weeks\r\n- Hemoglobin, hematocrit, RBC, or iron level below the lower limit of normal at the screening visit confirmed by a test repeated within two weeks\r\n- Evidence of active liver disease or ALT levels above 1.5 times the upper limit of normal\r\n- Practice a vegan dietary lifestyle\r\n- History or clinical manifestation of any eating disorder\r\n- Any history of pharmacologic treatment for a psychiatric disorder within one year prior to the randomization date or a history of more than one episode of a pharmacologic treatment for a psychiatric disorder within lifetime\r\n- History of drug or alcohol abuse (up to 14 drinks a week are allowed) within the past two years\r\n- BDI (Beck Depression Inventory) score of 20 or higher at screening or baseline\r\n- Treatment with steroids for more than a month within five years prior to the randomization date, or short-term (less than a month) treatment with steroids within six months prior to the randomization date\r\n- Regular use of other medications, except contraceptives\r\n- Participated in the CALERIE Phase 1 studies or concurrent participation in any other interventional study\r\n- Lost or gained 3 kg or more over the past six months\r\n- Never-smoker of tobacco products or an ex-smoker who quit completely at least 12 months prior to the screening visit\r\n- Donated blood within 30 days prior to the randomization date\r\n- Breast-feeding, pregnant women, or women intending to become pregnant\r\n- Engaged in a regular program of physical fitness involving some kind of heavy physical activity (e.g., jogging, running or riding fast on a bicycle for 30 minutes or more) five or more times per week over the past year\r\n- Unwilling to be assigned at random to the CR or control intervention\r\n- Unable or unwilling to discontinue dietary supplements or adhere to the alcohol consumption restrictions during the study",
+   "outcome": "Participants sustained an average of 12% CR and achieved an average weight loss of ~10% after twelve months of intervention, which was maintained up to the end of the two-year intervention. CR was safe and did not impair the quality of life of the participants and improved mood, sleep, sexual function, and self-reported general health. For primary outcomes, the intervention did not significantly affect core temperature and lowered RMR (adjusted for changes in body energy stores) only marginally and in the first year of the intervention. Weight change and CR caused a lowering of resting metabolic rate more pronounced than expected on the basis of body weight loss (metabolic adaptation), and a decrease in total daily energy expenditure mostly due to decreased physical activity (behavioral adaptation). For secondary outcomes, CR led to significant and persistent inhibition of inflammation without impairing key in vivo indicators of cell-mediated immunity. While CR slightly reduced bone mineral density, this was not in excess of expected changes based on weight. CR improved dietary restraint and self-efficacy, and biomarkers of oxidative stress (e.g., isoprostanes), liver function, and biological aging rate.",
+   "study_keywords": "Dietary Restriction; Insulin Sensitivity; Disease and Disorder Prevention and Control; Bioenergetics; Disease and Disorder Proneness and Risk; Insulin Resistance; Cardiovascular Function; Nutrition of Aging",
+   "dbgap_link": null,
+   "study_condition_array": [
+    "None"
+   ],
+   "main_outcome_measures": "The CALERIE intervention employed an intensive behavioral approach coupled with dietary modifications anticipated to enhance adherence to CR. Intervention staff included psychologists and nutritionists who provided individual and group counseling and utilized a centralized interactive database to monitor interventionists’ practices and participants. Caloric intake was objectively measured using the intake balance method; energy intake was calculated from the difference between changes in energy stores (assessed by dual energy X-ray absorptiometry), and total energy expenditure (TEE) assessed by the doubly-labeled water method. Analyses evaluated the impact of CR on circulating DNA methylation, RNA transcripts, metabolic intermediates and proteins in blood, fat, and skeletal muscle, as well as relating these changes to the intricate biobehavioral measures.",
+   "created_at": "2026-12-02T06:18:47.361Z",
+   "data_availability_statement": null,
+   "study_research_area": "Aging; Nutrition",
+   "selection_criteria_inclusion": "- Age between 21-50 years (inclusive) for men and 21-47 years (inclusive) for women\r\n- Body mass index (BMI) greater than or equal to 22 and less than 28\r\n- Female participants must use acceptable forms of contraception and be willing to continue using such a method while enrolled in the study",
+   "study_id": 361,
+   "general_description": "Aging is a complex physiological process characterized by molecular impairments of cell and organ function, increased vulnerability to disease, and eventual demise of the organism. Aging biology has been informed through studies of caloric restriction (CR), defined as a dietary intervention that reduces calorie intake while maintaining proper micronutrient and vitamin nutrition. In the mid-1930s, McCay and coworkers were the first to observe that CR extended the lifespan of rats. More recently, CR has been found to increase the median and maximum of lifespan across a wide range of species including yeast, worm, spiders, flies, fish, mice, rats and perhaps longer-lived species, including monkeys. Although it is unlikely clinical trials will conclusively determine whether CR increases median or maximal lifespan in humans, the Comprehensive Assessment of the Long-term Effects of Reducing Intake of Energy (CALERIE) study was designed to investigate the effects of medium-term CR on human aging biology."
+  },
+  "sort": [
+   "CALERIE"
+  ]
+ }
+]

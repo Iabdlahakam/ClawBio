@@ -208,7 +208,7 @@ def test_fixture_repos_cover_every_access_class_and_filter_by_repository():
     src = R.FixtureRepos(DEMO)
     out = src.search("SYNTHETIC DEMO", repositories=R.REPOSITORIES)
     by = {r["repository"]: r for r in out["records"]}
-    assert set(by) == {"Zenodo", "Dryad", "Figshare", "dbGaP", "BioLINCC"}
+    assert set(by) == {"Zenodo", "Dryad", "Figshare", "dbGaP", "BioLINCC", "Mendeley Data", "NIDDK Central Repository"}
     assert by["Zenodo"]["license"]["open"] and by["Figshare"]["license"]["open"] is False
     assert by["dbGaP"]["access"] == "controlled" and by["BioLINCC"]["access"] == "request"
     only = src.search("SYNTHETIC DEMO", repositories=("dryad",))

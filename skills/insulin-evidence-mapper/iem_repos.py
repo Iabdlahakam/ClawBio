@@ -1,7 +1,8 @@
 """iem_repos.py: search public data repositories beyond GEO, and decide what may be downloaded.
 
-Repositories: Zenodo, Figshare, Dryad (open deposits), dbGaP and BioLINCC (controlled or by-request: listed,
-never downloaded), and the supplementary files of PubMed papers (via Europe PMC).
+Repositories: Zenodo, Figshare, Dryad, Mendeley Data (open deposits), dbGaP, BioLINCC and the NIDDK Central
+Repository (controlled, by request or by application: listed, never downloaded), and the supplementary files of
+PubMed papers (via Europe PMC).
 
 Access rules that hold everywhere in this module:
 
@@ -9,15 +10,16 @@ Access rules that hold everywhere in this module:
 * A record is downloadable only if its access is open AND its licence is an open one (CC0, CC BY, CC BY-SA,
   ODC-By, ODbL, PDDL). NC and ND licences, missing licences, embargoed, restricted, controlled and by-request
   records are never downloadable.
-* dbGaP and BioLINCC records carry no files: getting that data needs an access application, so this skill does
-  not touch it.
+* dbGaP, BioLINCC and NIDDK-CR records carry no files: getting that data needs an access application, so this
+  skill does not touch it.
 * A repository that cannot be reached becomes a warning. Nothing is invented to fill its place.
 
 Public surface:
     classify_license, downloadable_files, supplement_record
     parse_dryad_search, parse_dryad_files, parse_figshare_search, parse_figshare_article, parse_zenodo,
     parse_gap_esummary, parse_biolincc_html, parse_europepmc_supplements
-    RepoClient.search(...), RepoClient.supplements(...)
+    mendeley_id, parse_datacite_mendeley, parse_mendeley_dataset, parse_niddk_page, parse_niddk_studies
+    RepoClient.search(...), RepoClient.supplements(...), RepoClient.mendeley_dataset(...)
 """
 
 from __future__ import annotations
@@ -33,8 +35,11 @@ import requests
 
 _HEADERS = {"User-Agent": "clawbio-insulin-evidence-mapper/0.2"}
 _TIMEOUT = 60
-REPOSITORIES = ("zenodo", "figshare", "dryad", "dbgap", "biolincc")
-_NAMES = {"zenodo": "Zenodo", "figshare": "Figshare", "dryad": "Dryad", "dbgap": "dbGaP", "biolincc": "BioLINCC"}
+REPOSITORIES = ("zenodo", "figshare", "dryad", "dbgap", "biolincc", "mendeley", "niddk")
+_NAMES = {"zenodo": "Zenodo", "figshare": "Figshare", "dryad": "Dryad", "dbgap": "dbGaP", "biolincc": "BioLINCC",
+          "mendeley": "Mendeley Data", "niddk": "NIDDK Central Repository"}
+NIDDK_PAGE_SIZE = 50
+MENDELEY_TRIES = 3
 DATA_EXTENSIONS = {"csv", "tsv", "txt", "xlsx", "zip"}  # legacy .xls cannot be opened by this skill
 _XLINK = "{http://www.w3.org/1999/xlink}href"
 
@@ -195,6 +200,139 @@ def parse_biolincc_html(text: str) -> list[dict]:
     return out
 
 
+# --------------------------------------------------------------------------- Mendeley Data
+_MENDELEY_ID = r"([a-z0-9]{10})"
+
+
+def mendeley_id(ref) -> str:
+    """The 10-character dataset id from a Mendeley DOI, dataset URL or bare id. Anything else is a ValueError, so a
+    reference can never steer a request to another host or path."""
+    t = re.sub(r"^doi:\s*", "", str(ref or "").strip().lower())
+    for pat in (rf"(?:https?://(?:dx\.)?doi\.org/)?10\.17632/{_MENDELEY_ID}(?:\.\d+)?",
+                rf"https://data\.mendeley\.com/datasets/{_MENDELEY_ID}(?:/\d+)?/?", _MENDELEY_ID):
+        m = re.fullmatch(pat, t)
+        if m:
+            return m.group(1)
+    raise ValueError(f"not a Mendeley Data DOI, dataset URL or id: {str(ref)[:60]!r}")
+
+
+def parse_datacite_mendeley(obj: dict) -> list[str]:
+    """Mendeley dataset ids (each once, in order) from a DataCite /dois response restricted to prefix 10.17632."""
+    out: list[str] = []
+    for x in (obj or {}).get("data") or []:
+        m = re.fullmatch(rf"10\.17632/{_MENDELEY_ID}(?:\.\d+)?", str((x or {}).get("id") or "").lower())
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+    return out
+
+
+def parse_mendeley_dataset(obj: dict) -> dict:
+    ident = mendeley_id(obj.get("id"))
+    lic = obj.get("data_licence") or {}
+    lic_text = " ".join(x for x in (lic.get("short_name") or lic.get("full_name"), lic.get("url")) if x)
+    public = bool(obj.get("available", True)) and not obj.get("confidential") and not obj.get("embargo_date")
+    raw = [f for f in obj.get("files") or [] if f.get("status") in (None, "COMPLETED")]
+    counts: dict[str, int] = {}
+    for f in raw:
+        counts[f.get("filename", "")] = counts.get(f.get("filename", ""), 0) + 1
+    files, used = [], set()
+    for f in raw:
+        orig = f.get("filename", "")
+        name = orig
+        if counts[orig] > 1:  # the same name in several folders: keep them apart
+            stem, dot, ext = orig.rpartition(".")
+            tag = (f.get("folder_id") or "")[:8] or "folder"
+            name = f"{stem}__{tag}.{ext}" if dot else f"{orig}__{tag}"
+        n = 2
+        while name in used:
+            name, n = f"{name}_{n}", n + 1
+        used.add(name)
+        cd = f.get("content_details") or {}
+        files.append({"name": name, "size": cd.get("size") or f.get("size"), "ext": _ext(orig),
+                      "url": cd.get("download_url"), "md5": "", "sha256": cd.get("sha256_hash") or ""})
+    return _rec("Mendeley Data", f"mendeley:{ident}", obj.get("name"),
+                (obj.get("links") or {}).get("view") or f"https://data.mendeley.com/datasets/{ident}", lic_text,
+                access="open" if public else "restricted", description=obj.get("description", ""), files=files,
+                published=obj.get("publish_date", ""), doi=(obj.get("doi") or {}).get("id", ""))
+
+
+# --------------------------------------------------------------------------- NIDDK Central Repository (by application)
+NIDDK_LIST_URL = "https://repository.niddk.nih.gov/search/study/"
+_NIDDK_CLAMP = re.compile(r"\bclamps?\b|euglycemic|hyperinsulin(?:a)?emic", re.I)
+_NIDDK_EUGLY = re.compile(r"euglycemic", re.I)
+_NIDDK_SENS = re.compile(r"insulin[\s-]+sensitiv|glucose disposal|\bM[-\s]?values?\b|\bM/I\b", re.I)
+
+
+def parse_niddk_page(html_text: str) -> tuple[list, int]:
+    """(hits, total) from the page data (`__NEXT_DATA__`) of an NIDDK-CR study listing."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', html_text or "", re.S)
+    if not m:
+        raise ValueError("NIDDK-CR page carries no page data")
+    try:
+        sr = json.loads(m.group(1))["props"]["pageProps"]["searchResults"]["hits"]
+        return list(sr.get("hits") or []), int((sr.get("total") or {}).get("value", 0))
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"unexpected NIDDK-CR page data: {exc}") from exc
+
+
+def _niddk_text(src: dict) -> list[tuple[str, str]]:
+    out = []
+    for k, v in src.items():
+        if k == "slug":
+            continue
+        vals = v if isinstance(v, list) else [v]
+        out += [(k, re.sub(r"\s+", " ", x)) for x in vals if isinstance(x, str) and x.strip()]
+    return out
+
+
+def _niddk_find(pat: re.Pattern, fields: list[tuple[str, str]]):
+    for k, t in fields:
+        m = pat.search(t)
+        if m:
+            return f"{k}: ...{t[max(0, m.start() - 70):m.end() + 70].strip()}..."
+    return None
+
+
+def parse_niddk_studies(hits: list) -> list[dict]:
+    """Studies whose catalogue entry states a clamp (clamp_stated) or mentions insulin sensitivity / M value / glucose
+    disposal. None is ever open: access is `request` (application to the NIDDK-CR), `external` (held by another
+    repository) or `not_available`; each has a study-page link and no files. `euglycemic_stated` is true
+    only when the entry itself says "euglycemic": a study is never described as euglycemic on the strength of
+    anything else. Clamp-stated studies come first; the order does not depend on the input order."""
+    found = []
+    for h in hits or []:
+        src = (h or {}).get("_source")
+        if not isinstance(src, dict) or not h.get("_id") or not src.get("name"):
+            continue
+        fields = _niddk_text(src)
+        clamp = _niddk_find(_NIDDK_CLAMP, fields)
+        sens = None if clamp else _niddk_find(_NIDDK_SENS, fields)
+        if not (clamp or sens):
+            continue
+        sid = str(h["_id"])
+        n = str(src.get("study_population_size") or "").strip()
+        desc = ("The catalogue entry states a clamp; its type and protocol are on the study page."
+                if clamp else
+                "The catalogue entry mentions insulin sensitivity; a clamp is not stated in the entry (check the study page).")
+        avail = (src.get("has_data") or "").strip()
+        ext = (src.get("external_repository_name") or "").strip() or "another repository"
+        if avail == "Data Available for Request":
+            access, note = "request", ("Access by application through the NIDDK Central Repository: the data are not public. "
+                                       "Not downloaded; this skill makes no application.")
+        elif avail == "Data Available Externally":
+            access, note = "external", (f"The entry says the data are held outside the NIDDK-CR, at {ext}; access is set by "
+                                        "that repository. Not downloaded; this skill makes no application.")
+        else:
+            access, note = "not_available", (f"The entry's data status is '{avail or 'not stated'}': no data can be requested "
+                                             "from the NIDDK-CR now. Not downloaded.")
+        found.append(_rec("NIDDK Central Repository", f"niddk:{sid}", src["name"], f"https://repository.niddk.nih.gov/study/{sid}/",
+                          "", access=access, description=desc, acronym=src.get("acronym") or "",
+                          n_participants=int(n) if n.isdigit() else None, data_availability=avail,
+                          clamp_stated=bool(clamp), euglycemic_stated=any(_NIDDK_EUGLY.search(t) for _, t in fields),
+                          match_evidence=clamp or sens, access_note=note))
+    return sorted(found, key=lambda r: (not r["clamp_stated"], int(r["accession"].split(":")[1]) if r["accession"].split(":")[1].isdigit() else 0, r["accession"]))
+
+
 # --------------------------------------------------------------------------- paper supplements (Europe PMC)
 def parse_europepmc_supplements(xml_text: str, pmcid: str) -> dict:
     root = ET.fromstring(xml_text)
@@ -233,6 +371,8 @@ class RepoClient:
     def __init__(self, delay: float = 0.4):
         self.delay = delay
         self._last = 0.0
+        self._niddk_cache = None
+        self.retry_wait = 2.0  # seconds, times the attempt number, between retries of a transient server error
 
     def _wait(self):
         wait = self.delay - (time.monotonic() - self._last)
@@ -283,6 +423,49 @@ class RepoClient:
 
     def _biolincc(self, q, n):
         return parse_biolincc_html(self._get("https://biolincc.nhlbi.nih.gov/studies/", {"q": q}).text)[:n]
+
+    def mendeley_dataset(self, ref) -> dict:
+        """One Mendeley dataset by DOI, URL or id. Retries when the API answers with an HTML page (seen once)."""
+        ident = mendeley_id(ref)
+        last: Exception | None = None
+        for attempt in range(MENDELEY_TRIES):
+            try:
+                obj = self._get(f"https://data.mendeley.com/public-api/datasets/{ident}").json()
+            except ValueError as exc:  # an HTML page instead of JSON
+                last = exc
+            except requests.HTTPError as exc:
+                status = getattr(exc.response, "status_code", 0) or 0
+                if status < 500:  # 404 and the like will not change on a retry
+                    raise
+                last = exc
+            else:
+                if mendeley_id(obj.get("id")) != ident:
+                    raise ValueError("Mendeley Data returned a different dataset")
+                return parse_mendeley_dataset(obj)
+            if attempt + 1 < MENDELEY_TRIES:
+                time.sleep(self.retry_wait * (attempt + 1))
+        if isinstance(last, requests.HTTPError):
+            raise last
+        raise ValueError("Mendeley Data answered with a page that is not JSON")
+
+    def _mendeley(self, q, n):
+        found = self._get("https://api.datacite.org/dois", {"query": q, "prefix": "10.17632", "resource-type-id": "dataset",
+                                                            "page[size]": n}).json()
+        return [self.mendeley_dataset(i) for i in parse_datacite_mendeley(found)[:n]]
+
+    def _niddk(self, q, n):
+        """The site's text search runs in the browser, so the whole study listing is read (cached) and filtered here.
+        Nothing about the question is sent."""
+        if self._niddk_cache is None:
+            hits, page = [], 1
+            while page <= 20:
+                got, total = parse_niddk_page(self._get(NIDDK_LIST_URL, {"size": NIDDK_PAGE_SIZE, "page": page}).text)
+                hits += got
+                if not got or len(hits) >= total:
+                    break
+                page += 1
+            self._niddk_cache = hits
+        return parse_niddk_studies(self._niddk_cache)[:n]
 
     def search(self, question: str, repositories=REPOSITORIES, per_repo: int = 10) -> dict:
         unknown = [r for r in repositories if r not in REPOSITORIES]
@@ -356,6 +539,9 @@ class FixtureRepos:
         recs = [self._record(r) for r in self._fx["records"] if r["repository"] in wanted]
         return {"query": question, "records": recs, "warnings": [],
                 "repositories_searched": [_NAMES[k] for k in repositories], "repositories_failed": []}
+
+    def mendeley_dataset(self, ref) -> dict:
+        raise ValueError("the offline demo has no Mendeley lookups")
 
     def supplements(self, papers: list[dict], limit: int = 20) -> dict:
         recs = []

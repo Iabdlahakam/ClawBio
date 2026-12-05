@@ -140,7 +140,8 @@ def test_unreachable_repositories_are_reported_not_hidden_or_invented(tmp_path, 
     M.main(["--query", "insulin resistance clamp", "--output", str(tmp_path)])
     res = json.loads((tmp_path / "result.json").read_text())
     other = res["data"]["other_sources"]
-    assert set(other["repositories_failed"]) == {"Zenodo", "Figshare", "Dryad", "dbGaP", "BioLINCC"}
+    assert set(other["repositories_failed"]) == {"Zenodo", "Figshare", "Dryad", "dbGaP", "BioLINCC", "Mendeley Data",
+                                                       "NIDDK Central Repository"}
     assert other["records"] == [] and any("not searched" in w for w in res["data"]["warnings"])
     assert "not searched (failed)" in (tmp_path / "report.md").read_text(encoding="utf-8")
 

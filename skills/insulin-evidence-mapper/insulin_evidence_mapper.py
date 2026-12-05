@@ -26,6 +26,8 @@ import re
 import sys
 from pathlib import Path
 
+import requests
+
 _HERE = Path(__file__).resolve().parent
 _PROJECT_ROOT = _HERE.parent.parent
 if str(_PROJECT_ROOT) not in sys.path:
@@ -201,6 +203,14 @@ def collect_other_sources(args, collected: dict, question: str, analyses: list[s
         records += res["records"]
         warnings += res["warnings"]
         searched, failed = res["repositories_searched"], res["repositories_failed"]
+    for ref in getattr(args, "include_mendeley", None) or []:
+        try:
+            rec = client.mendeley_dataset(ref)
+        except (requests.RequestException, ValueError) as exc:
+            warnings.append(f"Mendeley dataset {ref}: {type(exc).__name__}: {str(exc)[:160]}; it was not assessed")
+            continue
+        if all(r["accession"] != rec["accession"] for r in records):
+            records.append(rec)
     supplements_checked = 0
     if args.supplements:
         papers = [{"pmid": p["pmid"], "title": p["title"], "url": p["url"]} for p in collected["papers"]]
@@ -470,7 +480,9 @@ def _parser() -> argparse.ArgumentParser:
                    help="Analysis '<index>-vs-clamp' or '<index>-vs-fsivgtt' (repeatable; any index in indices.json; "
                         f"default {DEFAULT_ANALYSIS}). FSIVGTT is a secondary reference, not a clamp")
     p.add_argument("--indices", type=Path, help="insulin-index-review indices.json (default: insulin-index-review's offline demo output)")
-    p.add_argument("--repositories", default="all", help="Comma list of zenodo,figshare,dryad,dbgap,biolincc; 'all' (default) or 'none'")
+    p.add_argument("--repositories", default="all", help="Comma list of zenodo,figshare,dryad,dbgap,biolincc,mendeley,niddk; 'all' (default) or 'none'")
+    p.add_argument("--include-mendeley", action="append", metavar="DOI_OR_URL",
+                   help="Also assess this Mendeley Data dataset (DOI, dataset URL or id; repeatable), e.g. 10.17632/9z7ncwvxnz")
     p.add_argument("--max-repo-records", type=int, default=10, help="Records to read per repository (default 10)")
     p.add_argument("--no-supplements", dest="supplements", action="store_false", help="Skip the papers' supplementary files")
     p.add_argument("--download-open", type=Path, metavar="DIR",
@@ -497,6 +509,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.error("--max-repo-records must be positive")
     try:
         args.repositories = _repo_list(args.repositories)
+        args.include_mendeley = list(dict.fromkeys(iem_repos.mendeley_id(r) for r in args.include_mendeley or []))
     except ValueError as exc:
         parser.error(str(exc))
 
@@ -589,7 +602,8 @@ def main(argv: list[str] | None = None) -> None:
                                 "supplements_checked": other["supplements_checked"], "records": other["inspected"]},
               "downloads": downloads},
         input_checksum=input_checksum,
-        datasets={"literature": "PubMed", "series": "GEO", "repositories": "Zenodo, Figshare, Dryad, dbGaP, BioLINCC, Europe PMC"}
+        datasets={"literature": "PubMed", "series": "GEO",
+                  "repositories": "Zenodo, Figshare, Dryad, Mendeley Data, dbGaP, BioLINCC, NIDDK Central Repository, Europe PMC"}
         if not args.demo else {"synthetic": "examples/synthetic_demo"},
     )
     cmd: list = ["--output", ReproPath(out, anchor="output_dir")]
@@ -605,6 +619,8 @@ def main(argv: list[str] | None = None) -> None:
         cmd.append("--no-supplements")
     for a in analyses:
         cmd += ["--analysis", a]
+    for ref in args.include_mendeley:
+        cmd += ["--include-mendeley", ref]
     if args.indices:
         cmd += ["--indices", ReproPath(args.indices.expanduser().resolve(), anchor="auto")]
     if args.curation:

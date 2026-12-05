@@ -1,0 +1,377 @@
+[
+ {
+  "_index": "study_v001",
+  "_id": "27",
+  "_score": null,
+  "_source": {
+   "study_cohort_size_range": "1001 - 2000",
+   "clinical_trials_url": "{https://clinicaltrials.gov/study/NCT01619475,https://clinicaltrials.gov/study/NCT02073435,https://clinicaltrials.gov/study/NCT00096733,https://clinicaltrials.gov/study/NCT00135798}",
+   "study_procedure_array": [
+    "Liver Transplantation"
+   ],
+   "study_keywords_array": [
+    "Deceased Donor Liver Transplant",
+    "Allograft",
+    "Liver Disease",
+    "Liver Transplant",
+    "Liver Replacement"
+   ],
+   "study_genomic_types": null,
+   "study_end_date": "2014-08",
+   "external_repository_array": [
+    "GenBank"
+   ],
+   "study_research_area_array": [
+    "Liver Disease"
+   ],
+   "study_type": "Observational",
+   "slug": "a2all1",
+   "modified_at": "2024-07-23T00:34:23.169Z",
+   "external_repository_name": "NIDDK-CR",
+   "study_condition": "Cancer; Hepatocellular Carcinoma; Cirrhosis of Liver",
+   "acronym": "A2ALL",
+   "study_network": null,
+   "@version": "1",
+   "study_start_date": "2003-02",
+   "study_medication_array": [
+    "Immunosuppressant"
+   ],
+   "division_array": [
+    "Division of Digestive Diseases and Nutrition (DDN)"
+   ],
+   "objective_secondary": "Secondary objectives included addressing selected biological and clinical issues in transplantation structured around the comparison between DDLT and AALDLT.",
+   "study_genomic_types_array": null,
+   "objective_primary": "The primary study objective of the A2ALL Retrospective Cohort Study is to determine whether the decision to undergo adult-to-adult living donor liver transplant is beneficial for the patients who choose this type of transplant. The principal hypothesis was that receipt of a living liver allograft leads to better long term outcomes for liver transplant candidates than pursuit of cadaveric transplant.",
+   "doi": "https://doi.org/10.58020/wyz7-0r97",
+   "study_image_types_array": [
+    "Angiogram",
+    "Computed Tomography (CT) Scan",
+    "Magnetic Resonance Imaging (MRI)"
+   ],
+   "image_availability": "Images Available for Request",
+   "study_target_population_array": [
+    "Adults",
+    "Transplant Patients"
+   ],
+   "specimen_availability": "Specimens Available for Request",
+   "network_id": null,
+   "study_population_size": 1603,
+   "study_procedure": "Liver Transplantation",
+   "study_medication": "Immunosuppressant",
+   "external_repository": "GenBank",
+   "resource_use_acknowledgment": "The A2ALL study was conducted by the study investigators and supported by the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). The resources from the A2ALL (https://doi.org/10.58020/wyz7-0r97) study reported here were supplied by NIDDK Central Repository (NIDDK-CR) and are available for request at https://repository.niddk.nih.gov. This manuscript was not prepared under the auspices of the A2ALL study and does not necessarily reflect the opinions or views of the A2ALL study, NIDDK-CR, or NIDDK.",
+   "study_website": null,
+   "@timestamp": "2026-12-03T15:40:02.899Z",
+   "study_specimen_types_array": [
+    "Lymphocytes",
+    "Serum",
+    "Cells",
+    "EBV Transformed Cell Lines",
+    "Liver Tissue"
+   ],
+   "study_citation": "Merion, Robert (2019). Adult Living Donor Liver Transplantation Studies (A2ALL) (Version 3) [Dataset] NIDDK Central Repository. https://doi.org/10.58020/wyz7-0r97",
+   "study_target_population": "Adults; Transplant Patients",
+   "has_data": "Data Available for Request",
+   "name": "Adult Living Donor Liver Transplantation Studies",
+   "study_image_types": "Angiogram; Computed Tomography (CT) Scan; Magnetic Resonance Imaging (MRI)",
+   "division": "Division of Digestive Diseases and Nutrition (DDN)",
+   "study_specimen_types": "Lymphocytes; Serum; Cells; EBV Transformed Cell Lines; Liver Tissue",
+   "study_sites_number": "9",
+   "selection_criteria_exclusion": null,
+   "outcome": "The A2ALL study showed evidence that AALDLT is a viable option for liver replacement. The donor characteristics associated with acceptance were younger age and cold ischemia time of the right lobe graft. Additionally, data demonstrated that AALDLT is a procedure in which center experience plays a significant role in outcome, with outcomes that improve with experience.",
+   "study_keywords": "Deceased Donor Liver Transplant; Allograft; Liver Disease; Liver Transplant; Liver Replacement",
+   "dbgap_link": null,
+   "study_condition_array": [
+    "Cancer",
+    "Hepatocellular Carcinoma",
+    "Cirrhosis of Liver"
+   ],
+   "main_outcome_measures": "A comparison of the mortality of AALDLT patients to the mortality of patients who have not yet received AALDLT was used as the primary outcome measure. The survival and rejection episodes for AALDLT vs. cadaveric recipients from time of transplant were also compared.",
+   "created_at": "2004-03-29T20:18:37.000Z",
+   "data_availability_statement": "Data from Adult Living Donor Liver Transplantation Studies (A2ALL) [(Version 3) https://doi.org/10.58020/wyz7-0r97] reported here are available for request at the NIDDK Central Repository (NIDDK-CR) website, Resources for Research (R4R), https://repository.niddk.nih.gov/.",
+   "study_research_area": "Liver Disease",
+   "selection_criteria_inclusion": "The eligibility criteria for recipients included:\n\n- Potential recipient listed for single organ (liver) transplantation\n- Eligible for AALDLT\n- At least 18 years of age at the time of donor history and physical exam\n- Indication for transplant of non-fulminant liver disease\n- Potential donor identified and scheduled for evaluation (history and physical examination) within four weeks\n\nThe eligibility criteria for donors included:\n\n- Met donor criteria of the transplant center\n- At least 18 years of age at the time of donation\n- Evaluated with a history and physical examination at the transplantation center",
+   "study_id": 27,
+   "general_description": "The Adult-to-Adult Living Donor Liver Transplantation Cohort Study (A2ALL) was a consortium of 9 U.S. liver transplant centers performing adult-to-adult living donor liver transplant (AALDLT) with the primary goal of examining outcomes of AALDLT versus deceased donor liver transplant (DDLT).  AALDLT is a relatively new procedure increasingly used at major transplantation centers. Relatively small numbers of cases are performed at any one center and approaches to the patient and donor are too diverse across centers to provide reliable and generalizable information on donor and recipient outcomes from individual centers. Therefore, the consortium was organized to accrue and follow sufficient numbers of patients being considered for and undergoing AALDLT to provide generalizable results from adequately powered studies.\r\n\r\nThe Adult to Adult Living Donor Liver Transplantation Cohort Study (A2ALL) consisted of both retrospective and prospective studies of AALDLT. Legacy data from the A2ALL retrospective cohort is housed in the NIDDK Data Repository. The A2ALL retrospective cohort comprised 819 adult patients, each with a potential living donor, evaluated between January 1, 1998 and February 28, 2003. The retrospective study was designed to gain initial insights into outcomes associated with liver transplant procedures, with data drawn from existing medical records and patient materials. It was hypothesized that pursuit of a living liver allograft leads to decreased pre-transplant morbidity and mortality and better long term outcomes for patients starting from the point at which listed patients have a potential donor evaluated (at least a history and physical examination). The study analyzed numerous variables to determine the factors influencing allograft survival in recipients.\r\n \r\nThe A2ALL study showed evidence that AALDLT is a viable option for liver replacement with outcomes that improve with center experience. Donor characteristics associated with survival included younger age and cold ischemia time of the right lobe graft. \r\n\r\nMRI and CT Scan images from subjects enrolled in A2ALL are not included in the data package, but are available upon request."
+  },
+  "sort": [
+   "A2ALL"
+  ]
+ },
+ {
+  "_index": "study_v001",
+  "_id": "270",
+  "_score": null,
+  "_source": {
+   "study_cohort_size_range": "1 - 250",
+   "clinical_trials_url": "{https://clinicaltrials.gov/ct2/show/NCT01763346}",
+   "study_procedure_array": [
+    "Laparoscopic Adjustable Gastric Banding"
+   ],
+   "study_keywords_array": [
+    "Diabetes Mellitus, Type 2",
+    "Metformin",
+    "Beta-Cell Function",
+    "Restoring Insulin Secretion",
+    "Gastric Banding",
+    "Prediabetic State"
+   ],
+   "study_genomic_types": null,
+   "study_end_date": "2018-06",
+   "external_repository_array": null,
+   "study_research_area_array": [
+    "Obesity",
+    "Diabetes",
+    "Multidisciplinary Research"
+   ],
+   "study_type": "Interventional",
+   "slug": "rise_betafat",
+   "modified_at": "2024-08-14T21:26:58.266Z",
+   "external_repository_name": "NIDDK-CR",
+   "study_condition": "Prediabetes Syndrome; Type 2 Diabetes Mellitus",
+   "acronym": "BetaFat",
+   "study_network": "The RISE Consortium (RISE)",
+   "@version": "1",
+   "study_start_date": "2013-06",
+   "study_medication_array": [
+    "Metformin"
+   ],
+   "division_array": [
+    "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)"
+   ],
+   "objective_secondary": null,
+   "study_genomic_types_array": null,
+   "objective_primary": "The aim of the BetaFat study was to determine whether gastric banding would be better than metformin at maintaining or restoring beta-cell function in mildly to moderately obese individuals with prediabetes or recently diagnosed type 2 diabetes.",
+   "doi": "https://doi.org/10.58020/7nt7-nf08",
+   "study_image_types_array": null,
+   "image_availability": null,
+   "study_target_population_array": [
+    "Adults"
+   ],
+   "specimen_availability": "Specimens Available for Request",
+   "network_id": 158,
+   "study_population_size": 77,
+   "study_procedure": "Laparoscopic Adjustable Gastric Banding",
+   "study_medication": "Metformin",
+   "external_repository": null,
+   "resource_use_acknowledgment": "The BetaFat study was conducted by the study investigators and supported by the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). The resources from the BetaFat (https://doi.org/10.58020/7nt7-nf08) study reported here were supplied by NIDDK Central Repository (NIDDK-CR) and are available for request at https://repository.niddk.nih.gov. This manuscript was not prepared under the auspices of the BetaFat study and does not necessarily reflect the opinions or views of the BetaFat study, NIDDK-CR, or NIDDK.",
+   "study_website": null,
+   "@timestamp": "2026-12-03T15:40:03.002Z",
+   "study_specimen_types_array": [
+    "Plasma",
+    "Serum"
+   ],
+   "study_citation": "Braffett, Barbara (2021). Beta Cell Restoration Through Fat Mitigation (BetaFat) (Version 1) [Dataset] NIDDK Central Repository. https://doi.org/10.58020/7nt7-nf08",
+   "study_target_population": "Adults",
+   "has_data": "Data Available for Request",
+   "name": "Beta Cell Restoration Through Fat Mitigation",
+   "study_image_types": null,
+   "division": "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)",
+   "study_specimen_types": "Plasma; Serum",
+   "study_sites_number": "1",
+   "selection_criteria_exclusion": "Individuals were excluded from participation if they were anemic or had known coagulopathy; had contraindications to gastric binding and MRI; excessive alcohol consumption; thyroid disease that was not sufficiently treated; cardiovascular disease; serum AST more than three times the upper limit of normal; renal disease or serum potassium abnormality; active infection; or an underlying disease or condition that would affect glucose metabolism, limit life span, increase the risk of intervention, prevent or limit study participation, or interfere with study procedures and/or outcomes.",
+   "outcome": "Study outcomes show that metformin and gastric banding had comparable effects in improving insulin sensitivity in patients with prediabetes or recently diagnosed type 2 diabetes. Both treatment groups exhibited some improvements in beta-cell function and glycemia during the study period. Also, those in the gastric banding group lost more weight and experienced faster weight loss than the patients in the metformin group. Although both treatment groups had similar results with reducing the progression of type 2 diabetes over the two-year study period, additional studies are needed to determine the long-term benefits of gastric banding versus metformin treatment.",
+   "study_keywords": "Diabetes Mellitus, Type 2; Metformin; Beta-Cell Function; Restoring Insulin Secretion; Gastric Banding; Prediabetic State",
+   "dbgap_link": null,
+   "study_condition_array": [
+    "Prediabetes Syndrome",
+    "Type 2 Diabetes Mellitus"
+   ],
+   "main_outcome_measures": "Primary Outcome Measure:\r\nStudy participants were assessed for change in steady-state beta-cell compensation for insulin resistance from baseline to 24 months. The results were compared between the treatment groups.\r\n\r\nSecondary Outcome Measure:\r\nParticipants were also evaluated for change in blood glucose levels during the study period.",
+   "created_at": "2020-09-19T05:09:44.780Z",
+   "data_availability_statement": "Data from Beta Cell Restoration Through Fat Mitigation (BetaFat) [(Version 1) https://doi.org/10.58020/7nt7-nf08] reported here are available for request at the NIDDK Central Repository (NIDDK-CR) website, Resources for Research (R4R), https://repository.niddk.nih.gov/.",
+   "study_research_area": "Obesity; Diabetes; Multidisciplinary Research",
+   "selection_criteria_inclusion": "Study participants were age 22 – 65 years; had prediabetes or diabetes for less than one year and did not receive any glucose-lowering medication, except during pregnancy; body mass index 30 – 40 kg/m2; participated in a diet, exercise, and lifestyle intervention program for at least two months within two years prior to screening; and met the glucose and HbA1c requirements.",
+   "study_id": 270,
+   "general_description": "Obesity is one of the key risk factors in the development of type 2 diabetes.  Research has shown that excess body mass is linked to insulin resistance and loss of beta-cell function, which are precursors of type 2 diabetes. Clinical studies indicate medication and weight loss attained through lifestyle changes are both effective at slowing the progression of the disease by mitigating the effects of obesity on beta-cell function. The Beta Cell Restoration Through Fat Mitigation (BetaFat) Study was created to determine if weight loss through gastric banding surgery would be more effective than metformin medication at sustaining or improving beta-cell function in individuals with prediabetes or early type 2 diabetes, who are also mildly to moderately obese. \r\n\r\nBetaFat, a component of the Restoring Insulin Secretion (RISE) Consortium, was a two-arm, unblinded clinical trial. Study participants were recruited at the University of Southern California and randomized into two intervention groups.  One group received gastric banding surgery and the other group was treated with metformin. Patients underwent assessments at baseline and at predetermined intervals during the 24-month study period. Beta-cell function, insulin sensitivity, and blood glucose levels were regularly evaluated during the study period. Participants were also monitored for adverse effects to the interventions."
+  },
+  "sort": [
+   "BetaFat"
+  ]
+ },
+ {
+  "_index": "study_v001",
+  "_id": "268",
+  "_score": null,
+  "_source": {
+   "study_cohort_size_range": "251 - 500",
+   "clinical_trials_url": "{https://clinicaltrials.gov/ct2/show/NCT01779362}",
+   "study_procedure_array": [
+    "None"
+   ],
+   "study_keywords_array": [
+    "Insulin Sensitivity, M/I",
+    "Diabetes Research",
+    "Plasma Glucose",
+    "Beta-Cell Function",
+    "Metaformin",
+    "Renal Disease",
+    "Glucose Tolerance"
+   ],
+   "study_genomic_types": null,
+   "study_end_date": "2019-08",
+   "external_repository_array": null,
+   "study_research_area_array": [
+    "Diabetes"
+   ],
+   "study_type": "Interventional",
+   "slug": "rise_adult",
+   "modified_at": "2024-08-14T21:23:50.543Z",
+   "external_repository_name": "NIDDK-CR",
+   "study_condition": "Type 2 Diabetes Mellitus; Prediabetes Syndrome",
+   "acronym": "RISE Adult Medication",
+   "study_network": "The RISE Consortium (RISE)",
+   "@version": "1",
+   "study_start_date": "2013-04",
+   "study_medication_array": [
+    "Metformin",
+    "Liraglutide",
+    "Insulin Glargine"
+   ],
+   "division_array": [
+    "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)"
+   ],
+   "objective_secondary": null,
+   "study_genomic_types_array": null,
+   "objective_primary": "The purpose of the RISE Adult Medication Study was to determine if pharmacologic intervention could sustain or enhance beta-cell function in adults who were prediabetic or recently diagnosed with type 2 diabetes, and if the effects could be maintained after treatment withdrawal.",
+   "doi": "https://doi.org/10.58020/5tam-z580",
+   "study_image_types_array": null,
+   "image_availability": null,
+   "study_target_population_array": [
+    "Adults"
+   ],
+   "specimen_availability": "Specimens Available for Request",
+   "network_id": 158,
+   "study_population_size": 264,
+   "study_procedure": "None",
+   "study_medication": "Metformin; Liraglutide; Insulin Glargine",
+   "external_repository": null,
+   "resource_use_acknowledgment": "The RISE Adult Medication study was conducted by the study investigators and supported by the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). The resources from the RISE Adult Medication (https://doi.org/10.58020/5tam-z580) study reported here were supplied by NIDDK Central Repository (NIDDK-CR) and are available for request at https://repository.niddk.nih.gov. This manuscript was not prepared under the auspices of the RISE Adult Medication study and does not necessarily reflect the opinions or views of the RISE Adult Medication study, NIDDK-CR, or NIDDK.",
+   "study_website": null,
+   "@timestamp": "2026-12-03T15:40:03.002Z",
+   "study_specimen_types_array": [
+    "Serum",
+    "Plasma"
+   ],
+   "study_citation": "Edelstein, Sharon (2020). Restoring Insulin Secretion - Adult Medication Study (RISE Adult Medication) (Version 1) [Dataset] NIDDK Central Repository. https://doi.org/10.58020/5tam-z580",
+   "study_target_population": "Adults",
+   "has_data": "Data Available for Request",
+   "name": "Restoring Insulin Secretion - Adult Medication Study",
+   "study_image_types": null,
+   "division": "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)",
+   "study_specimen_types": "Serum; Plasma",
+   "study_sites_number": "3",
+   "selection_criteria_exclusion": "Individuals were excluded from participation if they had cardiovascular disease or another condition that would prevent them from safely undergoing clamp studies; serum potassium abnormality or renal disease; anemia or coagulopathy; active infections; underlying disease or condition that would increase the risk of intervention, limit life span, or limit participation in outcomes assessment; had an underlying disease (other than type 2 diabetes) that affects glucose metabolism; taking or needing medication that affects glucose metabolism; a history of conditions that could be negatively impacted by the study drug; or they had behaviors or conditions that could impede study procedures.",
+   "outcome": "After the 12-month treatment period, the three active treatment groups showed improvements in glucose-stimulated beta-cell responses compared to baseline measurements.  The group that received Liraglutide combined with Metformin had the most significant improvements in beta-cell responses.  However, the assessments that were conducted at the end of the withdrawal period indicate the treatment benefits didn’t persist after withdrawal.  These findings suggest that continual treatment may be necessary in order to improve or maintain beta-cell function in adults with prediabetes or in the early stages of type 2 diabetes.",
+   "study_keywords": "Insulin Sensitivity, M/I; Diabetes Research; Plasma Glucose; Beta-Cell Function; Metaformin; Renal Disease; Glucose Tolerance",
+   "dbgap_link": null,
+   "study_condition_array": [
+    "Type 2 Diabetes Mellitus",
+    "Prediabetes Syndrome"
+   ],
+   "main_outcome_measures": "Primary Outcome Measure:\r\nAfter 15 months, which consisted of 12 months of active treatment followed by three months of therapy withdrawal, beta-cell function and insulin sensitivity were assessed in study participants and compared to baseline assessments.  \r\n\r\nSecondary Outcome Measures:\r\nBeta-cell function and glucose tolerance were measured at the end of the 12-month active treatment period and compared to baseline measurements.",
+   "created_at": "2020-09-19T05:06:34.210Z",
+   "data_availability_statement": "Data from Restoring Insulin Secretion - Adult Medication Study (RISE Adult Medication) [(Version 1) https://doi.org/10.58020/5tam-z580] reported here are available for request at the NIDDK Central Repository (NIDDK-CR) website, Resources for Research (R4R), https://repository.niddk.nih.gov/.",
+   "study_research_area": "Diabetes",
+   "selection_criteria_inclusion": "Study participants were age 20 – 65 years; had diabetes for less than one year; had no prior insulin or other glucose lowering agents; body mass index 25 – 50 kg/m2; and met the glucose-based parameters (HbA1c ≤7.0%, as well as fasting plasma glucose 95-125 mg/dl and OGTT 2-hour glucose ≥140 mg/dl).",
+   "study_id": 268,
+   "general_description": "Approximately 10 percent of Americans have diabetes and at least 33 percent of American adults are considered prediabetic.  The increasing loss of beta-cell function is one of the key factors in the pathogenesis of type 2 diabetes.  Over time, increased insulin resistance and beta-cell dysfunction can lead to serious health complications in diabetics.  Research efforts have begun to focus on the effects of certain interventions on insulin resistance and beta-cell function at the early stages of the disease.  The Restoring Insulin Secretion (RISE) Adult Medication Study was established to determine if pharmaceutical treatment could preserve or improve beta-cell function in adults with prediabetes or recent onset type 2 diabetes.\r\n\r\nThe RISE Adult Medication Study was a partially double-blind, placebo-controlled, four-arm clinical trial.  Study participants were randomized into four groups and received treatment for 12 months.  During the treatment period, the first group received Metformin alone; the second group received Glargine for three months, followed by Metformin for the remaining nine months; the third group received Liraglutide in combination with Metformin; and the fourth group was treated with placebo.  Following the 12-month treatment period, each group underwent treatment withdrawal for three months.  Insulin sensitivity and beta-cell function was evaluated at baseline, the end of the treatment period, and the end of the withdrawal period."
+  },
+  "sort": [
+   "RISE Adult Medication"
+  ]
+ },
+ {
+  "_index": "study_v001",
+  "_id": "269",
+  "_score": null,
+  "_source": {
+   "study_cohort_size_range": "1 - 250",
+   "clinical_trials_url": "{https://clinicaltrials.gov/ct2/show/NCT01779375}",
+   "study_procedure_array": [
+    "None"
+   ],
+   "study_keywords_array": [
+    "HbA1c",
+    "Insulin Secretion",
+    "Insulin Sensitivity",
+    "Pediatric",
+    "Glucose Metabolism",
+    "Glucose Fasting",
+    "Meteformin",
+    "Glargine"
+   ],
+   "study_genomic_types": null,
+   "study_end_date": "2018-04",
+   "external_repository_array": null,
+   "study_research_area_array": [
+    "Diabetes"
+   ],
+   "study_type": "Interventional",
+   "slug": "rise_peds",
+   "modified_at": "2024-08-14T21:26:51.623Z",
+   "external_repository_name": "NIDDK-CR",
+   "study_condition": "Prediabetes Syndrome; Type 2 Diabetes Mellitus",
+   "acronym": "RISE Pediatric Medication",
+   "study_network": "The RISE Consortium (RISE)",
+   "@version": "1",
+   "study_start_date": "2013-06",
+   "study_medication_array": [
+    "Metformin",
+    "Insulin Glargine"
+   ],
+   "division_array": [
+    "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)"
+   ],
+   "objective_secondary": null,
+   "study_genomic_types_array": null,
+   "objective_primary": "The RISE Pediatric Medication Study sought to determine if medicinal treatment could improve beta-cell function in adolescents with prediabetes or early type 2 diabetes, and whether the enhancements could be preserved after treatment was withdrawn.",
+   "doi": "https://doi.org/10.58020/ytrv-a816",
+   "study_image_types_array": null,
+   "image_availability": null,
+   "study_target_population_array": [
+    "Adults",
+    "Children"
+   ],
+   "specimen_availability": "Specimens Available for Request",
+   "network_id": 158,
+   "study_population_size": 90,
+   "study_procedure": "None",
+   "study_medication": "Metformin; Insulin Glargine",
+   "external_repository": null,
+   "resource_use_acknowledgment": "The RISE Pediatric Medication study was conducted by the study investigators and supported by the National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK). The resources from the RISE Pediatric Medication (https://doi.org/10.58020/ytrv-a816) study reported here were supplied by NIDDK Central Repository (NIDDK-CR) and are available for request at https://repository.niddk.nih.gov. This manuscript was not prepared under the auspices of the RISE Pediatric Medication study and does not necessarily reflect the opinions or views of the RISE Pediatric Medication study, NIDDK-CR, or NIDDK.",
+   "study_website": null,
+   "@timestamp": "2026-12-03T15:40:03.002Z",
+   "study_specimen_types_array": [
+    "Serum",
+    "Plasma"
+   ],
+   "study_citation": "Edelstein, Sharon (2021). Restoring Insulin Secretion – Pediatric Medication Study (RISE Pediatric Medication) (Version 1) [Dataset] NIDDK Central Repository. https://doi.org/10.58020/ytrv-a816",
+   "study_target_population": "Adults; Children",
+   "has_data": "Data Available for Request",
+   "name": "Restoring Insulin Secretion – Pediatric Medication Study",
+   "study_image_types": null,
+   "division": "Division of Diabetes, Endocrinology, and Metabolic Diseases (DEM)",
+   "study_specimen_types": "Serum; Plasma",
+   "study_sites_number": "4",
+   "selection_criteria_exclusion": "Individuals were excluded from study participation if they had an underlying disease, other than type 2 diabetes, that affects glucose metabolism; cardiovascular disease; anemia or known coagulopathy; renal disease or serum potassium abnormality; active infections; were treated with insulin for more than one week prior to screening; required or currently taking medications that affect glucose metabolism; had an underlying disease or condition that would increase the risk of intervention, limit life span, or limit participation in outcomes assessment; history of conditions that may be triggered or worsened by the study drug; or had conditions or behaviors that would interfere with study procedures.",
+   "outcome": "Study results indicate beta-cell function in adolescents with prediabetes or early type 2 diabetes cannot be improved or maintained through treatment with metformin alone or glargine followed by metformin. Following 12 months of active treatment, participants in both groups experienced a decline in beta-cell function compared to baseline. Measurements taken after three months of treatment withdrawal also showed a deterioration of beta-cell function compared to baseline.  Based on these results, it can be concluded that different approaches to prevent the loss of beta-cell function and improve insulin sensitivity are needed for individuals in this demographic.",
+   "study_keywords": "HbA1c; Insulin Secretion; Insulin Sensitivity; Pediatric; Glucose Metabolism; Glucose Fasting; Meteformin; Glargine",
+   "dbgap_link": null,
+   "study_condition_array": [
+    "Prediabetes Syndrome",
+    "Type 2 Diabetes Mellitus"
+   ],
+   "main_outcome_measures": "Primary Outcome Measures:\r\nBeta-cell function and insulin sensitivity were assessed three months after treatment withdrawal and compared to baseline measurements.\r\n\r\nSecondary Outcome Measures:\r\nAt the end of the 12-month active treatment period, beta-cell function and insulin sensitivity were assessed and compared to baseline measurements.",
+   "created_at": "2020-09-19T05:08:55.893Z",
+   "data_availability_statement": "Data from Restoring Insulin Secretion – Pediatric Medication Study (RISE Pediatric Medication) [(Version 1) https://doi.org/10.58020/ytrv-a816] reported here are available for request at the NIDDK Central Repository (NIDDK-CR) website, Resources for Research (R4R), https://repository.niddk.nih.gov/.",
+   "study_research_area": "Diabetes",
+   "selection_criteria_inclusion": "Individuals were included in the study if they were age 10 – 19 years; had diabetes for less than six months; were treated with Metformin for less than six months prior to screening; pubertal development Tanner stage greater than one; and met the requirements for laboratory-based HbA1c and glucose (fasting and OGTT).",
+   "study_id": 269,
+   "general_description": "Although type 2 diabetes is more common in adults, there has been an increase in the number of children with the disease, primarily due to the obesity epidemic. As with adults, the decline of beta-cell function and insulin sensitivity are precursors of type 2 diabetes in children. There are several treatments for adults with type 2 diabetes, however insulin and metformin are the only approved treatments for children with type 2 diabetes. The purpose of the Restoring Insulin Secretion (RISE) Pediatric Medication Study was to determine whether metformin or insulin combined with metformin could be used to sustain or improve beta-cell function in children with prediabetes or recently diagnosed type 2 diabetes.\r\n\r\nThe RISE Pediatric Medication Study was a two-arm, multi-center clinical trial.  Study participants were enrolled at four recruitment centers and randomized into two treatment groups. The first group received metformin alone for 12 months. The second group received glargine, a man-made insulin, for three months followed by metformin for the remaining nine months of the treatment period. Beta-cell function and insulin sensitivity were assessed at baseline, the end of the active treatment period, and three months after treatment was withdrawn."
+  },
+  "sort": [
+   "RISE Pediatric Medication"
+  ]
+ }
+]
