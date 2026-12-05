@@ -140,6 +140,14 @@
    "title": "Plasma proteomic signatures of a direct measure of insulin sensitivity in two population cohorts.",
    "doi": "10.1007/s00125-023-05946-z"
   },
+  "pubmed:29484470": {
+   "kind": "pubmed_abstract",
+   "pmid": "29484470",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+   "fixture": "pubmed_29484470.xml",
+   "title": "Prediction of clamp-derived insulin sensitivity from the oral glucose insulin sensitivity index.",
+   "doi": "10.1007/s00125-018-4568-4"
+  },
   "pubmed:40644319": {
    "kind": "pubmed_abstract",
    "pmid": "40644319",
@@ -1648,6 +1656,192 @@
      ]
     }
    ]
+  },
+  {
+   "id": "predim",
+   "name": "PREDIM",
+   "category": "ogtt_index",
+   "original_paper": "pubmed:29484470",
+   "formula": {
+    "status": "not_in_source",
+    "expression_id": null,
+    "text": {
+     "value": null,
+     "status": "not_stated_in_source",
+     "source": "pubmed:29484470",
+     "searched": "the abstract names the inputs (OGIS, BMI, 2 h glucose during OGTT, fasting insulin) but prints no equation; the full text is not in PMC (Europe PMC reports inPMC N, checked 2026-12-05) and could not be retrieved"
+    },
+    "source_is_original_paper": true,
+    "transcription_note": "No formula is recorded.",
+    "unit_field": {
+     "value": null,
+     "status": "not_stated_in_source",
+     "source": "pubmed:29484470",
+     "searched": "not stated in the abstract"
+    }
+   },
+   "variables": [
+    {
+     "symbol": "OGIS",
+     "name": "OGTT-derived oral glucose insulin sensitivity index (OGIS)",
+     "kind": "ogtt",
+     "cost_tier": "ogtt",
+     "unit": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "rationale": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "predictor_evidence": {
+      "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+      "source": "pubmed:29484470",
+      "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin"
+     }
+    },
+    {
+     "symbol": "BMI",
+     "name": "body mass index",
+     "kind": "anthropometric",
+     "cost_tier": "anthropometric",
+     "unit": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "rationale": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "predictor_evidence": {
+      "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+      "source": "pubmed:29484470",
+      "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin"
+     }
+    },
+    {
+     "symbol": "G120",
+     "name": "glucose at 2 h of the OGTT",
+     "kind": "ogtt",
+     "cost_tier": "ogtt",
+     "unit": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "rationale": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "predictor_evidence": {
+      "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+      "source": "pubmed:29484470",
+      "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin"
+     }
+    },
+    {
+     "symbol": "I0",
+     "name": "fasting insulin",
+     "kind": "insulin",
+     "cost_tier": "insulin",
+     "unit": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "rationale": {
+      "value": null,
+      "status": "not_stated_in_source",
+      "source": "pubmed:29484470",
+      "searched": "not stated in the abstract"
+     },
+     "predictor_evidence": {
+      "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+      "source": "pubmed:29484470",
+      "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin"
+     }
+    }
+   ],
+   "validations": [
+    {
+     "paper": "pubmed:29484470",
+     "comparator": {
+      "value": "euglycaemic-hyperinsulinaemic clamp (M value)",
+      "source": "pubmed:29484470",
+      "quote": "The euglycaemic-hyperinsulinaemic clamp is the gold-standard method for measuring insulin sensitivity"
+     },
+     "clamp_validated": true,
+     "clamp_outcome": {
+      "value": "M value derived from the clamp (units not stated in the abstract)",
+      "source": "pubmed:29484470",
+      "quote": "to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)"
+     },
+     "population": {
+      "value": "people who underwent both a clamp and an OGTT or meal test, split into a training and a validation cohort",
+      "source": "pubmed:29484470",
+      "quote": "We analysed datasets of people that underwent both a clamp and an OGTT or meal test"
+     },
+     "n": {
+      "value": 513,
+      "source": "pubmed:29484470",
+      "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)",
+      "derived_from_quote": true
+     },
+     "statistics": [
+      {
+       "name": "n_training",
+       "value": 359,
+       "source": "pubmed:29484470",
+       "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)"
+      },
+      {
+       "name": "n_validation",
+       "value": 154,
+       "source": "pubmed:29484470",
+       "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)"
+      },
+      {
+       "name": "observations_outside_limits_of_agreement",
+       "value": 9,
+       "source": "pubmed:29484470",
+       "quote": "only 9 of 154 observations outside limits of agreement"
+      },
+      {
+       "name": "equivalence_test_p_below",
+       "value": 0.0063,
+       "source": "pubmed:29484470",
+       "quote": "no significant differences were found between the M value and PREDIM (equivalence test: p < 0.0063)"
+      },
+      {
+       "name": "subgroup_p_below",
+       "value": 0.02,
+       "source": "pubmed:29484470",
+       "quote": "Subgroup stratification showed that measured M value and PREDIM have a similar ability to detect intergroup differences (p < 0.02, both M value and PREDIM)"
+      }
+     ]
+    }
+   ],
+   "key_prior_work": {
+    "flag": true,
+    "reason": {
+     "value": "develops an index (PREDIM) that predicts the clamp-derived M value from OGIS, BMI, 2 h glucose and fasting insulin",
+     "source": "pubmed:29484470",
+     "quote": "The aim of this study was to develop a new index to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)"
+    },
+    "basis": "Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper."
+   }
   }
  ],
  "omics": [
@@ -1784,8 +1978,35 @@
      "value": 0.632,
      "source": "pubmed:37329449",
      "quote": "in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins"
+    },
+    {
+     "name": "n_proteins_measured",
+     "value": 828,
+     "source": "pubmed:37329449",
+     "quote": "We measured 828 proteins in the fasting plasma of 966 participants"
+    },
+    {
+     "name": "n_proteins_in_model_RISC",
+     "value": 53,
+     "source": "pubmed:37329449",
+     "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables"
+    },
+    {
+     "name": "n_proteins_in_model_ULSAM",
+     "value": 61,
+     "source": "pubmed:37329449",
+     "quote": "in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins"
     }
-   ]
+   ],
+   "key_prior_work": {
+    "flag": true,
+    "reason": {
+     "value": "develops plasma-protein signatures of the clamp M value in two cohorts and reports the R2 gain over routine clinical variables alone",
+     "source": "pubmed:37329449",
+     "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC."
+    },
+    "basis": "Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper."
+   }
   },
   {
    "id": "serum_lipidomic_signature_asian_men",

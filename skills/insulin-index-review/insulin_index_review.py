@@ -101,6 +101,56 @@ def _quote(f: dict) -> str:
 
 
 # --------------------------------------------------------------------------- report
+def _key_prior_section(indices: list[dict], omics: list[dict]) -> list[str]:
+    """Entries marked as key prior work, each with its reason, the requested numbers, and every quote and link."""
+    marked = [("index", i) for i in indices if i.get("key_prior_work")] + [("omics", o) for o in omics if o.get("key_prior_work")]
+    if not marked:
+        return []
+    L = ["## Key prior work for novelty positioning", "",
+         "These entries are marked as key prior work to cite when positioning novelty: published predictors of the clamp "
+         "M value. The marking is a ClawBio classification made at the user's request, not a claim made by the cited paper. "
+         "Every number below carries its source link and quote.", ""]
+    for kind, e in marked:
+        kp = e["key_prior_work"]
+        reason = kp["reason"]
+        if kind == "index":
+            v0 = e["validations"][0] if e["validations"] else {}
+            L += [f"### {e['name']} (index)", "",
+                  f"- Paper: {_link('PMID ' + (v0.get('pmid') or ''), reason.get('source_url'))}, {v0.get('title', '')} "
+                  f"({_scope(reason)})"]
+        else:
+            L += [f"### {e['id']} ({e['layer']})", "",
+                  f"- Paper: {_link('PMID ' + e['pmid'], e['paper_url'])}, {e['title']} ({_scope(e['platform'])})"]
+        unver = "" if reason.get("quote_verified") else " **(quote not verified)**"
+        L.append(f"- Why marked: {_cell(reason.get('value'))}. {_quote(reason)}{unver}")
+        if kind == "index":
+            fm = e["formula"]
+            if fm["status"] == "not_in_source":
+                L.append("- Formula: formula not extracted. The abstract names the inputs but prints no equation, and no full "
+                         "text could be retrieved; none is recorded.")
+            elif fm["status"] in ("extracted", "partial"):
+                L.append(f"- Formula ({fm['status']}): {_cell(fm['text'])}. {_quote({'quote': fm['source_quote']})}")
+            L.append("- Inputs: " + "; ".join(f"`{v['symbol']}` {_cell(v['name'])}" for v in e["variables"]) + ".")
+            if e["variables"] and e["variables"][0].get("listed_as_predictor"):
+                L.append(f"  - {_quote(e['variables'][0]['listed_as_predictor'])}")
+            for v in e["validations"]:
+                for label, key in (("Clamp outcome", "clamp_outcome"), ("Population", "population"), ("n", "n")):
+                    f = v[key]
+                    extra = " (derived: sum of the group sizes in the quote)" if f.get("derived_from_quote") else ""
+                    L.append(f"- {label}: {_cell(_val(f)).rstrip('.')}{extra}. {_quote(f)}")
+                for s in v["statistics"]:
+                    L.append(f"- {s['name']} = {s['value']}. {_quote(s)}")
+        else:
+            L.append(f"- Platform: {_cell(e['platform']['value'])}. {_quote(e['platform'])}")
+            L.append(f"- Population: {_cell(e['population']['value'])}. {_quote(e['population'])}")
+            L.append(f"- n: {e['n']['value']} (derived: sum of the group sizes in the quote). {_quote(e['n'])}"
+                     if e["n"].get("derived_from_quote") else f"- n: {e['n']['value']}. {_quote(e['n'])}")
+            for s in e["performance"]:
+                L.append(f"- {s['name']} = {s['value']}. {_quote(s)}")
+        L += ["", f"_{_cell(kp['basis'])}_", ""]
+    return L
+
+
 def write_report(out: Path, ctx: dict) -> Path:
     indices, omics, rows, cands = ctx["indices"], ctx["omics"], ctx["rows"], ctx["candidates"]
     L = ["# Insulin index review: surrogate indices and omics markers against the clamp", ""]
@@ -124,7 +174,10 @@ def write_report(out: Path, ctx: dict) -> Path:
           f"partial: {sum(1 for i in indices if i['formula']['status'] == 'partial')}; "
           f"not in any retrievable source: {sum(1 for i in indices if i['formula']['status'] == 'not_in_source')}; "
           f"unverified: {sum(1 for i in indices if i['formula']['status'] == 'unverified')}.",
-          f"- Indices with at least one clamp validation: {sum(1 for i in indices if i['clamp_validated'])} of {len(indices)}.", ""]
+          f"- Indices with at least one clamp validation: {sum(1 for i in indices if i['clamp_validated'])} of {len(indices)}.",
+          f"- Marked as key prior work for novelty positioning: {sum(1 for e in indices + omics if e.get('key_prior_work'))} "
+          "(next section).", ""]
+    L += _key_prior_section(indices, omics)
 
     # formulas
     L += ["## Formulas", "",

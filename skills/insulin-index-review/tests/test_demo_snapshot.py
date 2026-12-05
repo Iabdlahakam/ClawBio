@@ -18,11 +18,51 @@ def test_demo_output_matches_snapshot(tmp_path):
 
 ## Summary
 
-- 12 indices and 5 omics marker sets, 152 extracted values.
-- Source scope of those values: 127 from an abstract only, 25 from a PMC full text.
+- 13 indices and 5 omics marker sets, 168 extracted values.
+- Source scope of those values: 143 from an abstract only, 25 from a PMC full text.
 - Quotes not found verbatim in their record: **0**.
-- Formulas extracted: 8; partial: 1; not in any retrievable source: 3; unverified: 0.
-- Indices with at least one clamp validation: 9 of 12.
+- Formulas extracted: 8; partial: 1; not in any retrievable source: 4; unverified: 0.
+- Indices with at least one clamp validation: 10 of 13.
+- Marked as key prior work for novelty positioning: 2 (next section).
+
+## Key prior work for novelty positioning
+
+These entries are marked as key prior work to cite when positioning novelty: published predictors of the clamp M value. The marking is a ClawBio classification made at the user's request, not a claim made by the cited paper. Every number below carries its source link and quote.
+
+### PREDIM (index)
+
+- Paper: [PMID 29484470](https://pubmed.ncbi.nlm.nih.gov/29484470/), Prediction of clamp-derived insulin sensitivity from the oral glucose insulin sensitivity index. (abstract only)
+- Why marked: develops an index (PREDIM) that predicts the clamp-derived M value from OGIS, BMI, 2 h glucose and fasting insulin. “The aim of this study was to develop a new index to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)”
+- Formula: formula not extracted. The abstract names the inputs but prints no equation, and no full text could be retrieved; none is recorded.
+- Inputs: `OGIS` OGTT-derived oral glucose insulin sensitivity index (OGIS); `BMI` body mass index; `G120` glucose at 2 h of the OGTT; `I0` fasting insulin.
+  - “The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin”
+- Clamp outcome: M value derived from the clamp (units not stated in the abstract). “to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)”
+- Population: people who underwent both a clamp and an OGTT or meal test, split into a training and a validation cohort. “We analysed datasets of people that underwent both a clamp and an OGTT or meal test”
+- n: 513 (derived: sum of the group sizes in the quote). “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+- n_training = 359. “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+- n_validation = 154. “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+- observations_outside_limits_of_agreement = 9. “only 9 of 154 observations outside limits of agreement”
+- equivalence_test_p_below = 0.0063. “no significant differences were found between the M value and PREDIM (equivalence test: p < 0.0063)”
+- subgroup_p_below = 0.02. “Subgroup stratification showed that measured M value and PREDIM have a similar ability to detect intergroup differences (p < 0.02, both M value and PREDIM)”
+
+_Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper._
+
+### pea_m_value_signature_risc_ulsam (proteomic)
+
+- Paper: [PMID 37329449](https://pubmed.ncbi.nlm.nih.gov/37329449/), Plasma proteomic signatures of a direct measure of insulin sensitivity in two population cohorts. (abstract only)
+- Why marked: develops plasma-protein signatures of the clamp M value in two cohorts and reports the R2 gain over routine clinical variables alone. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.”
+- Platform: high-throughput proximity extension assay (828 proteins). “We measured 828 proteins in the fasting plasma of 966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM) using a high-throughput proximity extension assay.”
+- Population: 966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM). “966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM)”
+- n: 1711 (derived: sum of the group sizes in the quote). “966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM)”
+- R2_RISC_clinical_only = 0.237. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.”
+- R2_RISC_with_53_proteins = 0.456. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.”
+- R2_ULSAM_clinical_only = 0.443. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
+- R2_ULSAM_with_61_proteins = 0.632. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
+- n_proteins_measured = 828. “We measured 828 proteins in the fasting plasma of 966 participants”
+- n_proteins_in_model_RISC = 53. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables”
+- n_proteins_in_model_ULSAM = 61. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
+
+_Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper._
 
 ## Formulas
 
@@ -42,6 +82,7 @@ def test_demo_output_matches_snapshot(tmp_path):
 - **Gutt ISI(0,120)**: formula not extracted. The abstract names its inputs but prints no equation, and no full text was retrievable. Nothing was written from memory.
 - **OGIS**: formula not extracted. The abstract names its inputs but prints no equation, and no full text was retrievable. Nothing was written from memory.
 - **Avignon Sib / Si2h / SiM**: partial formula only. The abstract does not say how VD (apparent glucose distribution volume) is estimated, so no computable expression is recorded. SiM is the average of Sib and Si2h.
+- **PREDIM**: formula not extracted. The abstract names its inputs but prints no equation, and no full text was retrievable. Nothing was written from memory.
 
 - **HOMA-IR** note: The 1985 original (PMID 3899825) prints no formula in its abstract and its full text could not be retrieved, so the formula is quoted from an open-access paper that cites it. The mg/dL form divides by 405 instead of 22.5.
   - Units / constants: “The constant 405 (22.5 if glucose is expressed in mmol/L)” ([pmc:PMC10734222](https://pmc.ncbi.nlm.nih.gov/articles/PMC10734222/))
@@ -99,6 +140,10 @@ Cost tier is a ClawBio classification by variable type (anthropometric, fasting 
 | Avignon Sib / Si2h / SiM | `I` insulin, basal or at 2 h | not stated | insulin | not stated in the source |
 | Avignon Sib / Si2h / SiM | `G` glucose, basal or at 2 h | not stated | fasting routine lab | not stated in the source |
 | Avignon Sib / Si2h / SiM | `VD` apparent glucose distribution volume (estimate) | not stated | not determined | not stated in the source |
+| PREDIM | `OGIS` OGTT-derived oral glucose insulin sensitivity index (OGIS) | not stated | OGTT | not stated in the source |
+| PREDIM | `BMI` body mass index | not stated | anthropometric | not stated in the source |
+| PREDIM | `G120` glucose at 2 h of the OGTT | not stated | OGTT | not stated in the source |
+| PREDIM | `I0` fasting insulin | not stated | insulin | not stated in the source |
 
 - **Matsuda ISI** (index-level rationale): “Previous methods used to derive an index of insulin sensitivity from the OGTT have relied on the ratio of plasma glucose to insulin concentration during the OGTT. Our results demonstrate the limitations of such an approach.”
 - **SPISE** (index-level rationale): “Insulin, C-peptide, and free fatty acids are components of other insulin-sensitivity indices but their measurement is expensive.”
@@ -231,13 +276,26 @@ Cost tier is a ClawBio classification by variable type (anthropometric, fasting 
   - n: 47. “47 subjects entered the study”
   - r_SiM_vs_IVGTT = 0.92. “SiM was the index that correlated best with Si(IVGTT) in the whole group (r = 0.92, P < 0.0001)”
 
+### PREDIM
+
+- [PMID 29484470](https://pubmed.ncbi.nlm.nih.gov/29484470/), Prediction of clamp-derived insulin sensitivity from the oral glucose insulin sensitivity index. (abstract only): validated against the clamp.
+  - Comparator: euglycaemic-hyperinsulinaemic clamp (M value). “The euglycaemic-hyperinsulinaemic clamp is the gold-standard method for measuring insulin sensitivity”
+  - Clamp outcome: M value derived from the clamp (units not stated in the abstract). “to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)”
+  - Population: people who underwent both a clamp and an OGTT or meal test, split into a training and a validation cohort. “We analysed datasets of people that underwent both a clamp and an OGTT or meal test”
+  - n: 513 (derived: sum of the group sizes in the quote). “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+  - n_training = 359. “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+  - n_validation = 154. “The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)”
+  - observations_outside_limits_of_agreement = 9. “only 9 of 154 observations outside limits of agreement”
+  - equivalence_test_p_below = 0.0063. “no significant differences were found between the M value and PREDIM (equivalence test: p < 0.0063)”
+  - subgroup_p_below = 0.02. “Subgroup stratification showed that measured M value and PREDIM have a similar ability to detect intergroup differences (p < 0.02, both M value and PREDIM)”
+
 ## Omics markers
 
 | Layer | Marker(s) | Platform | Outcome | n | Performance | Scope | Source |
 |---|---|---|---|---|---|---|---|
 | metabolomic | alpha-hydroxybutyrate (alpha-HB), top-ranked of the profiled biochemicals | mass spectrometry, non-targeted biochemical profiling | clamp | 399 | accuracy_pct = 76 | abstract only | [PMID 20526369](https://pubmed.ncbi.nlm.nih.gov/20526369/) |
 | metabolomic | isoleucine, leucine, valine, tyrosine, phenylalanine | liquid chromatography-tandem mass spectrometry (LC-MS) | incident type 2 diabetes | 2422 | risk_top_quartile = more than fivefold higher risk (three-amino-acid combination) | abstract only | [PMID 21423183](https://pubmed.ncbi.nlm.nih.gov/21423183/) |
-| proteomic | IGF-binding protein 2 (the single most consistently selected protein) | high-throughput proximity extension assay (828 proteins) | clamp | 1711 | R2_RISC_clinical_only = 0.237; R2_RISC_with_53_proteins = 0.456; R2_ULSAM_clinical_only = 0.443; R2_ULSAM_with_61_proteins = 0.632 | abstract only | [PMID 37329449](https://pubmed.ncbi.nlm.nih.gov/37329449/) |
+| proteomic | IGF-binding protein 2 (the single most consistently selected protein) | high-throughput proximity extension assay (828 proteins) | clamp | 1711 | R2_RISC_clinical_only = 0.237; R2_RISC_with_53_proteins = 0.456; R2_ULSAM_clinical_only = 0.443; R2_ULSAM_with_61_proteins = 0.632; n_proteins_measured = 828; n_proteins_in_model_RISC = 53; n_proteins_in_model_ULSAM = 61 | abstract only | [PMID 37329449](https://pubmed.ncbi.nlm.nih.gov/37329449/) |
 | lipidomic | lipidomic signatures of insulin resistance and metabolic plasticity (individual lipid species are not named in the abstract) | LC-MS/MS lipidomics, triple quadrupole (Agilent 6495 QQQ) with 1290 Infinity II UHPLC | clamp | 235 | lipid_species_passing_qc = 672 | PMC full text, abstract only | [PMID 40644319](https://pubmed.ncbi.nlm.nih.gov/40644319/) |
 | proteomic | 13 proteins including IGFBP1, LEP, GDF15, PON3 and LDLR, plus sex, HbA1c and TG/HDL-C | multiworkflow proteomics (the abstract names no instrument or assay) | clamp and type 2 diabetes prediction | 161 | R2_insulin_sensitivity = 0.67; concordance_index_t2d_model = 0.86; concordance_index_t2d_tg_hdl = 0.74 | abstract only | [PMID 43040099](https://pubmed.ncbi.nlm.nih.gov/43040099/) |
 
@@ -266,6 +324,9 @@ Cost tier is a ClawBio classification by variable type (anthropometric, fasting 
 - R2_RISC_with_53_proteins = 0.456. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.”
 - R2_ULSAM_clinical_only = 0.443. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
 - R2_ULSAM_with_61_proteins = 0.632. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
+- n_proteins_measured = 828. “We measured 828 proteins in the fasting plasma of 966 participants”
+- n_proteins_in_model_RISC = 53. “A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables”
+- n_proteins_in_model_ULSAM = 61. “in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins”
 
 ### serum_lipidomic_signature_asian_men (lipidomic)
 
@@ -308,16 +369,16 @@ ClawBio is a research and educational tool. It is not a medical device and does 
     "saved_records": "examples/fixtures"
   },
   "summary": {
-    "n_indices": 12,
+    "n_indices": 13,
     "n_omics": 5,
-    "n_values": 152,
-    "n_abstract_only_values": 127,
+    "n_values": 168,
+    "n_abstract_only_values": 143,
     "n_pmc_fulltext_values": 25,
     "n_candidates": 0,
     "formula_status": {
       "extracted": 8,
       "partial": 1,
-      "not_in_source": 3,
+      "not_in_source": 4,
       "unverified": 0
     },
     "unverified_quotes": 0,

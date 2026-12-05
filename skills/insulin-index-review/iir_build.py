@@ -101,6 +101,8 @@ def _iter_entry_fields(entry: dict):
             yield f"formula.{k}", fm[k]
     if entry.get("index_rationale"):
         yield "index_rationale", entry["index_rationale"]
+    if (entry.get("key_prior_work") or {}).get("reason"):
+        yield "key_prior_work.reason", entry["key_prior_work"]["reason"]
     for v in entry.get("variables", []):
         for k in ("unit", "rationale", "predictor_evidence"):
             if v.get(k):
@@ -316,6 +318,14 @@ def _formula_block(e: dict, texts: dict) -> dict:
     }
 
 
+def _key_prior(e: dict, texts: dict) -> dict | None:
+    """The key-prior-work mark of an entry: its quoted, verified reason and the statement that the mark is ours."""
+    kp = e.get("key_prior_work")
+    if not kp or not kp.get("flag"):
+        return None
+    return {"flag": True, "reason": _plain(kp.get("reason"), texts), "basis": kp.get("basis", "")}
+
+
 def build_indices(curated: dict, texts: dict) -> list[dict]:
     out = []
     basis = curated.get("cost_tier_basis", "")
@@ -344,6 +354,7 @@ def build_indices(curated: dict, texts: dict) -> list[dict]:
                           for v in e.get("variables", [])],
             "index_rationale": _plain(e["index_rationale"], texts) if e.get("index_rationale") else None,
             "cost_tier_basis": basis,
+            "key_prior_work": _key_prior(e, texts),
             "validations": validations,
             "clamp_validated": any(v["clamp_validated"] for v in e.get("validations", [])),
         })
@@ -357,7 +368,7 @@ def build_omics(curated: dict, texts: dict) -> list[dict]:
         out.append({
             "id": o["id"], "layer": o["layer"], "pmid": o["pmid"], "paper": src,
             "title": (texts.get(src) or {}).get("title", ""), "paper_url": (texts.get(src) or {}).get("url"),
-            "outcome_type": o["outcome_type"], "cost_tier": "omics",
+            "outcome_type": o["outcome_type"], "cost_tier": "omics", "key_prior_work": _key_prior(o, texts),
             "markers": _plain(o["markers"], texts), "platform": _plain(o["platform"], texts),
             "clamp_outcome": _plain(o["clamp_outcome"], texts) if o.get("clamp_outcome") else None,
             "population": _plain(o["population"], texts), "n": _plain(o["n"], texts),
@@ -385,6 +396,12 @@ def validate_curation(obj) -> dict:
             for path, f in _iter_entry_fields(e):
                 if f.get("value") is not None and (not f.get("source") or not f.get("quote")):
                     raise ValueError(f"{e['id']}: {path}: a value needs both 'source' and a verbatim 'quote'")
+            kp = e.get("key_prior_work")
+            if kp is not None:
+                if not isinstance(kp, dict) or not isinstance(kp.get("flag"), bool):
+                    raise ValueError(f"{e['id']}: key_prior_work needs a true/false 'flag'")
+                if kp["flag"] and (kp.get("reason") or {}).get("value") is None:
+                    raise ValueError(f"{e['id']}: key_prior_work needs a 'reason' with a source and a verbatim quote")
     return obj
 
 

@@ -106,6 +106,7 @@ Papers quote index formulas from memory, drop units, and describe an index as "c
 3. **Clamp validation record**: comparator, clamp outcome and units, population, n, r / rho / AUC, flagged when the comparator is not a clamp.
 4. **Omics markers**: proteomic, metabolomic and lipidomic markers validated against the clamp or incident type 2 diabetes, with the platform quoted.
 5. **Quote verification**: every quote is re-checked against the fetched abstract or PMC text on every run.
+6. **Key prior work**: entries marked `key_prior_work` get their own `report.md` section for novelty positioning (reason, platform or inputs, n, R² or agreement statistics), each number with its link and quote. Marked in the shipped data: the 2023 plasma proteomic signatures of the clamp M value in RISC and ULSAM (PMID 37329449) and PREDIM, which predicts the M value from OGIS (PMID 29484470, Diabetologia 2018).
 
 ## Scope
 
@@ -171,10 +172,10 @@ uv run python skills/insulin-index-review/insulin_index_review.py --query "QUICK
 From `uv run python clawbio.py run insulin-index --demo`:
 
 ```
-12 indices, 5 omics marker sets, 152 values; unverified quotes: 0; candidates: 0
+13 indices, 5 omics marker sets, 168 values; unverified quotes: 0; candidates: 0
 ```
 
-`evidence_table.csv` (excerpt of 215 rows; the quote column is verbatim):
+`evidence_table.csv` (excerpt of 241 rows; the quote column is verbatim):
 
 ```
 record_type,index_id,pmid,field,value,scope,quote_verified,quote
@@ -195,9 +196,9 @@ index,gutt,10741566,formula,,abstract_only,True,   # empty value and quote; note
 
 ```
 output_dir/
-├── report.md              # formulas, variables and tiers, clamp validations, omics markers, limits, disclaimer
+├── report.md              # key prior work, formulas, variables and tiers, clamp validations, omics markers, limits, disclaimer
 ├── evidence_table.csv     # one row per value: link, verbatim quote, scope, verification flag
-├── indices.json           # machine-readable formulas, variables, units, cost tiers, validations, omics
+├── indices.json           # machine-readable formulas, variables, units, cost tiers, validations, omics, key_prior_work marks
 ├── result.json            # standard envelope: counts, formula status, unverified_quotes
 └── reproducibility/
     ├── commands.sh        # replay command
@@ -218,6 +219,8 @@ output_dir/
 - **The model will want to assume QUICKI's log is natural.** Do not. The abstract writes `log` with no base; independent open-access papers print `log 10`.
 - **The model will want to report a cost tier as the authors' claim.** Do not. Cost tier is a ClawBio classification by variable type.
 - **The model will want to compare r and AUC values across rows and name a best index.** Do not. Populations, clamp protocols and outcome units differ.
+- **The model will want to write the PREDIM equation.** Do not. The 2018 abstract names its inputs (OGIS, BMI, 2 h glucose, fasting insulin) and prints no coefficients, and the paper is not in PMC. The honest output is `formula: not_in_source`.
+- **The model will want to read `key_prior_work` as the paper's own claim of importance.** Do not. It is a ClawBio classification made at the user's request. Its `reason` is a quoted, verified description of what the paper did; the `basis` field says the mark is ours. A `--curation` entry may carry the same field, with a quoted reason.
 
 ## Safety
 
