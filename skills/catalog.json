@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "scripts/generate_catalog.py",
-  "skill_count": 113,
+  "skill_count": 114,
   "galaxy_tool_count": 8182,
   "skills": [
     {
@@ -2785,6 +2785,55 @@
         "TyG METS-IR clamp validation",
         "proteomic metabolomic lipidomic insulin sensitivity marker",
         "which index approximates the euglycemic clamp"
+      ],
+      "chaining_partners": [],
+      "license": "MIT",
+      "model_license": "",
+      "data_license": ""
+    },
+    {
+      "name": "insulin-model-builder",
+      "cli_alias": "insulin-model",
+      "description": "Build cost-tiered models of the clamp M value (anthropometrics, plus fasting glucose and lipids, plus fasting insulin, plus OGTT) with elastic net, symbolic regression and gradient boosting under nested cross-validation, compare each with every published index on the same participants, and export a scoring function that refuses invalid input.",
+      "version": "0.1.0",
+      "status": "planned",
+      "maturity_tier": "cli-registered",
+      "maturity_evidence": {
+        "has_skill_md": true,
+        "has_script": true,
+        "has_tests": true,
+        "has_demo": true,
+        "cli_registered": true,
+        "benchmark_validated": false
+      },
+      "has_script": true,
+      "has_tests": true,
+      "has_demo": true,
+      "demo_command": "python clawbio.py run insulin-model --demo",
+      "dependencies": [
+        "python>=3.12",
+        "numpy",
+        "pandas",
+        "scipy",
+        "scikit-learn",
+        "matplotlib"
+      ],
+      "tags": [
+        "insulin-sensitivity",
+        "euglycemic-clamp",
+        "prediction-model",
+        "symbolic-regression",
+        "nested-cross-validation",
+        "tripod-ai",
+        "surrogate-index"
+      ],
+      "trigger_keywords": [
+        "build a model of the clamp M value",
+        "predict insulin sensitivity from routine variables",
+        "symbolic regression insulin sensitivity formula",
+        "compare a new index with HOMA-IR QUICKI Matsuda SPISE on the same participants",
+        "cost tiers anthropometric fasting insulin OGTT prediction",
+        "TRIPOD+AI checklist insulin sensitivity model"
       ],
       "chaining_partners": [],
       "license": "MIT",

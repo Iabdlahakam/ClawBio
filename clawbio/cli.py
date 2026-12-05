@@ -577,6 +577,17 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,
     },
+    "insulin-model": {
+        "script": SKILLS_DIR / "insulin-model-builder" / "insulin_model_builder.py",
+        "demo_args": ["--demo"],
+        "description": "Insulin-sensitivity model builder: cost-tiered elastic net, symbolic regression and gradient boosting for the clamp M value under nested cross-validation, with paired comparison to published indices, an exported scoring function per tier and a TRIPOD+AI checklist",
+        "allowed_extra_flags": {
+            "--dictionary", "--indices", "--planted-truth", "--ir-cutoff", "--ir-cutoff-unit", "--ir-quantile",
+            "--outer-folds", "--inner-folds", "--bootstrap", "--seed", "--insulin-pmol-per-uU",
+        },
+        "no_input_required": True,
+        "accepts_genotypes": False,
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],

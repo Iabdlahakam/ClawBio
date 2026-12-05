@@ -1,0 +1,2560 @@
+{
+  "schema": "insulin-index-review/indices/1",
+  "generated_by": "insulin-index-review 0.1.0",
+  "records_retrieved": "2026-12-05",
+  "mode": "demo",
+  "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+  "indices": [
+    {
+      "id": "homa_ir",
+      "name": "HOMA-IR",
+      "category": "fasting_index",
+      "original_paper": "pubmed:3899825",
+      "formula": {
+        "status": "extracted",
+        "expression": "I0 * G0 / 22.5",
+        "expression_id": "homa_ir_mmol",
+        "text": "HOMA-IR = fasting insulin (μU/mL) × FPG (mmol/L)/22.5",
+        "source": "pmc:PMC4773118",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+        "source_quote": "HOMA-IR = fasting insulin (μU/mL) × FPG (mmol/L)/22.5",
+        "scope": "pmc_fulltext",
+        "source_is_original_paper": false,
+        "transcription_note": "The 1985 original (PMID 3899825) prints no formula in its abstract and its full text could not be retrieved, so the formula is quoted from an open-access paper that cites it. The mg/dL form divides by 405 instead of 22.5.",
+        "unit_value": "The constant 405 (22.5 if glucose is expressed in mmol/L)",
+        "unit_quote": "The constant 405 (22.5 if glucose is expressed in mmol/L)",
+        "unit_source": "pmc:PMC10734222",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "I0",
+          "name": "fasting insulin",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": "μU/mL",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "fasting insulin (μU/mL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "The steady-state basal plasma glucose and insulin concentrations are determined by their interaction in a feedback loop.",
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "quote": "The steady-state basal plasma glucose and insulin concentrations are determined by their interaction in a feedback loop.",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "G0",
+          "name": "fasting plasma glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mmol/L",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "FPG (mmol/L)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "The steady-state basal plasma glucose and insulin concentrations are determined by their interaction in a feedback loop.",
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "quote": "The steady-state basal plasma glucose and insulin concentrations are determined by their interaction in a feedback loop.",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:3899825",
+          "pmid": "3899825",
+          "title": "Homeostasis model assessment: insulin resistance and beta-cell function from fasting plasma glucose and insulin concentrations in man.",
+          "comparator": "euglycaemic clamp",
+          "comparator_evidence": {
+            "value": "euglycaemic clamp",
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "quote": "euglycaemic clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": null,
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "abstract names the euglycaemic clamp but gives no outcome name or units"
+          },
+          "population": {
+            "value": null,
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "n": {
+            "value": null,
+            "source": "pubmed:3899825",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "statistics": [
+            {
+              "name": "Rs",
+              "value": 0.88,
+              "source": "pubmed:3899825",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/3899825/",
+              "quote": "The estimate of insulin resistance obtained by homeostasis model assessment correlated with estimates obtained by use of the euglycaemic clamp (Rs = 0.88, p less than 0.0001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        },
+        {
+          "paper": "pubmed:10857969",
+          "pmid": "10857969",
+          "title": "Homeostasis model assessment closely mirrors the glucose clamp technique in the assessment of insulin sensitivity: studies in subjects with various degrees of glucose tolerance and insulin sensitivity.",
+          "comparator": "4-h euglycemic hyperinsulinemic clamp",
+          "comparator_evidence": {
+            "value": "4-h euglycemic hyperinsulinemic clamp",
+            "source": "pubmed:10857969",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10857969/",
+            "scope": "abstract_only",
+            "quote": "4-h euglycemic (approximately 5 mmol/l) hyperinsulinemic (approximately 300 pmol/l) clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "total glucose disposal (units not stated in the abstract)",
+            "source": "pubmed:10857969",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10857969/",
+            "scope": "abstract_only",
+            "quote": "clamp-measured total glucose disposal",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "115 subjects with various degrees of glucose tolerance and insulin sensitivity",
+            "source": "pubmed:10857969",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10857969/",
+            "scope": "abstract_only",
+            "quote": "115 subjects with various degrees of glucose tolerance and insulin sensitivity",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 115,
+            "source": "pubmed:10857969",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10857969/",
+            "scope": "abstract_only",
+            "quote": "in 115 subjects with various degrees of glucose tolerance and insulin sensitivity",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "r",
+              "value": -0.82,
+              "source": "pubmed:10857969",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10857969/",
+              "quote": "We found a strong correlation between clamp-measured total glucose disposal and HOMA-estimated insulin sensitivity (r = -0.820, P<0.0001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "quicki",
+      "name": "QUICKI",
+      "category": "fasting_index",
+      "original_paper": "pubmed:10902785",
+      "formula": {
+        "status": "extracted",
+        "expression": "1 / (log10(I0) + log10(G0))",
+        "expression_id": "quicki",
+        "text": "QUICKI = 1/[log(I(0)) + log(G(0))]",
+        "source": "pubmed:10902785",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+        "source_quote": "QUICKI = 1/[log(I(0)) + log(G(0))]",
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "The abstract writes 'log' without a base. The base-10 reading and the units come from an independent open-access paper that prints the formula with log 10, mg/dL and μU/mL (PMC5497030).",
+        "unit_value": "QUICKI: 1 / (log 10 G 0 [mg/dL] + log 10 I 0 [μU/mL])",
+        "unit_quote": "QUICKI: 1 / (log 10 G 0 [mg/dL] + log 10 I 0 [μU/mL])",
+        "unit_source": "pmc:PMC5497030",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "I0",
+          "name": "fasting insulin",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": "μU/mL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "log 10 I 0 [μU/mL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "physiological steady state values [i.e. fasting insulin (I(0)) and glucose (G(0))] contain critical information about insulin sensitivity",
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "physiological steady state values [i.e. fasting insulin (I(0)) and glucose (G(0))] contain critical information about insulin sensitivity",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "G0",
+          "name": "fasting glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "log 10 G 0 [mg/dL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "physiological steady state values [i.e. fasting insulin (I(0)) and glucose (G(0))] contain critical information about insulin sensitivity",
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "physiological steady state values [i.e. fasting insulin (I(0)) and glucose (G(0))] contain critical information about insulin sensitivity",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:10902785",
+          "pmid": "10902785",
+          "title": "Quantitative insulin sensitivity check index: a simple, accurate method for assessing insulin sensitivity in humans.",
+          "comparator": "hyperinsulinemic isoglycemic glucose clamp",
+          "comparator_evidence": {
+            "value": "hyperinsulinemic isoglycemic glucose clamp",
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "hyperinsulinemic isoglycemic glucose clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "SI(Clamp) (units not stated in the abstract)",
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "indexes of insulin sensitivity from glucose clamp studies (SI(Clamp))",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "28 nonobese, 13 obese, and 15 type 2 diabetic subjects",
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "28 nonobese, 13 obese, and 15 type 2 diabetic subjects",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 56,
+            "source": "pubmed:10902785",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+            "scope": "abstract_only",
+            "quote": "28 nonobese, 13 obese, and 15 type 2 diabetic subjects",
+            "quote_verified": true,
+            "derived_from_quote": true
+          },
+          "statistics": [
+            {
+              "name": "r",
+              "value": 0.78,
+              "source": "pubmed:10902785",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10902785/",
+              "quote": "We defined a quantitative insulin sensitivity check index (QUICKI = 1/[log(I(0)) + log(G(0))]) that has substantially better correlation with SI(Clamp) (r = 0.78)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "matsuda_isi",
+      "name": "Matsuda ISI",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:10480510",
+      "formula": {
+        "status": "extracted",
+        "expression": "10000 / sqrt(G0 * I0 * G_mean * I_mean)",
+        "expression_id": "matsuda_isi",
+        "text": "10,000/square root of [fasting glucose x fasting insulin] x [mean glucose x mean insulin during OGTT]",
+        "source": "pubmed:10480510",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+        "source_quote": "10,000/square root of [fasting glucose x fasting insulin] x [mean glucose x mean insulin during OGTT]",
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "The abstract's brackets are ambiguous; the normalised expression is the square root of the product of all four terms, as printed with units in an independent open-access paper (PMC5497030). The abstract itself gives no units.",
+        "unit_value": "Matsuda Index: 10,000 / (G 0 [mg/dL] × I 0 [μU/mL] × G m [mg/dL] × I m [μU/mL]) 0.5",
+        "unit_quote": "Matsuda Index: 10,000 / (G 0 [mg/dL] × I 0 [μU/mL] × G m [mg/dL] × I m [μU/mL]) 0.5",
+        "unit_source": "pmc:PMC5497030",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "G0",
+          "name": "fasting glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "G 0 [mg/dL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "I0",
+          "name": "fasting insulin",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": "μU/mL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "I 0 [μU/mL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "G_mean",
+          "name": "mean glucose during the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "G m [mg/dL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "I_mean",
+          "name": "mean insulin during the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": "μU/mL",
+            "source": "pmc:PMC5497030",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5497030/",
+            "scope": "pmc_fulltext",
+            "quote": "I m [μU/mL]",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        }
+      ],
+      "index_rationale": {
+        "value": "Previous methods used to derive an index of insulin sensitivity from the OGTT have relied on the ratio of plasma glucose to insulin concentration during the OGTT. Our results demonstrate the limitations of such an approach.",
+        "source": "pubmed:10480510",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+        "scope": "abstract_only",
+        "quote": "Previous methods used to derive an index of insulin sensitivity from the OGTT have relied on the ratio of plasma glucose to insulin concentration during the OGTT. Our results demonstrate the limitations of such an approach.",
+        "quote_verified": true
+      },
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:10480510",
+          "pmid": "10480510",
+          "title": "Insulin sensitivity indices obtained from oral glucose tolerance testing: comparison with the euglycemic insulin clamp.",
+          "comparator": "euglycemic insulin clamp",
+          "comparator_evidence": {
+            "value": "euglycemic insulin clamp",
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "quote": "euglycemic insulin clamp technique",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "whole-body glucose disposal rate (units not stated in the abstract)",
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "quote": "the rate of whole-body glucose disposal during the euglycemic insulin clamp",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "153 subjects (66 men and 87 women, aged 18-71 years, BMI 20-65 kg/m2) with varying degrees of glucose tolerance (62 subjects with normal glucose tolerance, 31 subjects with impaired glucose tolerance, and 60 subjects with type 2 diabetes)",
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "quote": "153 subjects (66 men and 87 women, aged 18-71 years, BMI 20-65 kg/m2) with varying degrees of glucose tolerance (62 subjects with normal glucose tolerance, 31 subjects with impaired glucose tolerance, and 60 subjects with type 2 diabetes)",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 153,
+            "source": "pubmed:10480510",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+            "scope": "abstract_only",
+            "quote": "153 subjects (66 men and 87 women",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "r",
+              "value": 0.73,
+              "source": "pubmed:10480510",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10480510/",
+              "quote": "which is highly correlated (r = 0.73, P < 0.0001) with the rate of whole-body glucose disposal during the euglycemic insulin clamp",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "spise",
+      "name": "SPISE",
+      "category": "lipid_anthropometric_index",
+      "original_paper": "pubmed:27471037",
+      "formula": {
+        "status": "extracted",
+        "expression": "600 * HDL_C ** 0.185 / (TG ** 0.2 * BMI ** 1.338)",
+        "expression_id": "spise",
+        "text": "SPISE = 600 × HDL-C(0.185)/(TG(0.2) × BMI(1.338))",
+        "source": "pubmed:27471037",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+        "source_quote": "SPISE = 600 × HDL-C(0.185)/(TG(0.2) × BMI(1.338))",
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "PubMed flattens superscripts: HDL-C(0.185), TG(0.2) and BMI(1.338) are read as exponents. The abstract's units are mg/dL for HDL-C and TG and kg/m2 for BMI.",
+        "unit_value": "with fasting HDL-C (mg/dL), fasting TG concentrations (mg/dL), and BMI (kg/m(2))",
+        "unit_quote": "with fasting HDL-C (mg/dL), fasting TG concentrations (mg/dL), and BMI (kg/m(2))",
+        "unit_source": "pubmed:27471037",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "HDL_C",
+          "name": "fasting HDL cholesterol",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "fasting HDL-C (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "The triglyceride-to-HDL cholesterol (TG/HDL-C) ratio was introduced as a tool to estimate insulin resistance, because circulating lipid measurements are available in routine settings.",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "The triglyceride-to-HDL cholesterol (TG/HDL-C) ratio was introduced as a tool to estimate insulin resistance, because circulating lipid measurements are available in routine settings.",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "TG",
+          "name": "fasting triglycerides",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "fasting TG concentrations (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "The triglyceride-to-HDL cholesterol (TG/HDL-C) ratio was introduced as a tool to estimate insulin resistance, because circulating lipid measurements are available in routine settings.",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "The triglyceride-to-HDL cholesterol (TG/HDL-C) ratio was introduced as a tool to estimate insulin resistance, because circulating lipid measurements are available in routine settings.",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "BMI",
+          "name": "body mass index",
+          "cost_tier": "anthropometric",
+          "unit": {
+            "value": "kg/m2",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "BMI (kg/m(2))",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        }
+      ],
+      "index_rationale": {
+        "value": "Insulin, C-peptide, and free fatty acids are components of other insulin-sensitivity indices but their measurement is expensive.",
+        "source": "pubmed:27471037",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+        "scope": "abstract_only",
+        "quote": "Insulin, C-peptide, and free fatty acids are components of other insulin-sensitivity indices but their measurement is expensive.",
+        "quote_verified": true
+      },
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:27471037",
+          "pmid": "27471037",
+          "title": "Modification and Validation of the Triglyceride-to-HDL Cholesterol Ratio as a Surrogate of Insulin Sensitivity in White Juveniles and Adults without Diabetes Mellitus: The Single Point Insulin Sensitivity Estimator (SPISE).",
+          "comparator": "euglycemic clamp",
+          "comparator_evidence": {
+            "value": "euglycemic clamp",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "euglycemic clamp tests",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "M-value",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "A cutoff value of 6.61 corresponds to an M-value smaller than 4.7 mg · kg(-1) · min(-1)",
+            "quote_verified": true,
+            "units": "mg · kg(-1) · min(-1)"
+          },
+          "population": {
+            "value": "Study participants from the Relationship Between Insulin Sensitivity and Cardiovascular Disease [43.9 (8.3) years, n = 1260] as well as the Beta-Cell Function in Juvenile Diabetes and Obesity study cohorts [15 (1.9) years, n = 29]",
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "Study participants from the Relationship Between Insulin Sensitivity and Cardiovascular Disease [43.9 (8.3) years, n = 1260] as well as the Beta-Cell Function in Juvenile Diabetes and Obesity study cohorts [15 (1.9) years, n = 29]",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 1260,
+            "source": "pubmed:27471037",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+            "scope": "abstract_only",
+            "quote": "Relationship Between Insulin Sensitivity and Cardiovascular Disease [43.9 (8.3) years, n = 1260]",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "AUC",
+              "value": 0.797,
+              "source": "pubmed:27471037",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/27471037/",
+              "quote": "A cutoff value of 6.61 corresponds to an M-value smaller than 4.7 mg · kg(-1) · min(-1) (aROC, M:0.797)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "tyg",
+      "name": "TyG index",
+      "category": "lipid_index",
+      "original_paper": "pubmed:20484475",
+      "formula": {
+        "status": "extracted",
+        "expression": "ln(TG * FPG / 2)",
+        "expression_id": "tyg",
+        "text": "TyG index: Ln [TG (mg/dL) × FPG (mg/dL)/2]",
+        "source": "pmc:PMC4773118",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+        "source_quote": "TyG index: Ln [TG (mg/dL) × FPG (mg/dL)/2]",
+        "scope": "pmc_fulltext",
+        "source_is_original_paper": false,
+        "transcription_note": "The original abstract's brackets are ambiguous (ln of TG times glucose/2, or ln(TG) times glucose/2). An open-access paper citing it prints the product inside the logarithm, which is what the expression uses.",
+        "unit_value": "TG and FPG in mg/dL",
+        "unit_quote": "TG (mg/dL) × FPG (mg/dL)",
+        "unit_source": "pmc:PMC4773118",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "TG",
+          "name": "fasting triglycerides",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "TG (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "accessible and inexpensive tests to identify insulin resistance are needed",
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "accessible and inexpensive tests to identify insulin resistance are needed",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "FPG",
+          "name": "fasting plasma glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "FPG (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": "accessible and inexpensive tests to identify insulin resistance are needed",
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "accessible and inexpensive tests to identify insulin resistance are needed",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:20484475",
+          "pmid": "20484475",
+          "title": "The product of triglycerides and glucose, a simple measure of insulin sensitivity. Comparison with the euglycemic-hyperinsulinemic clamp.",
+          "comparator": "euglycemic-hyperinsulinemic clamp",
+          "comparator_evidence": {
+            "value": "euglycemic-hyperinsulinemic clamp",
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "euglycemic-hyperinsulinemic clamp test",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "total glucose metabolism (M) rate (units not stated in the abstract)",
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "the total glucose metabolism (M) rates",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "Eleven nonobese healthy subjects, 34 obese normal glucose tolerance individuals, 22 subjects with prediabetes, and 32 diabetic patients participated in the study.",
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "Eleven nonobese healthy subjects, 34 obese normal glucose tolerance individuals, 22 subjects with prediabetes, and 32 diabetic patients participated in the study.",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 99,
+            "source": "pubmed:20484475",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+            "scope": "abstract_only",
+            "quote": "Eleven nonobese healthy subjects, 34 obese normal glucose tolerance individuals, 22 subjects with prediabetes, and 32 diabetic patients",
+            "quote_verified": true,
+            "derived_from_quote": true
+          },
+          "statistics": [
+            {
+              "name": "r",
+              "value": -0.681,
+              "source": "pubmed:20484475",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+              "quote": "Pearson's correlation coefficient between the TyG index and M rates was -0.681 (P < 0.005)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "AUC",
+              "value": 0.858,
+              "source": "pubmed:20484475",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/20484475/",
+              "quote": "(96.5%) and specificity (85.0%; area under the curve + 0.858)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        },
+        {
+          "paper": "pubmed:19067533",
+          "pmid": "19067533",
+          "title": "The product of fasting glucose and triglycerides as surrogate for identifying insulin resistance in apparently healthy subjects.",
+          "comparator": "HOMA-IR",
+          "comparator_evidence": {
+            "value": "HOMA-IR",
+            "source": "pubmed:19067533",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+            "scope": "abstract_only",
+            "quote": "homeostasis model assessment of insulin resistance (HOMA-IR) index",
+            "quote_verified": true
+          },
+          "clamp_validated": false,
+          "clamp_outcome": {
+            "value": null,
+            "source": "pubmed:19067533",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "no clamp in this study: the comparator is HOMA-IR"
+          },
+          "population": {
+            "value": "Only apparently healthy subjects, men and nonpregnant women aged 18-65 years, with newly diagnosed impaired fasting glucose (IFG), impaired glucose tolerance (IGT), or IFG + IGT were enrolled.",
+            "source": "pubmed:19067533",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+            "scope": "abstract_only",
+            "quote": "Only apparently healthy subjects, men and nonpregnant women aged 18-65 years, with newly diagnosed impaired fasting glucose (IFG), impaired glucose tolerance (IGT), or IFG + IGT were enrolled.",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 748,
+            "source": "pubmed:19067533",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+            "scope": "abstract_only",
+            "quote": "A total of 748 apparently healthy subjects",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "sensitivity_pct",
+              "value": 84.0,
+              "source": "pubmed:19067533",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/19067533/",
+              "quote": "which showed the highest sensitivity (84.0%) and specificity (45.0%) values",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "tyg_bmi",
+      "name": "TyG-BMI",
+      "category": "lipid_anthropometric_index",
+      "original_paper": null,
+      "formula": {
+        "status": "extracted",
+        "expression": "ln(TG * FPG / 2) * BMI",
+        "expression_id": "tyg_bmi",
+        "text": "TyG-BMI: TyG index × BMI.",
+        "source": "pmc:PMC4773118",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+        "source_quote": "TyG-BMI: TyG index × BMI.",
+        "scope": "pmc_fulltext",
+        "source_is_original_paper": null,
+        "transcription_note": "Quoted from the Er 2016 full text, which compares it with HOMA-IR, not the clamp. Whether this paper introduced the index was not verified here.",
+        "unit_value": "TyG built from mg/dL",
+        "unit_quote": "TyG index: Ln [TG (mg/dL) × FPG (mg/dL)/2]",
+        "unit_source": "pmc:PMC4773118",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "TG",
+          "name": "fasting triglycerides",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "TG (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "status": "not_stated_in_source",
+            "searched": "full text"
+          }
+        },
+        {
+          "symbol": "FPG",
+          "name": "fasting plasma glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": "mg/dL",
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "quote": "FPG (mg/dL)",
+            "quote_verified": true
+          },
+          "rationale": {
+            "value": null,
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "status": "not_stated_in_source",
+            "searched": "full text"
+          }
+        },
+        {
+          "symbol": "BMI",
+          "name": "body mass index",
+          "cost_tier": "anthropometric",
+          "unit": {
+            "value": null,
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "status": "not_stated_in_source",
+            "searched": "full text"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pmc:PMC4773118",
+            "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4773118/",
+            "scope": "pmc_fulltext",
+            "status": "not_stated_in_source",
+            "searched": "full text"
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:26930652",
+          "pmid": "26930652",
+          "title": "Triglyceride Glucose-Body Mass Index Is a Simple and Clinically Useful Surrogate Marker for Insulin Resistance in Nondiabetic Individuals.",
+          "comparator": "HOMA-IR",
+          "comparator_evidence": {
+            "value": "HOMA-IR",
+            "source": "pubmed:26930652",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26930652/",
+            "scope": "abstract_only",
+            "quote": "TyG-BMI and leptin-adiponectin ratio (LAR) were strongly associated with HOMA-IR",
+            "quote_verified": true
+          },
+          "clamp_validated": false,
+          "clamp_outcome": {
+            "value": null,
+            "source": "pubmed:26930652",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26930652/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "no clamp in this study: the comparator is HOMA-IR"
+          },
+          "population": {
+            "value": "We enrolled 511 Taiwanese individuals for the analysis.",
+            "source": "pubmed:26930652",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26930652/",
+            "scope": "abstract_only",
+            "quote": "We enrolled 511 Taiwanese individuals for the analysis.",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 511,
+            "source": "pubmed:26930652",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26930652/",
+            "scope": "abstract_only",
+            "quote": "We enrolled 511 Taiwanese individuals",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "AUC",
+              "value": 0.801,
+              "source": "pubmed:26930652",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/26930652/",
+              "quote": "TyG-BMI and LAR had the largest AUC (0.801 and 0.801, respectively)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": false
+    },
+    {
+      "id": "mets_ir",
+      "name": "METS-IR",
+      "category": "lipid_anthropometric_index",
+      "original_paper": "pubmed:29535168",
+      "formula": {
+        "status": "extracted",
+        "expression": "ln(2 * FPG + TG) * BMI / ln(HDL_C)",
+        "expression_id": "mets_ir",
+        "text": "We defined METS-IR as Ln((2*G0)+TG0)*BMI)/(Ln(HDL-c)) (G0: fasting glucose, TG0: fasting triglycerides, BMI: body mass index, HDL-c: high-density lipoprotein cholesterol)",
+        "source": "pubmed:29535168",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+        "source_quote": "We defined METS-IR as Ln((2*G0)+TG0)*BMI)/(Ln(HDL-c)) (G0: fasting glucose, TG0: fasting triglycerides, BMI: body mass index, HDL-c: high-density lipoprotein cholesterol)",
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "The abstract's parentheses are unbalanced; the normalised expression is ln(2*G0 + TG0) * BMI / ln(HDL-c). The abstract states no units, so none are asserted here.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:29535168",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "FPG",
+          "name": "fasting glucose (G0)",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "TG",
+          "name": "fasting triglycerides (TG0)",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "BMI",
+          "name": "body mass index",
+          "cost_tier": "anthropometric",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "HDL_C",
+          "name": "HDL cholesterol (HDL-c)",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        }
+      ],
+      "index_rationale": {
+        "value": "We developed a novel non-insulin-based fasting score to evaluate insulin sensitivity validated against the euglycemic-hyperinsulinemic clamp (EHC).",
+        "source": "pubmed:29535168",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+        "scope": "abstract_only",
+        "quote": "We developed a novel non-insulin-based fasting score to evaluate insulin sensitivity validated against the euglycemic-hyperinsulinemic clamp (EHC).",
+        "quote_verified": true
+      },
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:29535168",
+          "pmid": "29535168",
+          "title": "METS-IR, a novel score to evaluate insulin sensitivity, is predictive of visceral adiposity and incident type 2 diabetes.",
+          "comparator": "euglycemic-hyperinsulinemic clamp",
+          "comparator_evidence": {
+            "value": "euglycemic-hyperinsulinemic clamp",
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "quote": "euglycemic-hyperinsulinemic clamp (EHC)",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "M-value adjusted by fat-free mass (MFFM; units not stated in the abstract)",
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "quote": "the M-value adjusted by fat-free mass (MFFM) obtained by an EHC",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "The discovery sample was composed by 125 subjects (57 without and 68 with T2D) that underwent an EHC.",
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "quote": "The discovery sample was composed by 125 subjects (57 without and 68 with T2D) that underwent an EHC.",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 125,
+            "source": "pubmed:29535168",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+            "scope": "abstract_only",
+            "quote": "The discovery sample was composed by 125 subjects",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "rho",
+              "value": -0.622,
+              "source": "pubmed:29535168",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+              "quote": "METS-IR demonstrated the better correlation with the MFFM (ρ = -0.622, P < 0.001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "AUC",
+              "value": 0.84,
+              "source": "pubmed:29535168",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+              "quote": "(AUC: 0.84, 95% CI: 0.78-0.90)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "HR_incident_T2D_top_quartile",
+              "value": 3.91,
+              "source": "pubmed:29535168",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29535168/",
+              "quote": "subjects with METS-IR in the highest quartile (>50.39) had the highest adjusted risk to develop T2D (HR: 3.91, 95% CI: 2.25-6.81)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "tg_hdl_ratio",
+      "name": "TG/HDL-C ratio",
+      "category": "lipid_index",
+      "original_paper": null,
+      "formula": {
+        "status": "extracted",
+        "expression": "TG / HDL_C",
+        "expression_id": "tg_hdl_ratio",
+        "text": "ratio of triglyceride to high-density lipoprotein cholesterol concentrations",
+        "source": "pubmed:14623617",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+        "source_quote": "ratio of triglyceride to high-density lipoprotein cholesterol concentrations",
+        "scope": "abstract_only",
+        "source_is_original_paper": null,
+        "transcription_note": "The abstract describes the ratio in words; the expression TG / HDL_C is that description. The abstract gives cut-points in SI and traditional units.",
+        "unit_value": "1.8 in SI units (3.0 in traditional units) for the triglyceride-high-density lipoprotein cholesterol ratio",
+        "unit_quote": "1.8 in SI units (3.0 in traditional units) for the triglyceride-high-density lipoprotein cholesterol ratio",
+        "unit_source": "pubmed:14623617",
+        "unit_quote_verified": true
+      },
+      "variables": [
+        {
+          "symbol": "TG",
+          "name": "fasting triglycerides",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "HDL_C",
+          "name": "fasting HDL cholesterol",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        }
+      ],
+      "index_rationale": {
+        "value": "a relatively simple means to identify overweight individuals who are insulin resistant would be clinically useful",
+        "source": "pubmed:14623617",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+        "scope": "abstract_only",
+        "quote": "a relatively simple means to identify overweight individuals who are insulin resistant would be clinically useful",
+        "quote_verified": true
+      },
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:14623617",
+          "pmid": "14623617",
+          "title": "Use of metabolic markers to identify overweight individuals who are insulin resistant.",
+          "comparator": "steady-state plasma glucose during the insulin suppression test (not a clamp)",
+          "comparator_evidence": {
+            "value": "steady-state plasma glucose during the insulin suppression test (not a clamp)",
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "quote": "insulin-mediated glucose disposal as quantified by the steady-state plasma glucose concentration during the insulin suppression test",
+            "quote_verified": true
+          },
+          "clamp_validated": false,
+          "clamp_outcome": {
+            "value": null,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "no clamp in this study: the comparator is the insulin suppression test"
+          },
+          "population": {
+            "value": "258 nondiabetic, overweight volunteers",
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "quote": "258 nondiabetic, overweight volunteers",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 258,
+            "source": "pubmed:14623617",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+            "scope": "abstract_only",
+            "quote": "258 nondiabetic, overweight volunteers",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "optimal_cutpoint_SI",
+              "value": 1.8,
+              "source": "pubmed:14623617",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/14623617/",
+              "quote": "1.8 in SI units (3.0 in traditional units) for the triglyceride-high-density lipoprotein cholesterol ratio",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": false
+    },
+    {
+      "id": "stumvoll",
+      "name": "Stumvoll (OGTT)",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:10868854",
+      "formula": {
+        "status": "not_in_source",
+        "expression": null,
+        "expression_id": null,
+        "text": null,
+        "source": "pubmed:10868854",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+        "source_quote": null,
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "No formula is recorded. Open-access papers that cite Stumvoll print coefficient sets that differ from each other and from the abstract's predictor list (BMI, insulin 120 min, glucose 90 min), so none was adopted.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:10868854",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "BMI",
+          "name": "body mass index",
+          "cost_tier": "anthropometric",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "I120",
+          "name": "insulin at 120 min of the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "G90",
+          "name": "glucose at 90 min of the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "The equations predicting MCR and ISI contained BMI, insulin (120 min), and glucose (90 min)",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:10868854",
+          "pmid": "10868854",
+          "title": "Use of the oral glucose tolerance test to assess insulin release and insulin sensitivity.",
+          "comparator": "euglycemic-hyperinsulinemic clamp",
+          "comparator_evidence": {
+            "value": "euglycemic-hyperinsulinemic clamp",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "insulin sensitivity using the euglycemic-hyperinsulinemic clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "MCR of glucose and ISI (units not stated in the abstract)",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "the metabolic clearance rate (MCR) of glucose, the insulin sensitivity index (ISI)",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "104 nondiabetic volunteers who had also undergone an OGTT",
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "104 nondiabetic volunteers who had also undergone an OGTT",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 104,
+            "source": "pubmed:10868854",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+            "scope": "abstract_only",
+            "quote": "in 104 nondiabetic volunteers",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "r_MCR",
+              "value": 0.8,
+              "source": "pubmed:10868854",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+              "quote": "highly correlated with the measured MCR (r = 0.80, P < 0.00005) and ISI (r = 0.79, P < 0.00005)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "r_ISI",
+              "value": 0.79,
+              "source": "pubmed:10868854",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10868854/",
+              "quote": "highly correlated with the measured MCR (r = 0.80, P < 0.00005) and ISI (r = 0.79, P < 0.00005)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "gutt",
+      "name": "Gutt ISI(0,120)",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:10741566",
+      "formula": {
+        "status": "not_in_source",
+        "expression": null,
+        "expression_id": null,
+        "text": null,
+        "source": "pubmed:10741566",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+        "source_quote": null,
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "No formula is recorded.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:10741566",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "G0",
+          "name": "fasting glucose",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "I0",
+          "name": "fasting insulin",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "G120",
+          "name": "glucose at 120 min of the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "I120",
+          "name": "insulin at 120 min of the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "uses the fasting (0 min) and 120 min post-oral glucose (OGTT) insulin and glucose concentrations",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:10741566",
+          "pmid": "10741566",
+          "title": "Validation of the insulin sensitivity index (ISI(0,120)): comparison with other measures.",
+          "comparator": "euglycemic hyperinsulinemic clamp",
+          "comparator_evidence": {
+            "value": "euglycemic hyperinsulinemic clamp",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "euglycemic hyperinsulinemic clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "insulin sensitivity index (M) from the clamp (units not stated in the abstract)",
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "quote": "the insulin sensitivity index obtained from the euglycemic hyperinsulinemic clamp (r = 0.63, P < 0.001)",
+            "quote_verified": true
+          },
+          "population": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "n": {
+            "value": null,
+            "source": "pubmed:10741566",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "statistics": [
+            {
+              "name": "r",
+              "value": 0.63,
+              "source": "pubmed:10741566",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10741566/",
+              "quote": "correlates well, when applied prospectively in comparative studies, with the insulin sensitivity index obtained from the euglycemic hyperinsulinemic clamp (r = 0.63, P < 0.001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "ogis",
+      "name": "OGIS",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:11289482",
+      "formula": {
+        "status": "not_in_source",
+        "expression": null,
+        "expression_id": null,
+        "text": null,
+        "source": "pubmed:11289482",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+        "source_quote": null,
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "No formula is recorded.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:11289482",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "G_ogtt",
+          "name": "glucose at the OGTT time points",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "OGIS requires glucose and insulin concentrations from a 75-g OGTT at 0, 2, and 3 h (3-h OGTT) or at 0, 1.5, and 2 h (2-h OGTT)",
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "OGIS requires glucose and insulin concentrations from a 75-g OGTT at 0, 2, and 3 h (3-h OGTT) or at 0, 1.5, and 2 h (2-h OGTT)",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "I_ogtt",
+          "name": "insulin at the OGTT time points",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "OGIS requires glucose and insulin concentrations from a 75-g OGTT at 0, 2, and 3 h (3-h OGTT) or at 0, 1.5, and 2 h (2-h OGTT)",
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "OGIS requires glucose and insulin concentrations from a 75-g OGTT at 0, 2, and 3 h (3-h OGTT) or at 0, 1.5, and 2 h (2-h OGTT)",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:11289482",
+          "pmid": "11289482",
+          "title": "A model-based method for assessing insulin sensitivity from the oral glucose tolerance test.",
+          "comparator": "euglycemic clamp (120 mU x min(-1) x m(-2) insulin infusion)",
+          "comparator_evidence": {
+            "value": "euglycemic clamp (120 mU x min(-1) x m(-2) insulin infusion)",
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "120 mU x min(-1) x m(-2) insulin infusion euglycemic clamp",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "glucose clearance (Cl CLAMP)",
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "Glucose clearance (Cl CLAMP), calculated as the ratio of glucose infusion to concentration during the last hour of the clamp",
+            "quote_verified": true,
+            "units": "ml x min(-1) x m(-2)"
+          },
+          "population": {
+            "value": "15 lean nondiabetic subjects (BMI < 25 kg/m2), 38 obese nondiabetic subjects (BMI > 25 kg/m2), and 38 subjects with type 2 diabetes",
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "15 lean nondiabetic subjects (BMI < 25 kg/m2), 38 obese nondiabetic subjects (BMI > 25 kg/m2), and 38 subjects with type 2 diabetes",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 91,
+            "source": "pubmed:11289482",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+            "scope": "abstract_only",
+            "quote": "15 lean nondiabetic subjects (BMI < 25 kg/m2), 38 obese nondiabetic subjects (BMI > 25 kg/m2), and 38 subjects with type 2 diabetes",
+            "quote_verified": true,
+            "derived_from_quote": true
+          },
+          "statistics": [
+            {
+              "name": "R",
+              "value": 0.77,
+              "source": "pubmed:11289482",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/11289482/",
+              "quote": "OGIS and Cl CLAMP were correlated in the whole group (R = 0.77, P < 0.0001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    },
+    {
+      "id": "avignon",
+      "name": "Avignon Sib / Si2h / SiM",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:10375055",
+      "formula": {
+        "status": "partial",
+        "expression": null,
+        "expression_id": null,
+        "text": "Sib = 10(8)/(I x G x VD), Si2h = 10(8)/(I2hr x G2hr x VD) where VD is an estimate of the apparent glucose distribution volume",
+        "source": "pubmed:10375055",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+        "source_quote": "Sib = 10(8)/(I x G x VD), Si2h = 10(8)/(I2hr x G2hr x VD) where VD is an estimate of the apparent glucose distribution volume",
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "The abstract does not say how VD (apparent glucose distribution volume) is estimated, so no computable expression is recorded. SiM is the average of Sib and Si2h.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:10375055",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "I",
+          "name": "insulin, basal or at 2 h",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "G",
+          "name": "glucose, basal or at 2 h",
+          "cost_tier": "fasting_routine_lab",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        },
+        {
+          "symbol": "VD",
+          "name": "apparent glucose distribution volume (estimate)",
+          "cost_tier": "not_determined",
+          "unit": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": null,
+      "validations": [
+        {
+          "paper": "pubmed:10375055",
+          "pmid": "10375055",
+          "title": "Assessment of insulin sensitivity from plasma insulin and glucose in the fasting or post oral glucose-load state.",
+          "comparator": "insulin-modified FSIVGTT (not a clamp)",
+          "comparator_evidence": {
+            "value": "insulin-modified FSIVGTT (not a clamp)",
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "quote": "insulin modified frequently sampled intravenous glucose tolerance test (FSIVGTT)",
+            "quote_verified": true
+          },
+          "clamp_validated": false,
+          "clamp_outcome": {
+            "value": null,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "no clamp in this study: the comparator is the FSIVGTT"
+          },
+          "population": {
+            "value": "31 subjects were classified as having normal glucose tolerance (NGT), 10 as having impaired tolerance to glucose (IGT) and six as type 2 diabetes mellitus",
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "quote": "31 subjects were classified as having normal glucose tolerance (NGT), 10 as having impaired tolerance to glucose (IGT) and six as type 2 diabetes mellitus",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 47,
+            "source": "pubmed:10375055",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+            "scope": "abstract_only",
+            "quote": "47 subjects entered the study",
+            "quote_verified": true
+          },
+          "statistics": [
+            {
+              "name": "r_SiM_vs_IVGTT",
+              "value": 0.92,
+              "source": "pubmed:10375055",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/10375055/",
+              "quote": "SiM was the index that correlated best with Si(IVGTT) in the whole group (r = 0.92, P < 0.0001)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": false
+    },
+    {
+      "id": "predim",
+      "name": "PREDIM",
+      "category": "ogtt_index",
+      "original_paper": "pubmed:29484470",
+      "formula": {
+        "status": "not_in_source",
+        "expression": null,
+        "expression_id": null,
+        "text": null,
+        "source": "pubmed:29484470",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+        "source_quote": null,
+        "scope": "abstract_only",
+        "source_is_original_paper": true,
+        "transcription_note": "No formula is recorded.",
+        "unit_value": null,
+        "unit_quote": null,
+        "unit_source": "pubmed:29484470",
+        "unit_quote_verified": null
+      },
+      "variables": [
+        {
+          "symbol": "OGIS",
+          "name": "OGTT-derived oral glucose insulin sensitivity index (OGIS)",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "BMI",
+          "name": "body mass index",
+          "cost_tier": "anthropometric",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "G120",
+          "name": "glucose at 2 h of the OGTT",
+          "cost_tier": "ogtt",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "quote_verified": true
+          }
+        },
+        {
+          "symbol": "I0",
+          "name": "fasting insulin",
+          "cost_tier": "insulin",
+          "unit": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "rationale": {
+            "value": null,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "status": "not_stated_in_source",
+            "searched": "not stated in the abstract"
+          },
+          "listed_as_predictor": {
+            "value": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The new index, called PREDIcted M (PREDIM), was based on OGIS, BMI, 2 h glucose during OGTT and fasting insulin",
+            "quote_verified": true
+          }
+        }
+      ],
+      "index_rationale": null,
+      "cost_tier_basis": "ClawBio classification by variable type (anthropometric, fasting routine lab, insulin, OGTT, omics). It is not a claim made by the cited papers.",
+      "key_prior_work": {
+        "flag": true,
+        "reason": {
+          "value": "develops an index (PREDIM) that predicts the clamp-derived M value from OGIS, BMI, 2 h glucose and fasting insulin",
+          "source": "pubmed:29484470",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+          "scope": "abstract_only",
+          "quote": "The aim of this study was to develop a new index to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)",
+          "quote_verified": true
+        },
+        "basis": "Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper."
+      },
+      "validations": [
+        {
+          "paper": "pubmed:29484470",
+          "pmid": "29484470",
+          "title": "Prediction of clamp-derived insulin sensitivity from the oral glucose insulin sensitivity index.",
+          "comparator": "euglycaemic-hyperinsulinaemic clamp (M value)",
+          "comparator_evidence": {
+            "value": "euglycaemic-hyperinsulinaemic clamp (M value)",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The euglycaemic-hyperinsulinaemic clamp is the gold-standard method for measuring insulin sensitivity",
+            "quote_verified": true
+          },
+          "clamp_validated": true,
+          "clamp_outcome": {
+            "value": "M value derived from the clamp (units not stated in the abstract)",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "to predict clamp-derived insulin sensitivity (M value) from the OGTT-derived oral glucose insulin sensitivity index (OGIS)",
+            "quote_verified": true
+          },
+          "population": {
+            "value": "people who underwent both a clamp and an OGTT or meal test, split into a training and a validation cohort",
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "We analysed datasets of people that underwent both a clamp and an OGTT or meal test",
+            "quote_verified": true
+          },
+          "n": {
+            "value": 513,
+            "source": "pubmed:29484470",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+            "scope": "abstract_only",
+            "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)",
+            "quote_verified": true,
+            "derived_from_quote": true
+          },
+          "statistics": [
+            {
+              "name": "n_training",
+              "value": 359,
+              "source": "pubmed:29484470",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+              "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "n_validation",
+              "value": 154,
+              "source": "pubmed:29484470",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+              "quote": "The population was divided into a training and a validation cohort (n = 359 and n = 154, respectively)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "observations_outside_limits_of_agreement",
+              "value": 9,
+              "source": "pubmed:29484470",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+              "quote": "only 9 of 154 observations outside limits of agreement",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "equivalence_test_p_below",
+              "value": 0.0063,
+              "source": "pubmed:29484470",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+              "quote": "no significant differences were found between the M value and PREDIM (equivalence test: p < 0.0063)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            },
+            {
+              "name": "subgroup_p_below",
+              "value": 0.02,
+              "source": "pubmed:29484470",
+              "source_url": "https://pubmed.ncbi.nlm.nih.gov/29484470/",
+              "quote": "Subgroup stratification showed that measured M value and PREDIM have a similar ability to detect intergroup differences (p < 0.02, both M value and PREDIM)",
+              "quote_verified": true,
+              "scope": "abstract_only"
+            }
+          ]
+        }
+      ],
+      "clamp_validated": true
+    }
+  ],
+  "omics_markers": [
+    {
+      "id": "alpha_hydroxybutyrate",
+      "layer": "metabolomic",
+      "pmid": "20526369",
+      "paper": "pubmed:20526369",
+      "title": "alpha-hydroxybutyrate is an early biomarker of insulin resistance and glucose intolerance in a nondiabetic population.",
+      "paper_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+      "outcome_type": "clamp",
+      "cost_tier": "omics",
+      "key_prior_work": null,
+      "markers": {
+        "value": "alpha-hydroxybutyrate (alpha-HB), top-ranked of the profiled biochemicals",
+        "source": "pubmed:20526369",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+        "scope": "abstract_only",
+        "quote": "Random forest statistical analysis selected alpha-hydroxybutyrate (alpha-HB) as the top-ranked biochemical for separating insulin resistant",
+        "quote_verified": true
+      },
+      "platform": {
+        "value": "mass spectrometry, non-targeted biochemical profiling",
+        "source": "pubmed:20526369",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+        "scope": "abstract_only",
+        "quote": "Using mass spectrometry, non-targeted biochemical profiling was conducted in a cohort of 399 nondiabetic subjects",
+        "quote_verified": true
+      },
+      "clamp_outcome": {
+        "value": "clamp-derived M(FFM)",
+        "source": "pubmed:20526369",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+        "scope": "abstract_only",
+        "quote": "lower third of the clamp-derived M(FFM) = 33 [12] micromol x min(-1) x kg(FFM) (-1)",
+        "quote_verified": true,
+        "units": "micromol x min(-1) x kg(FFM) (-1)"
+      },
+      "population": {
+        "value": "a cohort of 399 nondiabetic subjects representing a broad spectrum of insulin sensitivity and glucose tolerance",
+        "source": "pubmed:20526369",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+        "scope": "abstract_only",
+        "quote": "a cohort of 399 nondiabetic subjects representing a broad spectrum of insulin sensitivity and glucose tolerance",
+        "quote_verified": true
+      },
+      "n": {
+        "value": 399,
+        "source": "pubmed:20526369",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+        "scope": "abstract_only",
+        "quote": "in a cohort of 399 nondiabetic subjects",
+        "quote_verified": true
+      },
+      "performance": [
+        {
+          "name": "accuracy_pct",
+          "value": 76,
+          "source": "pubmed:20526369",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/20526369/",
+          "quote": "insulin sensitive subjects (M(FFM) = 66 [23] micromol x min(-1) x kg(FFM) (-1)) with a 76% accuracy",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        }
+      ]
+    },
+    {
+      "id": "bcaa_aromatic_amino_acids",
+      "layer": "metabolomic",
+      "pmid": "21423183",
+      "paper": "pubmed:21423183",
+      "title": "Metabolite profiles and the risk of developing diabetes.",
+      "paper_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+      "outcome_type": "incident_t2d",
+      "cost_tier": "omics",
+      "key_prior_work": null,
+      "markers": {
+        "value": "isoleucine, leucine, valine, tyrosine, phenylalanine",
+        "source": "pubmed:21423183",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+        "scope": "abstract_only",
+        "quote": "Five branched-chain and aromatic amino acids had highly significant associations with future diabetes: isoleucine, leucine, valine, tyrosine and phenylalanine.",
+        "quote_verified": true
+      },
+      "platform": {
+        "value": "liquid chromatography-tandem mass spectrometry (LC-MS)",
+        "source": "pubmed:21423183",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+        "scope": "abstract_only",
+        "quote": "Amino acids, amines and other polar metabolites were profiled in baseline specimens by liquid chromatography-tandem mass spectrometry (LC-MS).",
+        "quote_verified": true
+      },
+      "clamp_outcome": null,
+      "population": {
+        "value": "Among 2,422 normoglycemic individuals followed for 12 years, 201 developed diabetes.",
+        "source": "pubmed:21423183",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+        "scope": "abstract_only",
+        "quote": "Among 2,422 normoglycemic individuals followed for 12 years, 201 developed diabetes.",
+        "quote_verified": true
+      },
+      "n": {
+        "value": 2422,
+        "source": "pubmed:21423183",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+        "scope": "abstract_only",
+        "quote": "Among 2,422 normoglycemic individuals followed for 12 years",
+        "quote_verified": true
+      },
+      "performance": [
+        {
+          "name": "risk_top_quartile",
+          "value": "more than fivefold higher risk (three-amino-acid combination)",
+          "source": "pubmed:21423183",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/21423183/",
+          "quote": "A combination of three amino acids predicted future diabetes (with a more than fivefold higher risk for individuals in top quartile).",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        }
+      ]
+    },
+    {
+      "id": "pea_m_value_signature_risc_ulsam",
+      "layer": "proteomic",
+      "pmid": "37329449",
+      "paper": "pubmed:37329449",
+      "title": "Plasma proteomic signatures of a direct measure of insulin sensitivity in two population cohorts.",
+      "paper_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+      "outcome_type": "clamp",
+      "cost_tier": "omics",
+      "key_prior_work": {
+        "flag": true,
+        "reason": {
+          "value": "develops plasma-protein signatures of the clamp M value in two cohorts and reports the R2 gain over routine clinical variables alone",
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "scope": "abstract_only",
+          "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.",
+          "quote_verified": true
+        },
+        "basis": "Marked at the user's request on 2026-12-05 as key prior work for novelty positioning. This is a ClawBio classification, not a claim made by the cited paper."
+      },
+      "markers": {
+        "value": "IGF-binding protein 2 (the single most consistently selected protein)",
+        "source": "pubmed:37329449",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+        "scope": "abstract_only",
+        "quote": "The single most consistently selected protein across all analyses and models was IGF-binding protein 2.",
+        "quote_verified": true
+      },
+      "platform": {
+        "value": "high-throughput proximity extension assay (828 proteins)",
+        "source": "pubmed:37329449",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+        "scope": "abstract_only",
+        "quote": "We measured 828 proteins in the fasting plasma of 966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM) using a high-throughput proximity extension assay.",
+        "quote_verified": true
+      },
+      "clamp_outcome": {
+        "value": "M value derived from the euglycaemic-hyperinsulinaemic clamp (EIC; units not stated in the abstract)",
+        "source": "pubmed:37329449",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+        "scope": "abstract_only",
+        "quote": "developing signatures correlating with the M value derived from the EIC",
+        "quote_verified": true
+      },
+      "population": {
+        "value": "966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM)",
+        "source": "pubmed:37329449",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+        "scope": "abstract_only",
+        "quote": "966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM)",
+        "quote_verified": true
+      },
+      "n": {
+        "value": 1711,
+        "source": "pubmed:37329449",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+        "scope": "abstract_only",
+        "quote": "966 participants from the Relationship between Insulin Sensitivity and Cardiovascular disease (RISC) study and 745 participants from the Uppsala Longitudinal Study of Adult Men (ULSAM)",
+        "quote_verified": true,
+        "derived_from_quote": true
+      },
+      "performance": [
+        {
+          "name": "R2_RISC_clinical_only",
+          "value": 0.237,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "R2_RISC_with_53_proteins",
+          "value": 0.456,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables increased the M value R2 from 0.237 (95% CI 0.178, 0.303) to 0.456 (0.372, 0.536) in RISC.",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "R2_ULSAM_clinical_only",
+          "value": 0.443,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "R2_ULSAM_with_61_proteins",
+          "value": 0.632,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "n_proteins_measured",
+          "value": 828,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "We measured 828 proteins in the fasting plasma of 966 participants",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "n_proteins_in_model_RISC",
+          "value": 53,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "A standard LASSO model incorporating 53 proteins in addition to routinely available clinical variables",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "n_proteins_in_model_ULSAM",
+          "value": 61,
+          "source": "pubmed:37329449",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/37329449/",
+          "quote": "in which the M value R2 increased from 0.443 (0.360, 0.530) to 0.632 (0.569, 0.698) with the addition of 61 proteins",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        }
+      ]
+    },
+    {
+      "id": "serum_lipidomic_signature_asian_men",
+      "layer": "lipidomic",
+      "pmid": "40644319",
+      "paper": "pubmed:40644319",
+      "title": "Lipidomic Signatures of Insulin Resistance Identified From Hyperinsulinemic-Euglycemic Clamp Studies in Asian Men.",
+      "paper_url": "https://pubmed.ncbi.nlm.nih.gov/40644319/",
+      "outcome_type": "clamp",
+      "cost_tier": "omics",
+      "key_prior_work": null,
+      "markers": {
+        "value": "lipidomic signatures of insulin resistance and metabolic plasticity (individual lipid species are not named in the abstract)",
+        "source": "pubmed:40644319",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/40644319/",
+        "scope": "abstract_only",
+        "quote": "We identified lipidomic signatures of insulin resistance and metabolic plasticity.",
+        "quote_verified": true
+      },
+      "platform": {
+        "value": "LC-MS/MS lipidomics, triple quadrupole (Agilent 6495 QQQ) with 1290 Infinity II UHPLC",
+        "source": "pmc:PMC12365417",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365417/",
+        "scope": "pmc_fulltext",
+        "quote": "High-coverage quantitative lipidomics was conducted by electrospray ionization-MS/MS using a triple quadrupole mass spectrometer (Agilent 6495 QQQ mass spectrometer) interfaced with a1290 Infinity II UHPLC system",
+        "quote_verified": true
+      },
+      "clamp_outcome": {
+        "value": "ISI = M/I (M value over steady-state insulin) from the hyperinsulinemic-euglycemic clamp",
+        "source": "pmc:PMC12365417",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365417/",
+        "scope": "pmc_fulltext",
+        "quote": "The average value of the glucose infusion rate during the final 30 min of the insulin infusion (the M value), together with the steady-state insulin concentration (I) during this period, was used to calculate the; that is, ISI = M/I.",
+        "quote_verified": true
+      },
+      "population": {
+        "value": "A total of 1,175 serum samples from 235 adult men, comprising 86 Chinese (36.5%), 73 Malay (31.06%), and 76 South Asian (32.3%) participants",
+        "source": "pmc:PMC12365417",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365417/",
+        "scope": "pmc_fulltext",
+        "quote": "A total of 1,175 serum samples from 235 adult men, comprising 86 Chinese (36.5%), 73 Malay (31.06%), and 76 South Asian (32.3%) participants",
+        "quote_verified": true
+      },
+      "n": {
+        "value": 235,
+        "source": "pmc:PMC12365417",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365417/",
+        "scope": "pmc_fulltext",
+        "quote": "A total of 1,175 serum samples from 235 adult men",
+        "quote_verified": true
+      },
+      "performance": [
+        {
+          "name": "lipid_species_passing_qc",
+          "value": 672,
+          "source": "pmc:PMC12365417",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12365417/",
+          "quote": "A total of 672 lipid species representing 39 lipid classes passed the QC and were used for the statistical analysis.",
+          "quote_verified": true,
+          "scope": "pmc_fulltext"
+        }
+      ]
+    },
+    {
+      "id": "plasma_proteomic_ir_signature",
+      "layer": "proteomic",
+      "pmid": "43040099",
+      "paper": "pubmed:43040099",
+      "title": "Plasma proteomics identifies insulin resistance signatures predictive of cardiometabolic disease risk.",
+      "paper_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+      "outcome_type": "clamp_and_t2d_prediction",
+      "cost_tier": "omics",
+      "key_prior_work": null,
+      "markers": {
+        "value": "13 proteins including IGFBP1, LEP, GDF15, PON3 and LDLR, plus sex, HbA1c and TG/HDL-C",
+        "source": "pubmed:43040099",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+        "scope": "abstract_only",
+        "quote": "We further developed a model combining 13 proteins, including IGFBP1, LEP, GDF15, PON3 and LDLR, with clinical variables (sex, HbA1c and the triglyceride-to-high-density lipoprotein cholesterol ratio) to predict insulin sensitivity (R2 = 0.67).",
+        "quote_verified": true
+      },
+      "platform": {
+        "value": "multiworkflow proteomics (the abstract names no instrument or assay)",
+        "source": "pubmed:43040099",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+        "scope": "abstract_only",
+        "quote": "We applied multiworkflow proteomics to plasma from 161 individuals spanning the insulin sensitivity spectrum defined by the hyperinsulinaemic-euglycaemic clamp and identified 488 proteins associated with insulin sensitivity",
+        "quote_verified": true
+      },
+      "clamp_outcome": {
+        "value": "insulin sensitivity defined by the hyperinsulinaemic-euglycaemic clamp (outcome name and units not stated in the abstract)",
+        "source": "pubmed:43040099",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+        "scope": "abstract_only",
+        "quote": "insulin sensitivity spectrum defined by the hyperinsulinaemic-euglycaemic clamp",
+        "quote_verified": true
+      },
+      "population": {
+        "value": "161 individuals spanning the insulin sensitivity spectrum defined by the hyperinsulinaemic-euglycaemic clamp",
+        "source": "pubmed:43040099",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+        "scope": "abstract_only",
+        "quote": "161 individuals spanning the insulin sensitivity spectrum defined by the hyperinsulinaemic-euglycaemic clamp",
+        "quote_verified": true
+      },
+      "n": {
+        "value": 161,
+        "source": "pubmed:43040099",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+        "scope": "abstract_only",
+        "quote": "plasma from 161 individuals",
+        "quote_verified": true
+      },
+      "performance": [
+        {
+          "name": "R2_insulin_sensitivity",
+          "value": 0.67,
+          "source": "pubmed:43040099",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+          "quote": "We further developed a model combining 13 proteins, including IGFBP1, LEP, GDF15, PON3 and LDLR, with clinical variables (sex, HbA1c and the triglyceride-to-high-density lipoprotein cholesterol ratio) to predict insulin sensitivity (R2 = 0.67).",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "concordance_index_t2d_model",
+          "value": 0.86,
+          "source": "pubmed:43040099",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+          "quote": "In ~20,000 UK Biobank participants, the model outperformed the triglyceride-to-high-density lipoprotein cholesterol ratio in predicting type 2 diabetes (concordance index, 0.86 versus 0.74)",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        },
+        {
+          "name": "concordance_index_t2d_tg_hdl",
+          "value": 0.74,
+          "source": "pubmed:43040099",
+          "source_url": "https://pubmed.ncbi.nlm.nih.gov/43040099/",
+          "quote": "In ~20,000 UK Biobank participants, the model outperformed the triglyceride-to-high-density lipoprotein cholesterol ratio in predicting type 2 diabetes (concordance index, 0.86 versus 0.74)",
+          "quote_verified": true,
+          "scope": "abstract_only"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "disclaimer": "ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions."
+}

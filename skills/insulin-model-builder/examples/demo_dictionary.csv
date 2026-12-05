@@ -1,0 +1,21 @@
+column,variable,unit,tier,min,max,description
+participant,id,,,,,participant code
+M_umol_kg_min,m_value,umol/kg/min,,,,steady-state clamp M value (synthetic)
+age_y,AGE,years,,,,
+sex,SEX,category,,,,F or M
+bmi,BMI,kg/m2,,,,
+waist_cm,WAIST,cm,,,,
+sbp,SBP,mmHg,,,,
+glucose_mmol,G0,mmol/L,,,,fasting plasma glucose
+tg_mmol,TG,mmol/L,,,,fasting triglycerides
+hdl_mmol,HDL_C,mmol/L,,,,
+ldl_mmol,LDL_C,mmol/L,,,,
+ins_pmol,I0,pmol/L,,,,fasting insulin
+glu30_mmol,G30,mmol/L,,,,OGTT glucose 30 min
+ins30_pmol,I30,pmol/L,,,,OGTT insulin 30 min
+glu60_mmol,G60,mmol/L,,,,OGTT glucose 60 min
+ins60_pmol,I60,pmol/L,,,,OGTT insulin 60 min
+glu90_mmol,G90,mmol/L,,,,OGTT glucose 90 min
+ins90_pmol,I90,pmol/L,,,,OGTT insulin 90 min
+glu120_mmol,G120,mmol/L,,,,OGTT glucose 120 min
+ins120_pmol,I120,pmol/L,,,,OGTT insulin 120 min

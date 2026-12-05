@@ -1,0 +1,28 @@
+{
+  "description": "Formula planted in the synthetic clamp M value. Everything else in the file is a distractor.",
+  "intercept": 6.5,
+  "terms": [
+    {
+      "coef": 2.2,
+      "expr": "ln(HDL_C)"
+    },
+    {
+      "coef": -1.6,
+      "expr": "ln(I0)"
+    },
+    {
+      "coef": -0.15,
+      "expr": "BMI"
+    }
+  ],
+  "noise_sd": 0.6,
+  "tier": 3,
+  "units": {
+    "M": "mg/kg/min",
+    "HDL_C": "mg/dL",
+    "I0": "uU/mL",
+    "BMI": "kg/m2"
+  },
+  "seed": 7,
+  "n": 500
+}

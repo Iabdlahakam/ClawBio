@@ -1513,6 +1513,30 @@
       ]
     },
     {
+      "name": "insulin-model-builder",
+      "slug": "insulin-model-builder",
+      "license": "MIT",
+      "description": "Build cost-tiered models of the clamp M value (anthropometrics, plus fasting glucose and lipids, plus fasting insulin, plus OGTT) with elastic net, symbolic regression and gradient boosting under nested cross-validation, compare each with every published index on the same participants, and export a scoring function that refuses invalid input.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "build a model of the clamp M value",
+        "predict insulin sensitivity from routine variables",
+        "symbolic regression insulin sensitivity formula",
+        "compare a new index with HOMA-IR QUICKI Matsuda SPISE on the same participants",
+        "cost tiers anthropometric fasting insulin OGTT prediction",
+        "TRIPOD+AI checklist insulin sensitivity model"
+      ],
+      "tags": [
+        "insulin-sensitivity",
+        "euglycemic-clamp",
+        "prediction-model",
+        "symbolic-regression",
+        "nested-cross-validation",
+        "tripod-ai",
+        "surrogate-index"
+      ]
+    },
+    {
       "name": "just-prs-mcp",
       "slug": "just-prs-mcp",
       "license": "MIT",
