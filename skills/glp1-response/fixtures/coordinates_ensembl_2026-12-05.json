@@ -1,0 +1,90 @@
+{
+ "fetched": "2026-12-05",
+ "source": "Ensembl REST /variation/human (GRCh37 and GRCh38 servers)",
+ "variants": {
+  "rs10305420": {
+   "GRCh37": {
+    "allele_string": "C/T",
+    "chrom": "6",
+    "pos": 39016636,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "C/T",
+    "chrom": "6",
+    "pos": 39048860,
+    "strand": 1
+   }
+  },
+  "rs11760106": {
+   "GRCh37": {
+    "allele_string": "G/T",
+    "chrom": "6",
+    "pos": 39019674,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "G/T",
+    "chrom": "6",
+    "pos": 39051898,
+    "strand": 1
+   }
+  },
+  "rs140226575": {
+   "GRCh37": {
+    "allele_string": "G/A/C/T",
+    "chrom": "11",
+    "pos": 74978732,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "G/A/C/T",
+    "chrom": "11",
+    "pos": 75267688,
+    "strand": 1
+   }
+  },
+  "rs1800437": {
+   "GRCh37": {
+    "allele_string": "G/C",
+    "chrom": "19",
+    "pos": 46181392,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "G/C",
+    "chrom": "19",
+    "pos": 45678134,
+    "strand": 1
+   }
+  },
+  "rs6923761": {
+   "GRCh37": {
+    "allele_string": "G/A/C",
+    "chrom": "6",
+    "pos": 39034072,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "G/A/C",
+    "chrom": "6",
+    "pos": 39066296,
+    "strand": 1
+   }
+  },
+  "rs9357296": {
+   "GRCh37": {
+    "allele_string": "A/G/T",
+    "chrom": "6",
+    "pos": 38979128,
+    "strand": 1
+   },
+   "GRCh38": {
+    "allele_string": "A/G/T",
+    "chrom": "6",
+    "pos": 39011352,
+    "strand": 1
+   }
+  }
+ }
+}

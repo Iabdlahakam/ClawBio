@@ -596,6 +596,17 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,
     },
+    "glp1": {
+        "script": SKILLS_DIR / "glp1-response" / "glp1_response.py",
+        "demo_args": ["--demo"],
+        "description": "GLP-1 response: per-person genetic contribution to weight loss, HbA1c response and nausea or vomiting on semaglutide or tirzepatide, each with a published-CI interval, evidence grade, ancestry from the genotype and a REPORT / RAW_ONLY / ABSTAIN transferability verdict; every source value is quoted verbatim or withheld",
+        "allowed_extra_flags": {
+            "--age", "--sex", "--bmi", "--diabetes", "--drug", "--self-reported-ancestry", "--min-proxy-r2", "--ld-provider",
+            "--verify-live",
+        },
+        "allowed_extra_flags_without_values": {"--verify-live"},
+        "accepts_genotypes": False,  # needs a genotype FILE (23andMe, AncestryDNA or VCF), not a genotype dict
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],

@@ -1285,6 +1285,31 @@
       ]
     },
     {
+      "name": "glp1-response",
+      "slug": "glp1-response",
+      "license": "MIT",
+      "description": "From a 23andMe/AncestryDNA file or VCF, plus optional age, sex, BMI, diabetes status and intended drug (semaglutide or tirzepatide), report the genetic contribution to weight loss, HbA1c response and GI side-effect risk, each with a published-CI interval, an evidence grade, the ancestry inferred from the genotype and a REPORT / RAW_ONLY / ABSTAIN transferability verdict. Research use only.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "glp1 response",
+        "semaglutide genetics",
+        "tirzepatide side effects genetics",
+        "GLP1R rs10305420",
+        "ozempic wegovy mounjaro pharmacogenomics",
+        "weight loss on glp-1 genotype"
+      ],
+      "tags": [
+        "glp1",
+        "semaglutide",
+        "tirzepatide",
+        "pharmacogenomics",
+        "weight-loss",
+        "hba1c",
+        "ancestry",
+        "transferability"
+      ]
+    },
+    {
       "name": "gwas-catalog-region-fetch",
       "slug": "gwas-catalog-region-fetch",
       "license": "MIT",

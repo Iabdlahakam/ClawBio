@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "scripts/generate_catalog.py",
-  "skill_count": 115,
+  "skill_count": 116,
   "galaxy_tool_count": 8182,
   "skills": [
     {
@@ -2337,6 +2337,51 @@
         "gi splice",
         "G0 splice",
         "genomic intelligence splice"
+      ],
+      "chaining_partners": [],
+      "license": "MIT",
+      "model_license": "",
+      "data_license": ""
+    },
+    {
+      "name": "glp1-response",
+      "cli_alias": "glp1",
+      "description": "From a 23andMe/AncestryDNA file or VCF, plus optional age, sex, BMI, diabetes status and intended drug (semaglutide or tirzepatide), report the genetic contribution to weight loss, HbA1c response and GI side-effect risk, each with a published-CI interval, an evidence grade, the ancestry inferred from the genotype and a REPORT / RAW_ONLY / ABSTAIN transferability verdict. Research use only.",
+      "version": "0.1.0",
+      "status": "planned",
+      "maturity_tier": "cli-registered",
+      "maturity_evidence": {
+        "has_skill_md": true,
+        "has_script": true,
+        "has_tests": true,
+        "has_demo": true,
+        "cli_registered": true,
+        "benchmark_validated": false
+      },
+      "has_script": true,
+      "has_tests": true,
+      "has_demo": true,
+      "demo_command": "python clawbio.py run glp1 --demo",
+      "dependencies": [
+        "python>=3.12"
+      ],
+      "tags": [
+        "glp1",
+        "semaglutide",
+        "tirzepatide",
+        "pharmacogenomics",
+        "weight-loss",
+        "hba1c",
+        "ancestry",
+        "transferability"
+      ],
+      "trigger_keywords": [
+        "glp1 response",
+        "semaglutide genetics",
+        "tirzepatide side effects genetics",
+        "GLP1R rs10305420",
+        "ozempic wegovy mounjaro pharmacogenomics",
+        "weight loss on glp-1 genotype"
       ],
       "chaining_partners": [],
       "license": "MIT",

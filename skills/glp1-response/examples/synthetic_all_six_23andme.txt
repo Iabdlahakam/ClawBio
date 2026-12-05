@@ -1,0 +1,10 @@
+# SYNTHETIC GENOTYPE for the ClawBio glp1-response demo. NOT A REAL PERSON: every genotype below was written by hand.
+# It exists to show the skill working; it carries no information about any individual.
+# We are using reference human assembly build 37.
+# rsid	chromosome	position	genotype
+rs10305420	6	39016636	CT
+rs1800437	19	46181392	CG
+rs11760106	6	39019674	GT
+rs9357296	6	38979128	AG
+rs6923761	6	39034072	GA
+rs140226575	11	74978732	GG

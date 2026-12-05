@@ -1,0 +1,563 @@
+{
+ "curated": "2026-12-05",
+ "note": "Every value was read from the open-access text named in 'source'. A null is something the text read does not print; it is never filled in, derived or recalled. The shipped tests re-resolve every quote against the saved excerpt files.",
+ "sources": {
+  "nature2026": {
+   "file": "nature2026_PMC13190316_excerpt.xml",
+   "citation": "Genetic predictors of GLP1 receptor agonist weight loss and side effects. Nature 2026. doi:10.1038/s41586-026-10330-z",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190316/",
+   "fetch_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13190316/fullTextXML",
+   "licence": "CC BY-NC-ND 4.0 (as stated in the PMC JATS record). Only the quoted sentences are redistributed here, as attributed excerpts; the full text is not.",
+   "text_read": "PMC full text (main text, Methods, figure legends). Supplementary Tables and Extended Data were not retrievable (HTTP 403) and were not read. The saved file holds only the sentences quoted in this curation.",
+   "sha256": "a68cb1a6d3a3ca938b5abb1293440ab31cf1bf5a74f6422f0fb22344763671da",
+   "upstream_sha256": "6473a76ccb8ccfc40c0d4e11ee4273f2b8dabf7a67b65afbb445616f8c618123",
+   "doi": "10.1038/s41586-026-10330-z",
+   "pmcid": "PMC13190316",
+   "retrieved": "2026-12-05"
+  },
+  "dawed2023": {
+   "file": "dawed2023_pubmed_36528349_excerpt.xml",
+   "citation": "Dawed AY et al. Pharmacogenomics of GLP-1 receptor agonists: a genome-wide analysis of observational data and large randomised controlled trials. Lancet Diabetes Endocrinol 2023;11(1):33-41. doi:10.1016/S2213-8587(22)00340-0",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/36528349/",
+   "fetch_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36528349&retmode=xml",
+   "licence": "Not verified here (Europe PMC lists CC BY for this record; the abstract is the publisher's). Only the quoted sentences are redistributed, as attributed excerpts; the full abstract is not.",
+   "text_read": "Abstract only (PubMed record). The paper has no PMC full text and the publisher site refused automated access, so per-variant n, the drugs in the cohort and any CI the abstract omits were NOT read. The saved file holds only the sentences quoted in this curation.",
+   "sha256": "d02688b82d17e82735e73be2949825620ea24bdb6e6482d45a8c825c12394026",
+   "upstream_sha256": "c4589a072fcb0f63dd5e4e362f298c6f67931f358ccd8eddcef1cc556211da53",
+   "doi": "10.1016/S2213-8587(22)00340-0",
+   "pmid": "36528349",
+   "retrieved": "2026-12-05"
+  }
+ },
+ "variants": [
+  {
+   "rsid": "rs10305420",
+   "gene": "GLP1R",
+   "consequence": "missense p.Pro7Leu (signal peptide)",
+   "gnomad_variant_id": "6-39048860-C-T",
+   "ref": "C",
+   "alt": "T",
+   "effect_allele": "T",
+   "outcome_kind": "weight",
+   "outcome_label": "weight loss",
+   "drug_scope": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "drug_class_only": false,
+   "requires_t2d": false,
+   "drug_note": {
+    "quote": "In a joint regression model including a snp:drug type interaction term, we determined the difference to be weakly significant (P = 0.02)",
+    "source": "nature2026"
+   },
+   "effect": {
+    "type": "beta",
+    "unit": "kg per effect allele (negative = more weight loss)",
+    "value": {
+     "value": -0.76,
+     "token": "0.76",
+     "quote": "approximately equivalent to an additional 0.76 kg weight loss per allele (95% CI, [−1.27, −0.34] kg)",
+     "source": "nature2026",
+     "sign_word": "loss"
+    },
+    "ci_low": {
+     "value": -1.27,
+     "token": "−1.27",
+     "quote": "approximately equivalent to an additional 0.76 kg weight loss per allele (95% CI, [−1.27, −0.34] kg)",
+     "source": "nature2026"
+    },
+    "ci_high": {
+     "value": -0.34,
+     "token": "−0.34",
+     "quote": "approximately equivalent to an additional 0.76 kg weight loss per allele (95% CI, [−1.27, −0.34] kg)",
+     "source": "nature2026"
+    },
+    "also_pct_bmi": {
+     "value": -0.641,
+     "token": "0.641",
+     "quote": "which conferred an additional 0.641% BMI loss per T allele",
+     "source": "nature2026",
+     "sign_word": "loss"
+    },
+    "also_pct_bmi_ci": null
+   },
+   "n": {
+    "value": 15237,
+    "token": "15,237",
+    "quote": "We performed a GWAS of the percentage BMI loss phenotype (n = 15,237)",
+    "source": "nature2026"
+   },
+   "p_value": {
+    "value": 2.9e-10,
+    "token": "2.9 × 10−10",
+    "quote": "rs10305420 (P = 2.9 × 10−10, reference allele C, effect allele T)",
+    "source": "nature2026"
+   },
+   "discovery_label": "Self-reported survey (23andMe); European-ancestry discovery, other groups retested",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "We retested rs10305420 for association in each of five additional populations; Latino, African American, East Asian, South Asian and Middle Eastern.",
+    "source": "nature2026"
+   },
+   "transfer": {
+    "AMR": {
+     "level": "directional",
+     "quote": {
+      "quote": "Although the SNP did not achieve significance (P < 0.001) in any non-European population, the estimated effects were all directionally consistent (Fig. 1c)",
+      "source": "nature2026"
+     }
+    },
+    "AFR": {
+     "level": "directional",
+     "quote": {
+      "quote": "Although the SNP did not achieve significance (P < 0.001) in any non-European population, the estimated effects were all directionally consistent (Fig. 1c)",
+      "source": "nature2026"
+     }
+    },
+    "EAS": {
+     "level": "directional",
+     "quote": {
+      "quote": "Although the SNP did not achieve significance (P < 0.001) in any non-European population, the estimated effects were all directionally consistent (Fig. 1c)",
+      "source": "nature2026"
+     }
+    },
+    "SAS": {
+     "level": "directional",
+     "quote": {
+      "quote": "Although the SNP did not achieve significance (P < 0.001) in any non-European population, the estimated effects were all directionally consistent (Fig. 1c)",
+      "source": "nature2026"
+     }
+    },
+    "MID": {
+     "level": "directional",
+     "quote": {
+      "quote": "Although the SNP did not achieve significance (P < 0.001) in any non-European population, the estimated effects were all directionally consistent (Fig. 1c)",
+      "source": "nature2026"
+     }
+    }
+   },
+   "conflict": {
+    "quote": "although with opposite directionality to our study",
+    "source": "nature2026"
+   },
+   "source": "nature2026"
+  },
+  {
+   "rsid": "rs1800437",
+   "gene": "GIPR",
+   "consequence": "missense p.Glu354Gln",
+   "gnomad_variant_id": "19-45678134-G-C",
+   "ref": "G",
+   "alt": "C",
+   "effect_allele": "C",
+   "outcome_kind": "vomiting",
+   "outcome_label": "vomiting (moderate or severe) on tirzepatide",
+   "drug_scope": [
+    "tirzepatide"
+   ],
+   "drug_class_only": false,
+   "requires_t2d": false,
+   "drug_note": {
+    "quote": "No evidence of effect was observed within the semaglutide population (Fig. 2c).",
+    "source": "nature2026"
+   },
+   "effect": {
+    "type": "odds_ratio",
+    "unit": "odds ratio per effect allele (risk)",
+    "value": {
+     "value": 1.83,
+     "token": "1.83",
+     "quote": "The G allele (our reported effect allele, odds ratio = 0.546) is protective, whereas the C allele is associated with a higher risk of the vomiting side effect (odds ratio = 1/0.546 = 1.83).",
+     "source": "nature2026"
+    },
+    "ci_low": null,
+    "ci_high": null
+   },
+   "n": null,
+   "p_value": {
+    "value": 5.1e-09,
+    "token": "5.1 × 10−9",
+    "quote": "missense variant within GIPR (rs1800437, P = 5.1 × 10−9",
+    "source": "nature2026"
+   },
+   "discovery_label": "Tirzepatide-treated subset of the 23andMe survey; Latino retest was the only non-European group with enough people",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "We retested rs1800437 for association with the vomiting side effect in the Latino population, which was the only non-European population with sufficient sample size, and found it to be directionally consistent (P = 0.03, odds ratio = 0.49).",
+    "source": "nature2026"
+   },
+   "transfer": {
+    "AMR": {
+     "level": "directional",
+     "quote": {
+      "quote": "We retested rs1800437 for association with the vomiting side effect in the Latino population, which was the only non-European population with sufficient sample size, and found it to be directionally consistent (P = 0.03, odds ratio = 0.49).",
+      "source": "nature2026"
+     }
+    }
+   },
+   "conflict": null,
+   "source": "nature2026",
+   "tirzepatide_scope_quote": {
+    "quote": "By performing a GWAS in the tirzepatide-treated population alone (Supplementary Table 12), we identified an association between the vomiting side effect and GIPR",
+    "source": "nature2026"
+   }
+  },
+  {
+   "rsid": "rs11760106",
+   "gene": "GLP1R region (intronic)",
+   "consequence": "intron variant",
+   "gnomad_variant_id": "6-39051898-G-T",
+   "ref": "G",
+   "alt": "T",
+   "effect_allele": "T",
+   "outcome_kind": "vomiting",
+   "outcome_label": "vomiting (moderate or severe) on GLP-1 medication",
+   "drug_scope": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "drug_class_only": false,
+   "requires_t2d": false,
+   "drug_note": {
+    "quote": "We did not observe any difference in the SNP effect on side effects for semaglutide versus tirzepatide",
+    "source": "nature2026"
+   },
+   "effect": {
+    "type": "odds_ratio",
+    "unit": "odds ratio per effect allele (risk)",
+    "value": {
+     "value": 1.57,
+     "token": "1.57",
+     "quote": "The index SNP for the vomiting signal was rs11760106 (P = 2.5 × 10−27; T allele odds ratio = 1.57)",
+     "source": "nature2026"
+    },
+    "ci_low": null,
+    "ci_high": null
+   },
+   "n": null,
+   "p_value": {
+    "value": 2.5e-27,
+    "token": "2.5 × 10−27",
+    "quote": "The index SNP for the vomiting signal was rs11760106 (P = 2.5 × 10−27; T allele odds ratio = 1.57)",
+    "source": "nature2026"
+   },
+   "discovery_label": "Survey cohort, 78.3% European; ancestry of this specific analysis is not stated, so EUR-only is assumed",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "Most respondents were of European ancestry (78.3%)",
+    "source": "nature2026"
+   },
+   "transfer": {},
+   "conflict": null,
+   "source": "nature2026"
+  },
+  {
+   "rsid": "rs9357296",
+   "gene": "GLP1R region (intronic)",
+   "consequence": "intron variant",
+   "gnomad_variant_id": "6-39011352-A-G",
+   "ref": "A",
+   "alt": "G",
+   "effect_allele": "G",
+   "outcome_kind": "nausea",
+   "outcome_label": "nausea (moderate or severe) on GLP-1 medication",
+   "drug_scope": [
+    "semaglutide",
+    "tirzepatide"
+   ],
+   "drug_class_only": false,
+   "requires_t2d": false,
+   "drug_note": {
+    "quote": "We did not observe any difference in the SNP effect on side effects for semaglutide versus tirzepatide",
+    "source": "nature2026"
+   },
+   "effect": {
+    "type": "odds_ratio",
+    "unit": "odds ratio per effect allele (risk)",
+    "value": {
+     "value": 1.36,
+     "token": "1.36",
+     "quote": "the index SNP for the nausea signal was rs9357296 (P = 2.6 × 10−28; G allele odds ratio = 1.36)",
+     "source": "nature2026"
+    },
+    "ci_low": null,
+    "ci_high": null
+   },
+   "n": null,
+   "p_value": {
+    "value": 2.6e-28,
+    "token": "2.6 × 10−28",
+    "quote": "the index SNP for the nausea signal was rs9357296 (P = 2.6 × 10−28; G allele odds ratio = 1.36)",
+    "source": "nature2026"
+   },
+   "discovery_label": "Survey cohort, 78.3% European; ancestry of this specific analysis is not stated, so EUR-only is assumed",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "Most respondents were of European ancestry (78.3%)",
+    "source": "nature2026"
+   },
+   "transfer": {},
+   "conflict": null,
+   "source": "nature2026"
+  },
+  {
+   "rsid": "rs6923761",
+   "gene": "GLP1R",
+   "consequence": "missense p.Gly168Ser",
+   "gnomad_variant_id": "6-39066296-G-A",
+   "ref": "G",
+   "alt": "A",
+   "effect_allele": "A",
+   "outcome_kind": "hba1c",
+   "outcome_label": "HbA1c reduction at 6 months",
+   "drug_scope": null,
+   "drug_class_only": true,
+   "requires_t2d": true,
+   "drug_note": {
+    "quote": "adults (aged ≥18 years) with type 2 diabetes treated with GLP-1 receptor agonists",
+    "source": "dawed2023"
+   },
+   "effect": {
+    "type": "beta",
+    "unit": "percentage points of HbA1c per effect allele (positive = SMALLER reduction)",
+    "value": {
+     "value": 0.08,
+     "token": "0·08",
+     "quote": "rs6923761G→A (Gly168Ser) in the GLP1R (0·08% [95% CI 0·04-0·12] or 0·9 mmol/mol lower reduction in HbA1c per serine, p=6·0 × 10-5)",
+     "source": "dawed2023"
+    },
+    "ci_low": {
+     "value": 0.04,
+     "token": "0·04",
+     "quote": "rs6923761G→A (Gly168Ser) in the GLP1R (0·08% [95% CI 0·04-0·12] or 0·9 mmol/mol lower reduction in HbA1c per serine, p=6·0 × 10-5)",
+     "source": "dawed2023"
+    },
+    "ci_high": {
+     "value": 0.12,
+     "token": "0·12",
+     "quote": "rs6923761G→A (Gly168Ser) in the GLP1R (0·08% [95% CI 0·04-0·12] or 0·9 mmol/mol lower reduction in HbA1c per serine, p=6·0 × 10-5)",
+     "source": "dawed2023"
+    }
+   },
+   "n": {
+    "value": 4571,
+    "token": "4571",
+    "quote": "4571 adults were included in our analysis",
+    "source": "dawed2023"
+   },
+   "p_value": {
+    "value": 6e-05,
+    "token": "6·0 × 10-5",
+    "quote": "rs6923761G→A (Gly168Ser) in the GLP1R (0·08% [95% CI 0·04-0·12] or 0·9 mmol/mol lower reduction in HbA1c per serine, p=6·0 × 10-5)",
+    "source": "dawed2023"
+   },
+   "discovery_label": "Adults with type 2 diabetes, pooled cohorts: 73% White European, 10% Hispanic, 7% American Indian or Alaskan Native",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "3339 (73%) were White European, 449 (10%) Hispanic, 312 (7%) American Indian or Alaskan Native, and 471 (10%) were other",
+    "source": "dawed2023"
+   },
+   "transfer": {},
+   "conflict": null,
+   "source": "dawed2023"
+  },
+  {
+   "rsid": "rs140226575",
+   "gene": "ARRB1",
+   "consequence": "missense p.Thr370Met",
+   "gnomad_variant_id": "11-75267688-G-A",
+   "ref": "G",
+   "alt": "A",
+   "effect_allele": "A",
+   "outcome_kind": "hba1c",
+   "outcome_label": "HbA1c reduction at 6 months",
+   "drug_scope": null,
+   "drug_class_only": true,
+   "requires_t2d": true,
+   "drug_note": {
+    "quote": "adults (aged ≥18 years) with type 2 diabetes treated with GLP-1 receptor agonists",
+    "source": "dawed2023"
+   },
+   "effect": {
+    "type": "beta",
+    "unit": "percentage points of HbA1c per effect allele (negative = GREATER reduction)",
+    "value": {
+     "value": -0.25,
+     "token": "0·25",
+     "quote": "largely driven by rs140226575G→A (Thr370Met; 0·25% [SE 0·06] or 2·7 mmol/mol [SE 0·7] greater HbA1c reduction per methionine, p=5·2 × 10-6)",
+     "source": "dawed2023",
+     "sign_word": "greater HbA1c reduction"
+    },
+    "ci_low": null,
+    "ci_high": null,
+    "se": {
+     "value": 0.06,
+     "token": "0·06",
+     "quote": "largely driven by rs140226575G→A (Thr370Met; 0·25% [SE 0·06] or 2·7 mmol/mol [SE 0·7] greater HbA1c reduction per methionine, p=5·2 × 10-6)",
+     "source": "dawed2023"
+    }
+   },
+   "n": {
+    "value": 4571,
+    "token": "4571",
+    "quote": "4571 adults were included in our analysis",
+    "source": "dawed2023"
+   },
+   "p_value": {
+    "value": 5.2e-06,
+    "token": "5·2 × 10-6",
+    "quote": "largely driven by rs140226575G→A (Thr370Met; 0·25% [SE 0·06] or 2·7 mmol/mol [SE 0·7] greater HbA1c reduction per methionine, p=5·2 × 10-6)",
+    "source": "dawed2023"
+   },
+   "discovery_label": "Adults with type 2 diabetes, pooled cohorts: 73% White European, 10% Hispanic, 7% American Indian or Alaskan Native",
+   "discovery_super_pops": [
+    "EUR"
+   ],
+   "discovery_quote": {
+    "quote": "3339 (73%) were White European, 449 (10%) Hispanic, 312 (7%) American Indian or Alaskan Native, and 471 (10%) were other",
+    "source": "dawed2023"
+   },
+   "transfer": {
+    "AMR": {
+     "level": "similar_effect",
+     "quote": {
+      "quote": "A similar effect size for the ARRB1 Thr370Met was seen in Hispanic and American Indian or Alaska Native populations who have a higher frequency of this variant (6-11%) than in White European populations.",
+      "source": "dawed2023"
+     }
+    }
+   },
+   "conflict": null,
+   "source": "dawed2023"
+  }
+ ],
+ "ld_pairs": [
+  {
+   "a": "rs10305420",
+   "b": "rs11760106",
+   "r2": {
+    "value": 0.57,
+    "token": "0.57",
+    "quote": "rs11760106 versus rs10305420r2 = 0.57",
+    "source": "nature2026"
+   },
+   "population": "not stated in the text read",
+   "orientation": null,
+   "b_ref": "G",
+   "b_alt": "T"
+  },
+  {
+   "a": "rs10305420",
+   "b": "rs9357296",
+   "r2": {
+    "value": 0.75,
+    "token": "0.75",
+    "quote": "rs9357296 versus rs10305420r2 = 0.75",
+    "source": "nature2026"
+   },
+   "population": "not stated in the text read",
+   "orientation": null,
+   "b_ref": "A",
+   "b_alt": "G"
+  },
+  {
+   "a": "rs1800437",
+   "b": "rs71338792",
+   "r2": {
+    "value": 0.99,
+    "token": "0.99",
+    "quote": "near perfect linkage disequilibrium (r2 = 0.99) with a missense variant within GIPR (rs1800437",
+    "source": "nature2026"
+   },
+   "population": "not stated in the text read",
+   "orientation": null,
+   "b_ref": null,
+   "b_alt": null
+  }
+ ],
+ "non_genetic": [
+  {
+   "factor": "age",
+   "quote": {
+    "quote": "each additional 10 years of age corresponded to a 0.5% reduction in BMI change (around 0.45 kg reduced weight loss efficacy)",
+    "source": "nature2026"
+   }
+  },
+  {
+   "factor": "sex",
+   "quote": {
+    "quote": "ΔBMI% = −12.2% in women versus −10.0% in men",
+    "source": "nature2026"
+   }
+  },
+  {
+   "factor": "drug",
+   "quote": {
+    "quote": "Participants reported greater BMI loss using tirzepatide compared with semaglutide (median 4.75 versus 3.71 kg m−2",
+    "source": "nature2026"
+   }
+  },
+  {
+   "factor": "bmi",
+   "quote": {
+    "quote": "has a relatively weak dependence on pre-treatment BMI (with higher starting BMI associated with greater BMI loss)",
+    "source": "nature2026"
+   }
+  },
+  {
+   "factor": "t2d",
+   "quote": {
+    "quote": "with an average predicted reduction of 2.87 percentage points in BMI loss for people with a T2D diagnosis",
+    "source": "nature2026"
+   }
+  },
+  {
+   "factor": "ancestry",
+   "quote": {
+    "quote": "GLP1 medications being most effective in people of European ancestry, less effective in people of Latino ancestry and least effective in people of African American ancestry",
+    "source": "nature2026"
+   }
+  }
+ ],
+ "genetics_vs_rest": [
+  {
+   "about": "non-genetic model of percentage BMI loss",
+   "quote": {
+    "quote": "this model explained about 21.4% of variance in percentage BMI loss",
+    "source": "nature2026"
+   }
+  },
+  {
+   "about": "combined model, held-out test set",
+   "quote": {
+    "quote": "with most of the variance explained by non-genetic factors",
+    "source": "nature2026"
+   }
+  },
+  {
+   "about": "nausea and vomiting models",
+   "quote": {
+    "quote": "the contribution from genetics was relatively modest compared with that from non-genetic factors",
+    "source": "nature2026"
+   }
+  }
+ ],
+ "study_caveats": [
+  {
+   "about": "outcomes are self-reported",
+   "quote": {
+    "quote": "a genome-wide association study of self-reported weight loss and treatment-related side effects in 27,885 people following GLP1 receptor agonist therapy",
+    "source": "nature2026"
+   }
+  }
+ ]
+}
