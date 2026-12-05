@@ -2693,7 +2693,7 @@
     {
       "name": "insulin-evidence-mapper",
       "cli_alias": "insulin-evidence",
-      "description": "Map insulin-resistance papers to GEO, Zenodo, Figshare, Dryad, dbGaP, BioLINCC and paper supplements, open supplementary tables for individual-level data, flag omics and incident-diabetes follow-up, and judge each index-versus-clamp (or FSIVGTT) analysis as ready, missing information, or a different question, with sources.",
+      "description": "Map insulin-resistance papers to GEO, Zenodo, Figshare, Dryad, Mendeley Data, dbGaP, BioLINCC, the NIDDK Central Repository and paper supplements, open supplementary tables for individual-level data, flag omics and incident-diabetes follow-up, and judge each index-versus-clamp (or FSIVGTT) analysis as ready, missing information, or a different question, with sources.",
       "version": "0.1.0",
       "status": "planned",
       "maturity_tier": "cli-registered",
@@ -2723,6 +2723,8 @@
         "dryad",
         "dbgap",
         "biolincc",
+        "mendeley",
+        "niddk",
         "fsivgtt"
       ],
       "trigger_keywords": [
@@ -2732,7 +2734,8 @@
         "euglycemic clamp datasets",
         "evidence table PubMed GEO",
         "which GEO datasets have clamp data",
-        "individual-level insulin resistance data Zenodo Dryad Figshare",
+        "individual-level insulin resistance data Zenodo Dryad Figshare Mendeley",
+        "NIDDK Central Repository clamp studies",
         "does this paper have supplementary individual data",
         "FSIVGTT insulin sensitivity datasets",
         "omics data with incident diabetes follow-up"
