@@ -4,6 +4,7 @@
 !Series_summary = Synthetic single-nucleus RNA-seq.
 !Series_overall_design = Hyperinsulinemic-euglycemic clamp (40 mU/m2/min) after an overnight fast; M-value reported. Each GEO sample is one nucleus.
 !Series_type = Expression profiling by high throughput sequencing
+!Series_platform_id = GPL_SYNTH_1
 ^SAMPLE = GSE_SYNTH_E_01
 !Sample_title = SYNTH_E_nucleus_1
 !Sample_source_name_ch1 = skeletal muscle biopsy

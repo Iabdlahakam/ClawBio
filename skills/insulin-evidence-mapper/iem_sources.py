@@ -61,7 +61,7 @@ def soft_url(acc: str) -> str:
 _SERIES_LIST_FIELDS = {
     "Series_summary": "summary", "Series_overall_design": "overall_design",
     "Series_pubmed_id": "pubmed_ids", "Series_type": "types",
-    "Series_supplementary_file": "supplementary_files",
+    "Series_supplementary_file": "supplementary_files", "Series_platform_id": "platform_ids",
 }
 _PROTOCOL_FIELDS = ("Sample_treatment_protocol_ch1", "Sample_growth_protocol_ch1",
                     "Sample_extract_protocol_ch1", "Sample_data_processing")
@@ -74,7 +74,7 @@ def parse_soft(text: str) -> dict:
     Repeated attributes (characteristics, summary lines) are kept in order.
     """
     series: dict = {"accession": "", "title": "", "summary": [], "overall_design": [], "pubmed_ids": [],
-                    "types": [], "supplementary_files": []}
+                    "types": [], "supplementary_files": [], "platform_ids": []}
     samples: list[dict] = []
     cur: dict | None = None
     in_series = False
@@ -90,7 +90,7 @@ def parse_soft(text: str) -> dict:
             elif kind == "SAMPLE":
                 cur = {"accession": val.strip(), "title": "", "source_name": "", "organism": "",
                        "characteristics": [], "description": "", "protocols": [],
-                       "library_strategy": "", "series_ids": []}
+                       "library_strategy": "", "series_ids": [], "platform_id": ""}
                 samples.append(cur)
             continue
         if not line.startswith("!"):
@@ -113,6 +113,8 @@ def parse_soft(text: str) -> dict:
                 cur["description"] = (cur["description"] + " " + val).strip()
             elif key == "Sample_library_strategy":
                 cur["library_strategy"] = val
+            elif key == "Sample_platform_id":
+                cur["platform_id"] = val
             elif key == "Sample_series_id":
                 cur["series_ids"].append(val)
             elif key == "Sample_characteristics_ch1":
@@ -161,7 +163,7 @@ def parse_gds_esummary(obj: dict) -> dict[str, dict]:
         rec = {"uid": uid, "accession": acc, "entrytype": etype, "title": d.get("title", ""),
                "summary": d.get("summary", ""), "taxon": d.get("taxon", ""), "gdstype": d.get("gdstype", ""),
                "n_samples": int(d.get("n_samples") or 0), "pubmedids": [str(p) for p in d.get("pubmedids", [])],
-               "suppfile": d.get("suppfile", ""), "ftplink": d.get("ftplink", "")}
+               "suppfile": d.get("suppfile", ""), "ftplink": d.get("ftplink", ""), "gpl": str(d.get("gpl", "") or "")}
         if etype == "GDS":
             rec["via_gds"] = d.get("accession")
         rec["uids"] = [uid]

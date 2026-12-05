@@ -4,6 +4,7 @@
 !Series_summary = Synthetic study: muscle biopsies before and after a hyperinsulinemic-euglycemic clamp in 4 adults.
 !Series_overall_design = Three biopsies per participant (basal, pre-clamp, post-clamp).
 !Series_type = Expression profiling by high throughput sequencing
+!Series_platform_id = GPL_SYNTH_1
 !Series_supplementary_file = ftp://synthetic.invalid/GSE_SYNTH_B_clinical_data.xlsx
 ^SAMPLE = GSE_SYNTH_B_01
 !Sample_title = SYNTH_B_S1_basal

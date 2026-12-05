@@ -377,11 +377,11 @@ def test_supplementary_files_are_listed_but_never_counted():
     assert "GSEX_clinical.xlsx" in check(v, "bmi")["detail"]  # pointed to, not assumed to hold BMI
 
 
-def test_second_analysis_clamp_outcome_vs_expression():
-    ds = dataset(full_samples(5, drop={"bmi", "triglycerides", "hdl_cholesterol"}))
-    res = A.assess_all(PAPER, ds, [SPISE, "clamp-outcome-vs-expression"], min_participants=3)
-    by = {v["analysis"]: v["verdict"] for v in res["verdicts"]}
-    assert by[SPISE] == MISSING and by["clamp-outcome-vs-expression"] == READY
+def test_clamp_outcome_vs_expression_analysis_was_removed():
+    """Removed on request: the skill judges index-vs-reference analyses only, not outcome-vs-expression."""
+    ds = dataset(full_samples(5))
+    with pytest.raises(ValueError):
+        A.assess_all(PAPER, ds, ["clamp-outcome-vs-expression"], min_participants=3)
 
 
 def test_unknown_analysis_is_an_error():

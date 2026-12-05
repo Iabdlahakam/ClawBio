@@ -4,6 +4,7 @@
 !Series_summary = Synthetic study relating expression with HOMA-IR.
 !Series_overall_design = Insulin sensitivity was estimated by HOMA-IR from fasting glucose and insulin; no clamp was performed.
 !Series_type = Expression profiling by array
+!Series_platform_id = GPL_SYNTH_1
 ^SAMPLE = GSE_SYNTH_C_01
 !Sample_title = SYNTH_C_1
 !Sample_source_name_ch1 = skeletal muscle biopsy

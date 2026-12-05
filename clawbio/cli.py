@@ -560,10 +560,12 @@ SKILLS = {
     "insulin-evidence": {
         "script": SKILLS_DIR / "insulin-evidence-mapper" / "insulin_evidence_mapper.py",
         "demo_args": ["--demo"],
-        "description": "Insulin-resistance evidence map: PubMed human studies to GEO datasets, with a sourced verdict per proposed analysis",
+        "description": "Insulin-resistance evidence map: PubMed human studies to GEO and other public data (Zenodo, Figshare, Dryad, dbGaP, BioLINCC, paper supplements), with a sourced verdict per index-versus-reference analysis",
         "allowed_extra_flags": {
             "--query", "--analysis", "--max-papers", "--max-datasets", "--min-participants", "--curation",
+            "--indices", "--repositories", "--max-repo-records", "--download-open", "--no-supplements",
         },
+        "allowed_extra_flags_without_values": {"--no-supplements"},
         "no_input_required": True,
         "accepts_genotypes": False,
     },

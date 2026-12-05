@@ -1,0 +1,94 @@
+{
+ "_note": "SYNTHETIC DEMO FIXTURE. Every repository record, accession, licence and table is invented for testing; none is a real deposit.",
+ "captured": "2026-12-05",
+ "records": [
+  {
+   "repository": "Zenodo",
+   "accession": "zenodo:SYNTH-1",
+   "title": "SYNTHETIC: Per-participant clamp and lipid table with plasma proteomics",
+   "url": "https://example.invalid/synthetic/zenodo-1",
+   "license_text": "cc-by-4.0",
+   "access": "open",
+   "description": "Synthetic deposit. 8 participants with plasma proteomics, followed for 5 years; incident type 2 diabetes was recorded.",
+   "files": [
+    {
+     "name": "SYNTH_zenodo_participants.csv",
+     "url": "fixture://supplementary/SYNTH_zenodo_participants.csv",
+     "ext": "csv"
+    }
+   ]
+  },
+  {
+   "repository": "Dryad",
+   "accession": "doi:10.0000/SYNTH.dryad2",
+   "title": "SYNTHETIC: Clinical characteristics table (group summaries)",
+   "url": "https://example.invalid/synthetic/dryad-2",
+   "license_text": "https://spdx.org/licenses/CC0-1.0.html",
+   "access": "open",
+   "description": "Synthetic deposit holding only a Table 1 of group means.",
+   "files": [
+    {
+     "name": "SYNTH_dryad_table1_summary.csv",
+     "url": "fixture://supplementary/SYNTH_dryad_table1_summary.csv",
+     "ext": "csv"
+    }
+   ]
+  },
+  {
+   "repository": "Figshare",
+   "accession": "figshare:SYNTH-3",
+   "title": "SYNTHETIC: Restricted-licence participant table",
+   "url": "https://example.invalid/synthetic/figshare-3",
+   "license_text": "CC BY-NC 4.0",
+   "access": "open",
+   "description": "Synthetic deposit under a non-commercial licence.",
+   "files": [
+    {
+     "name": "SYNTH_zenodo_participants.csv",
+     "url": "fixture://supplementary/SYNTH_zenodo_participants.csv",
+     "ext": "csv"
+    }
+   ]
+  },
+  {
+   "repository": "dbGaP",
+   "accession": "phsSYNTH.v1.p1",
+   "title": "SYNTHETIC: Controlled-access cohort with SNP genotypes",
+   "url": "https://example.invalid/synthetic/dbgap-1",
+   "license_text": "",
+   "access": "controlled",
+   "description": "Synthetic study; controlled access.",
+   "files": [],
+   "n_participants": 1200,
+   "molecular_data_types": [
+    "SNP Genotypes (Array)"
+   ],
+   "access_note": "Controlled access: requires a dbGaP data access request. Not downloaded."
+  },
+  {
+   "repository": "BioLINCC",
+   "accession": "biolincc:synth-study",
+   "title": "SYNTHETIC: Cohort available on request (SYNTH)",
+   "url": "https://example.invalid/synthetic/biolincc-1",
+   "license_text": "",
+   "access": "request",
+   "description": "Synthetic study; data on request.",
+   "files": [],
+   "acronym": "SYNTH",
+   "access_note": "Data are released on request through BioLINCC. Not downloaded."
+  }
+ ],
+ "supplements": {
+  "SYNTH-P1": {
+   "accession": "supplement:PMCSYNTH1",
+   "title": "SYNTHETIC: Clamp insulin sensitivity and muscle gene expression in adults",
+   "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+   "license_text": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+   "access": "open",
+   "description": "",
+   "files": [
+    "SYNTH_P1_clinical.xlsx"
+   ]
+  }
+ }
+}

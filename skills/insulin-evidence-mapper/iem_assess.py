@@ -170,6 +170,7 @@ _SURROGATE = {"ivgtt", "ogtt_index", "quicki", "homa", "spise"}
 _KIND_NAME = {"clamp": "hyperinsulinemic-euglycemic clamp", "ivgtt": "IVGTT / minimal model",
               "ogtt_index": "OGTT-derived index", "quicki": "QUICKI", "homa": "HOMA-IR",
               "spise": "SPISE", "diagnosis_only": "diagnosis only", "ir_label": "insulin-resistant/-sensitive label"}
+_SI_OUTCOME = re.compile(r"\bSi\b|\bS\s?\(\s?I\s?\)|minimal[\s-]model[^.]{0,40}insulin sensitivity")  # case-sensitive: "SI units" is not Si
 _OUTCOMES: list[tuple[str, re.Pattern]] = [
     ("M-value", re.compile(r"\bm[\s-]?value\b", re.I)),
     ("glucose infusion rate", re.compile(r"glucose infusion rate|\bgir\b", re.I)),
@@ -248,7 +249,9 @@ def _sample_text_fields(sm: dict) -> list[str]:
     return [sm.get("title", ""), sm.get("source_name", ""), sm.get("description", "")]
 
 
-def profile_dataset(paper: dict, ds: dict, curation: dict | None = None) -> dict:
+def profile_dataset(paper: dict, ds: dict, curation: dict | None = None,
+                    need: tuple[str, ...] = ("clamp_outcome",)) -> dict:
+    """Profile one (paper, series) pair. `need` are the variables an analysis requires on the same participants."""
     gds, series = ds.get("gds", {}), ds.get("series", {})
     samples = ds.get("samples", [])
     geo_url = ds["url"]
@@ -288,6 +291,8 @@ def profile_dataset(paper: dict, ds: dict, curation: dict | None = None) -> dict
     primary = next((k for k in _PRECEDENCE if k in kinds_all), None)
     clamp_hits = [m for m in geo_m + paper_m if m["kind"] == "clamp"]
     outcome_hits = detect_clamp_outcomes(geo_texts + paper_texts)
+    ivgtt_hits = [m for m in geo_m + paper_m if m["kind"] == "ivgtt"]
+    si_hit = _first(geo_texts + paper_texts, _SI_OUTCOME)
     measure = {"primary_kind": primary, "primary_name": _KIND_NAME.get(primary, "not stated"),
                "kinds_in_geo": sorted(kinds_geo), "kinds_in_paper": sorted({m["kind"] for m in paper_m}),
                "clamp_evidence": clamp_hits[0] if clamp_hits else None,
@@ -295,7 +300,9 @@ def profile_dataset(paper: dict, ds: dict, curation: dict | None = None) -> dict
                "clamp_in_paper_only": bool(clamp_hits) and "clamp" not in kinds_geo,
                "surrogate_evidence": next((m for m in geo_m + paper_m if m["kind"] in _SURROGATE), None),
                "label_evidence": next((m for m in geo_m + paper_m if m["kind"] in {"diagnosis_only", "ir_label"}), None),
-               "named_outcomes": [o["name"] for o in outcome_hits], "named_outcome_evidence": outcome_hits}
+               "named_outcomes": [o["name"] for o in outcome_hits], "named_outcome_evidence": outcome_hits,
+               "ivgtt_evidence": ivgtt_hits[0] if ivgtt_hits else None, "ivgtt_in_geo": "ivgtt" in kinds_geo,
+               "si_outcome_evidence": si_hit}
 
     # ---- samples, pooling, subjects --------------------------------------------------------
     pooled = [sm for sm in samples if any(_POOL.search(t or "") for t in _sample_text_fields(sm))]
@@ -361,17 +368,15 @@ def profile_dataset(paper: dict, ds: dict, curation: dict | None = None) -> dict
     for r in parsed:
         by_pid[r["pid"]].append(r)
     complete_pids = [p for p, rs in by_pid.items()
-                     if all(any(r["vars"].get(v, {}).get("status") == "ok" for r in rs) for v in VARIABLES)]
-    complete_samples = sum(1 for r in parsed if all(r["vars"].get(v, {}).get("status") == "ok" for v in VARIABLES))
+                     if all(any(r["vars"].get(v, {}).get("status") == "ok" for r in rs) for v in need)]
+    complete_samples = sum(1 for r in parsed if all(r["vars"].get(v, {}).get("status") == "ok" for v in need))
     time_varying = set()
     if all_have_subject:
-        for v in VARIABLES:
+        for v in need:
             for rs in by_pid.values():
                 vals = {round(r["vars"][v]["number"], 6) for r in rs if r["vars"].get(v, {}).get("status") == "ok"}
                 if len(vals) > 1:
                     time_varying.add(v)
-    clamp_only_pids = [p for p, rs in by_pid.items()
-                       if any(r["vars"].get("clamp_outcome", {}).get("status") == "ok" for r in rs)]
 
     # ---- sampling conditions ------------------------------------------------------------------
     def accepted_evidence(rx, curation_key):
@@ -412,7 +417,7 @@ def profile_dataset(paper: dict, ds: dict, curation: dict | None = None) -> dict
         "other_is_index_keys": other_is, "condition_keys": cond_keys,
         "complete_participants": len(complete_pids) if all_have_subject else 0,
         "complete_samples": complete_samples,
-        "participants_with_clamp_outcome": len(clamp_only_pids) if all_have_subject else 0,
+        "need": list(need),
         "time_varying_variables": sorted(time_varying),
         "measure": measure, "fasting": fasting, "clamp_protocol": clamp_protocol,
         "fasting_paper_only": fasting_paper_only, "protocol_paper_only": protocol_paper_only,
@@ -526,7 +531,8 @@ def _check_variable(p, name):
     return _c(name, "fail", f"{label} is present but unusable: " + "; ".join(bits) + ".", url, v["example"] or "")
 
 
-def _check_linkage(p, min_n, who="all four variables"):
+def _check_linkage(p, min_n):
+    who = f"all {_NUMBER_WORDS.get(len(p['need']), len(p['need']))} variables"
     url = p["soft_url"] or p["url"]
     if not p["samples_inspected"]:
         return _c("same_participant_linkage", "unknown", "Sample annotations are unavailable.", p["url"])
@@ -568,7 +574,7 @@ def _check_units(p, names):
     return _c("units", "pass", f"Units documented and recognised: {desc}.", url)
 
 
-def _check_sampling(p, need_fasting=True):
+def _check_sampling(p, need_fasting=True, need_clamp_protocol=True):
     parts, status = [], "pass"
     url = p["url"]
     quote = ""
@@ -580,7 +586,9 @@ def _check_sampling(p, need_fasting=True):
             status = "unknown"
             parts.append("fasting status of the blood draw not found in GEO fields"
                          + (" (only in a multi-dataset paper's abstract)" if p["fasting_paper_only"] else ""))
-    if p["clamp_protocol"]:
+    if not need_clamp_protocol:
+        pass
+    elif p["clamp_protocol"]:
         parts.append("clamp insulin infusion rate documented")
         if not quote:
             url, quote = p["clamp_protocol"]["source_url"], p["clamp_protocol"]["quote"]
@@ -612,60 +620,117 @@ def _check_repeated(p):
               "condition field says which is which.", url)
 
 
-def _check_profiling(p):
-    t = p["gdstype"] or ""
-    if re.search(r"profiling|sequencing|methylation|array", t, re.I):
-        return _c("molecular_profile", "pass", f"GEO data type: {t}.", p["url"], t)
-    return _c("molecular_profile", "fail", f"GEO data type '{t or 'not stated'}' is not a participant-level molecular profile.", p["url"])
+def _check_measure_fsivgtt(p):
+    """The secondary reference. An FSIVGTT/minimal-model Si is never a clamp, and a clamp is not an FSIVGTT."""
+    m, url = p["measure"], p["url"]
+    ev = m["ivgtt_evidence"]
+    note = "SECONDARY reference: FSIVGTT / minimal-model Si is not a clamp."
+    if ev and m["ivgtt_in_geo"]:
+        return _c("measure_is_fsivgtt", "pass", f"An FSIVGTT / minimal-model design is described in {ev['source']}. {note}",
+                  ev["source_url"], ev["quote"])
+    if ev:
+        if p["n_linked_datasets_for_paper"] > 1:
+            return _c("measure_is_fsivgtt", "unknown",
+                      f"The FSIVGTT is described only in the PubMed abstract, and that paper links "
+                      f"{p['n_linked_datasets_for_paper']} GEO datasets, so the abstract may describe a different dataset. "
+                      "Confirm in the GEO record or full text.", ev["source_url"], ev["quote"])
+        return _c("measure_is_fsivgtt", "pass",
+                  f"An FSIVGTT / minimal-model design is described in the PubMed abstract (the paper's only linked dataset). {note}",
+                  ev["source_url"], ev["quote"])
+    c = m["clamp_evidence"]
+    if c:
+        return _c("measure_is_fsivgtt", "fail",
+                  "Insulin sensitivity here comes from a clamp, not an FSIVGTT: this dataset answers a different question "
+                  "(use the -vs-clamp analysis).", c["source_url"], c["quote"])
+    s = m["surrogate_evidence"]
+    if s:
+        return _c("measure_is_fsivgtt", "fail",
+                  f"Insulin sensitivity here is {s['name']}, not an FSIVGTT: this dataset answers a different question.",
+                  s["source_url"], s["quote"])
+    lab = m["label_evidence"]
+    if lab:
+        return _c("measure_is_fsivgtt", "fail", "Only a diagnosis or insulin-resistant/-sensitive label is mentioned, "
+                  "with no measured insulin sensitivity; a label is not a measurement.", lab["source_url"], lab["quote"])
+    return _c("measure_is_fsivgtt", "unknown",
+              "No insulin-sensitivity measure is stated in the GEO fields or the PubMed abstract. Check the full text.", url)
 
 
-def _check_outcome_participants(p, min_n):
-    url = p["soft_url"] or p["url"]
-    if not p["samples_inspected"]:
-        return _c("participants_with_outcome", "unknown", "Sample annotations are unavailable.", p["url"])
-    if not p["subject_id_complete"]:
-        return _c("participants_with_outcome", "unknown",
-                  "No subject identifier on every sample, so the number of participants is unknown.", url)
-    n = p["participants_with_clamp_outcome"]
-    st = "pass" if n >= min_n else "fail"
-    return _c("participants_with_outcome", st,
-              f"{n} participant(s) with an individual clamp outcome (minimum {min_n}, the smallest n at which a correlation "
-              "can be computed; not a power calculation).", url)
+def _check_si_named(p):
+    ev = p["measure"]["si_outcome_evidence"]
+    if ev:
+        return _c("fsivgtt_si_named", "pass", "FSIVGTT Si (minimal-model insulin sensitivity) is named.",
+                  ev["source_url"], ev["quote"])
+    key = p["variables"]["fsivgtt_si"]["key_names"]
+    if key:
+        return _c("fsivgtt_si_named", "pass", f"The sample field '{key[0]}' names FSIVGTT Si.",
+                  p["soft_url"] or p["url"], p["variables"]["fsivgtt_si"]["example"] or "")
+    return _c("fsivgtt_si_named", "unknown", "No FSIVGTT Si is named in the GEO fields or the abstract.", p["url"])
+
+
+def _check_unreadable(p, unmapped):
+    names = ", ".join(f"{u['symbol']} ({u['name']}: {u['reason']})" for u in unmapped)
+    return _c("unreadable_variables", "unknown",
+              f"This index also needs variables this skill cannot read from GEO sample fields: {names}. "
+              "A person must check the source for them; the verdict cannot be ready.", p["soft_url"] or p["url"])
 
 
 def _verdict(checks):
     sts = {c["name"]: c["status"] for c in checks}
-    if sts.get("human_participants") == "fail" or sts.get("measure_is_clamp") == "fail" or sts.get("molecular_profile") == "fail":
+    if sts.get("human_participants") == "fail" or sts.get("measure_is_clamp") == "fail" \
+            or sts.get("measure_is_fsivgtt") == "fail":
         return DIFFERENT
     return READY if all(c["status"] == "pass" for c in checks) else MISSING
 
 
-def _build(analysis, p, min_n):
-    if analysis == "spise-vs-clamp":
+def _build(p, req_vars, unmapped, ref, min_n):
+    if ref == "clamp":
         checks = [_check_human(p), _check_measure(p), _check_outcome_named(p)]
-        checks += [_check_variable(p, v) for v in VARIABLES]
-        checks += [_check_linkage(p, min_n), _check_units(p, VARIABLES), _check_sampling(p), _check_repeated(p)]
-    else:  # clamp-outcome-vs-expression
-        checks = [_check_human(p), _check_measure(p), _check_outcome_named(p), _check_variable(p, "clamp_outcome"),
-                  _check_profiling(p), _check_outcome_participants(p, min_n),
-                  _check_units(p, ("clamp_outcome",)), _check_sampling(p, need_fasting=False), _check_repeated(p)]
+    else:
+        checks = [_check_human(p), _check_measure_fsivgtt(p), _check_si_named(p)]
+    checks += [_check_variable(p, v) for v in p["need"]]
+    if unmapped:
+        checks.append(_check_unreadable(p, unmapped))
+    checks += [_check_linkage(p, min_n), _check_units(p, tuple(p["need"])),
+               _check_sampling(p, need_clamp_protocol=(ref == "clamp")), _check_repeated(p)]
     return checks
 
 
 def assess_all(paper: dict, ds: dict, analyses: list[str], min_participants: int = 3,
-               curation: dict | None = None) -> dict:
-    for a in analyses:
-        if a not in ANALYSES:
-            raise ValueError(f"unknown analysis '{a}' (known: {', '.join(ANALYSES)})")
+               curation: dict | None = None, indices: dict | None = None) -> dict:
+    """Judge each analysis `<index>-vs-clamp` / `<index>-vs-fsivgtt`. Required variables come from `indices`
+    (insulin-index-review's indices.json; loaded by iem_indices.default_indices() when not given)."""
+    iem_indices = _indices_module()
+    if indices is None:
+        indices, _ = iem_indices.default_indices()
+    parsed = [(a, *iem_indices.parse_analysis(a, indices)) for a in analyses]  # raises ValueError first
     if curation:
         validate_curation(curation)
-    p = profile_dataset(paper, ds, curation)
-    verdicts = []
-    for a in analyses:
-        checks = _build(a, p, min_participants)
+    verdicts, first = [], None
+    for a, index, ref in parsed:
+        req = iem_indices.requirements(index)
+        need = tuple(req["mapped"]) + (REFERENCE_OUTCOME[ref],)
+        p = profile_dataset(paper, ds, curation, need)
+        first = first or p
+        checks = _build(p, req["mapped"], req["unmapped"], ref, min_participants)
         v = _verdict(checks)
         reasons = [f"{c['name']}: {c['detail']}" for c in checks if c["status"] != "pass"] or \
                   [f"{c['name']}: {c['detail']}" for c in checks]
         links = list(dict.fromkeys(c["source_url"] for c in checks if c["source_url"]))
-        verdicts.append({"analysis": a, "verdict": v, "checks": checks, "reasons": reasons, "source_links": links})
-    return {"profile": p, "verdicts": verdicts}
+        verdicts.append({"analysis": a, "verdict": v, "checks": checks, "reasons": reasons, "source_links": links,
+                         "index_id": index["id"], "index_name": index.get("name", index["id"]), "reference": ref,
+                         "reference_label": iem_indices.reference_label(ref), "required": list(need),
+                         "unreadable": req["unmapped"], "profile": p})
+    return {"profile": first, "verdicts": verdicts}
+
+
+def _indices_module():
+    import importlib.util
+    import sys
+    from pathlib import Path
+    if "iem_indices" not in sys.modules:
+        here = Path(__file__).resolve().parent
+        spec = importlib.util.spec_from_file_location("iem_indices", here / "iem_indices.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["iem_indices"] = mod
+        spec.loader.exec_module(mod)
+    return sys.modules["iem_indices"]

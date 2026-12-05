@@ -4,6 +4,7 @@
 !Series_summary = Synthetic cohort of 6 adults. Each participant had one muscle biopsy.
 !Series_overall_design = All participants underwent a hyperinsulinemic-euglycemic clamp (insulin infusion 40 mU/m2/min) after an overnight fast. The M-value (glucose infusion rate) is given per participant. Fasting blood lipids were drawn on the morning of the clamp.
 !Series_type = Expression profiling by high throughput sequencing
+!Series_platform_id = GPL_SYNTH_1
 ^SAMPLE = GSE_SYNTH_A_01
 !Sample_title = SYNTH_A_participant_1
 !Sample_source_name_ch1 = skeletal muscle biopsy

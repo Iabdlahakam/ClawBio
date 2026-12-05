@@ -1,0 +1,71 @@
+{
+ "_note": "CONSTRUCTED from the documented Zenodo REST /api/records shape (https://developers.zenodo.org/#records). Not captured live: zenodo.org failed TLS verification on the development machine on 2026-12-05.",
+ "hits": {
+  "total": 2,
+  "hits": [
+   {
+    "id": 1234567,
+    "doi": "10.5281/zenodo.1234567",
+    "links": {
+     "self_html": "https://zenodo.org/records/1234567"
+    },
+    "metadata": {
+     "title": "SYNTHETIC example: per-participant clamp and lipid table",
+     "publication_date": "2024-01-01",
+     "description": "<p>Illustrative record</p>",
+     "access_right": "open",
+     "license": {
+      "id": "cc-by-4.0"
+     },
+     "resource_type": {
+      "type": "dataset"
+     }
+    },
+    "files": [
+     {
+      "key": "participants.csv",
+      "size": 2048,
+      "links": {
+       "self": "https://zenodo.org/api/records/1234567/files/participants.csv/content"
+      }
+     },
+     {
+      "key": "README.pdf",
+      "size": 900,
+      "links": {
+       "self": "https://zenodo.org/api/records/1234567/files/README.pdf/content"
+      }
+     }
+    ]
+   },
+   {
+    "id": 7654321,
+    "doi": "10.5281/zenodo.7654321",
+    "links": {
+     "self_html": "https://zenodo.org/records/7654321"
+    },
+    "metadata": {
+     "title": "SYNTHETIC example: restricted record",
+     "publication_date": "2024-02-02",
+     "description": "",
+     "access_right": "restricted",
+     "license": {
+      "id": "cc-by-nc-4.0"
+     },
+     "resource_type": {
+      "type": "dataset"
+     }
+    },
+    "files": [
+     {
+      "key": "cohort.xlsx",
+      "size": 4096,
+      "links": {
+       "self": "https://zenodo.org/api/records/7654321/files/cohort.xlsx/content"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
