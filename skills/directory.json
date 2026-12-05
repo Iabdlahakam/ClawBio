@@ -1457,7 +1457,7 @@
       "name": "insulin-evidence-mapper",
       "slug": "insulin-evidence-mapper",
       "license": "MIT",
-      "description": "Map insulin-resistance papers in PubMed to their GEO datasets and judge each proposed analysis (for example SPISE versus clamp) as ready, missing information, or a different question, with sources.",
+      "description": "Map insulin-resistance papers to GEO, Zenodo, Figshare, Dryad, dbGaP, BioLINCC and paper supplements, open supplementary tables for individual-level data, flag omics and incident-diabetes follow-up, and judge each index-versus-clamp (or FSIVGTT) analysis as ready, missing information, or a different question, with sources.",
       "version": "0.1.0",
       "trigger_keywords": [
         "insulin resistance datasets",
@@ -1465,13 +1465,23 @@
         "SPISE versus clamp",
         "euglycemic clamp datasets",
         "evidence table PubMed GEO",
-        "which GEO datasets have clamp data"
+        "which GEO datasets have clamp data",
+        "individual-level insulin resistance data Zenodo Dryad Figshare",
+        "does this paper have supplementary individual data",
+        "FSIVGTT insulin sensitivity datasets",
+        "omics data with incident diabetes follow-up"
       ],
       "tags": [
         "insulin-resistance",
         "geo",
         "pubmed",
-        "evidence-mapping"
+        "evidence-mapping",
+        "zenodo",
+        "figshare",
+        "dryad",
+        "dbgap",
+        "biolincc",
+        "fsivgtt"
       ]
     },
     {
