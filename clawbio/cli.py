@@ -557,6 +557,16 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,
     },
+    "insulin-evidence": {
+        "script": SKILLS_DIR / "insulin-evidence-mapper" / "insulin_evidence_mapper.py",
+        "demo_args": ["--demo"],
+        "description": "Insulin-resistance evidence map: PubMed human studies to GEO datasets, with a sourced verdict per proposed analysis",
+        "allowed_extra_flags": {
+            "--query", "--analysis", "--max-papers", "--max-datasets", "--min-participants", "--curation",
+        },
+        "no_input_required": True,
+        "accepts_genotypes": False,
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],

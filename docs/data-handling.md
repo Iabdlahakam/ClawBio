@@ -88,6 +88,7 @@ identifiable patient data to the hosted service without a data-use agreement.
 | `clinpgx` | api.clinpgx.org | Gene, drug and star-allele names. | none |
 | `omics-target-evidence-mapper` | api.platform.opentargets.org, rest.uniprot.org, clinicaltrials.gov, eutils.ncbi.nlm.nih.gov | Target and gene symbols. | none |
 | `lit-synthesizer` | eutils.ncbi.nlm.nih.gov, api.biorxiv.org | Your free-text literature query. | none |
+| `insulin-evidence-mapper` | eutils.ncbi.nlm.nih.gov, www.ncbi.nlm.nih.gov (GEO accession viewer) | Your free-text research question goes to PubMed. Only series accessions found through PubMed links are requested from GEO. No file or genotype is sent. | none |
 | `pubmed-summariser` | eutils.ncbi.nlm.nih.gov; with `--summary-method llm`, api.openai.com or localhost:11434 by default, or the configured provider endpoint | Your free-text query goes to PubMed. LLM mode additionally sends each retrieved public article's title and complete abstract to the selected provider. Default `first-sentence` mode makes no LLM requests. | PubMed and local Ollama: none. OpenAI: `OPENAI_API_KEY` (or `LLM_API_KEY`). |
 | `article-data-fetcher` | eutils, pmc, ftp and edata at ncbi.nlm.nih.gov, api.crossref.org, api.datacite.org, api.figshare.com, datadryad.org, www.ebi.ac.uk | Article identifiers (PMID, PMCID, DOI). | none |
 | `protocols-io` | www.protocols.io | Search terms and protocol identifiers, against your account. | `PROTOCOLS_IO_ACCESS_TOKEN` |

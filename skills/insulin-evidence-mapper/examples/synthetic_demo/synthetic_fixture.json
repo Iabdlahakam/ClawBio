@@ -1,0 +1,153 @@
+{
+  "_note": "SYNTHETIC DEMO FIXTURE. Every accession, PMID, title and value is invented for testing.",
+  "captured": "2026-12-05",
+  "papers": [
+    {
+      "pmid": "SYNTH-P1",
+      "title": "SYNTHETIC: Clamp insulin sensitivity and muscle gene expression in adults",
+      "abstract": "Synthetic abstract. Six adults underwent a hyperinsulinemic-euglycemic clamp.",
+      "journal": "Synthetic Journal of Demo Data",
+      "year": "2026",
+      "doi": "",
+      "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+      "datasets": [
+        "GSE_SYNTH_A"
+      ]
+    },
+    {
+      "pmid": "SYNTH-P2",
+      "title": "SYNTHETIC: Muscle biopsies before and after a clamp",
+      "abstract": "Synthetic abstract. Four adults had biopsies around a hyperinsulinemic-euglycemic clamp.",
+      "journal": "Synthetic Journal of Demo Data",
+      "year": "2026",
+      "doi": "",
+      "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+      "datasets": [
+        "GSE_SYNTH_B"
+      ]
+    },
+    {
+      "pmid": "SYNTH-P3",
+      "title": "SYNTHETIC: Skeletal muscle expression tracks HOMA-IR",
+      "abstract": "Synthetic abstract. HOMA-IR was the insulin sensitivity measure.",
+      "journal": "Synthetic Journal of Demo Data",
+      "year": "2026",
+      "doi": "",
+      "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+      "datasets": [
+        "GSE_SYNTH_C"
+      ]
+    },
+    {
+      "pmid": "SYNTH-P4",
+      "title": "SYNTHETIC: Mouse adipose insulin resistance",
+      "abstract": "Synthetic abstract in mice.",
+      "journal": "Synthetic Journal of Demo Data",
+      "year": "2026",
+      "doi": "",
+      "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+      "datasets": [
+        "GSE_SYNTH_D"
+      ]
+    },
+    {
+      "pmid": "SYNTH-P5",
+      "title": "SYNTHETIC: Single-nucleus profiles of muscle in clamped adults",
+      "abstract": "Synthetic abstract.",
+      "journal": "Synthetic Journal of Demo Data",
+      "year": "2026",
+      "doi": "",
+      "url": "skills/insulin-evidence-mapper/examples/synthetic_demo/synthetic_fixture.json",
+      "datasets": [
+        "GSE_SYNTH_E"
+      ]
+    }
+  ],
+  "datasets": {
+    "GSE_SYNTH_A": {
+      "gds": {
+        "uid": "SYNTH-UID-1",
+        "accession": "GSE_SYNTH_A",
+        "entrytype": "GSE",
+        "title": "SYNTHETIC: Muscle transcriptome and clamp insulin sensitivity",
+        "summary": "",
+        "taxon": "Homo sapiens",
+        "gdstype": "Expression profiling by high throughput sequencing",
+        "n_samples": 6,
+        "pubmedids": [
+          "SYNTH-P1"
+        ],
+        "suppfile": "",
+        "ftplink": ""
+      }
+    },
+    "GSE_SYNTH_B": {
+      "gds": {
+        "uid": "SYNTH-UID-2",
+        "accession": "GSE_SYNTH_B",
+        "entrytype": "GSE",
+        "title": "SYNTHETIC: Repeated biopsies around a clamp",
+        "summary": "",
+        "taxon": "Homo sapiens",
+        "gdstype": "Expression profiling by high throughput sequencing",
+        "n_samples": 12,
+        "pubmedids": [
+          "SYNTH-P2"
+        ],
+        "suppfile": "",
+        "ftplink": ""
+      }
+    },
+    "GSE_SYNTH_C": {
+      "gds": {
+        "uid": "SYNTH-UID-3",
+        "accession": "GSE_SYNTH_C",
+        "entrytype": "GSE",
+        "title": "SYNTHETIC: Gene expression and HOMA-IR",
+        "summary": "",
+        "taxon": "Homo sapiens",
+        "gdstype": "Expression profiling by array",
+        "n_samples": 5,
+        "pubmedids": [
+          "SYNTH-P3"
+        ],
+        "suppfile": "",
+        "ftplink": ""
+      }
+    },
+    "GSE_SYNTH_D": {
+      "gds": {
+        "uid": "SYNTH-UID-4",
+        "accession": "GSE_SYNTH_D",
+        "entrytype": "GSE",
+        "title": "SYNTHETIC: Mouse adipose tissue",
+        "summary": "",
+        "taxon": "Mus musculus",
+        "gdstype": "Expression profiling by high throughput sequencing",
+        "n_samples": 8,
+        "pubmedids": [
+          "SYNTH-P4"
+        ],
+        "suppfile": "",
+        "ftplink": ""
+      }
+    },
+    "GSE_SYNTH_E": {
+      "gds": {
+        "uid": "SYNTH-UID-5",
+        "accession": "GSE_SYNTH_E",
+        "entrytype": "GSE",
+        "title": "SYNTHETIC: Single-nucleus clamp study",
+        "summary": "",
+        "taxon": "Homo sapiens",
+        "gdstype": "Expression profiling by high throughput sequencing",
+        "n_samples": 8,
+        "pubmedids": [
+          "SYNTH-P5"
+        ],
+        "suppfile": "",
+        "ftplink": ""
+      }
+    }
+  }
+}

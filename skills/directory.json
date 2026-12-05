@@ -1454,6 +1454,27 @@
       ]
     },
     {
+      "name": "insulin-evidence-mapper",
+      "slug": "insulin-evidence-mapper",
+      "license": "MIT",
+      "description": "Map insulin-resistance papers in PubMed to their GEO datasets and judge each proposed analysis (for example SPISE versus clamp) as ready, missing information, or a different question, with sources.",
+      "version": "0.1.0",
+      "trigger_keywords": [
+        "insulin resistance datasets",
+        "insulin sensitivity GEO",
+        "SPISE versus clamp",
+        "euglycemic clamp datasets",
+        "evidence table PubMed GEO",
+        "which GEO datasets have clamp data"
+      ],
+      "tags": [
+        "insulin-resistance",
+        "geo",
+        "pubmed",
+        "evidence-mapping"
+      ]
+    },
+    {
       "name": "just-prs-mcp",
       "slug": "just-prs-mcp",
       "license": "MIT",
