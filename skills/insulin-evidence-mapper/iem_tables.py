@@ -236,6 +236,14 @@ def analyse_table(table: dict, need: tuple[str, ...] | list[str], min_participan
     if summary_cells and summary_cells / max(1, n_cells) >= 0.2:
         res["status"], res["reason"] = "summary_table", "values are group summaries (mean ± SD, mean (SD), ranges), not individual measurements"
         return res
+    if not any(c["n_usable"] for c in res["columns"].values()):
+        # Matching a name is not measuring the variable: "Glucose (179.0 / 89.0)" in a metabolomics matrix is an LC-MS
+        # transition with unitless relative abundances. Units are never guessed (module docstring).
+        named = ", ".join(c["column"] for c in res["columns"].values())
+        res["status"] = "no_usable_values"
+        res["reason"] = (f"columns matching a variable were found ({named}) but none holds a numeric value with a "
+                         "recognised unit")
+        return res
     if len(rows) < min_participants:
         res["status"], res["reason"] = "too_few_rows", f"{len(rows)} row(s); at least {min_participants} are needed"
         return res

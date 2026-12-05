@@ -23,7 +23,7 @@ import requests
 
 MAX_INSPECT_BYTES = 25 * 1024 * 1024
 RANK = {"individual_complete": 5, "individual_partial": 4, "individual_no_subject_id": 3, "too_few_rows": 2,
-        "summary_table": 1, "no_mapped_columns": 0}
+        "summary_table": 1, "no_usable_values": 0, "no_mapped_columns": 0}
 _GEO_TABLE = re.compile(r"\.(csv|tsv|txt|xlsx)(\.gz)?$", re.I)
 # Only files that can plausibly hold participant variables are opened. Expression matrices (counts, normalised
 # data) cannot, and are often hundreds of MB.
@@ -134,7 +134,8 @@ def inspect_records(records: list[dict], fetch, analyses: list[str], indices: di
             entry["by_analysis"][a] = {
                 "status": res["status"], "reason": res["reason"], "file": fname, "table": res["table"],
                 "complete_participants": res["complete_participants"], "n_participants": res["n_participants"],
-                "missing_columns": [v for v in need if v not in res["columns"]], "index_id": index["id"],
+                "missing_columns": [v for v in need if not res["columns"].get(v, {}).get("n_usable")],
+                "index_id": index["id"],
                 "reference": ref, "reference_label": ix.reference_label(ref), "required": list(need),
                 "unreadable": req["unmapped"]}
         out.append(entry)
