@@ -1,0 +1,51 @@
+{
+ "_links": {
+  "self": {
+   "href": "/api/v2/versions/132349/files"
+  },
+  "first": {
+   "href": "/api/v2/versions/132349/files"
+  },
+  "last": {
+   "href": "/api/v2/versions/132349/files?page=1"
+  }
+ },
+ "count": 1,
+ "total": 1,
+ "_embedded": {
+  "stash:files": [
+   {
+    "_links": {
+     "self": {
+      "href": "/api/v2/files/851729"
+     },
+     "stash:dataset": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.cjsxksn58"
+     },
+     "stash:version": {
+      "href": "/api/v2/versions/132349"
+     },
+     "stash:files": {
+      "href": "/api/v2/versions/132349/files"
+     },
+     "stash:download": {
+      "href": "/api/v2/files/851729/download"
+     },
+     "curies": [
+      {
+       "name": "stash",
+       "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+       "templated": "true"
+      }
+     ]
+    },
+    "path": "Supplementary_material_.docx",
+    "size": 28748,
+    "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "status": "copied",
+    "digest": "e7fb7cd494ac139b2c1f1e0b4ccf496be0fddaa19622684333409e0a221bdd9c",
+    "digestType": "sha-256"
+   }
+  ]
+ }
+}

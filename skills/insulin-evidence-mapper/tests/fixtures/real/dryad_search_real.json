@@ -1,0 +1,465 @@
+{
+ "_links": {
+  "self": {
+   "href": "/api/v2/search?q=euglycemic+clamp+insulin+sensitivity&per_page=3"
+  },
+  "first": {
+   "href": "/api/v2/search?per_page=3&q=euglycemic+clamp+insulin+sensitivity"
+  },
+  "last": {
+   "href": "/api/v2/search?page=1&per_page=3&q=euglycemic+clamp+insulin+sensitivity"
+  }
+ },
+ "count": 3,
+ "total": 3,
+ "_embedded": {
+  "stash:datasets": [
+   {
+    "_links": {
+     "self": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.cjsxksn58"
+     },
+     "stash:versions": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.cjsxksn58/versions"
+     },
+     "stash:version": {
+      "href": "/api/v2/versions/132349"
+     },
+     "stash:download": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.cjsxksn58/download"
+     },
+     "curies": [
+      {
+       "name": "stash",
+       "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+       "templated": "true"
+      }
+     ]
+    },
+    "identifier": "doi:10.5061/dryad.cjsxksn58",
+    "id": 61342,
+    "storageSize": 28748,
+    "relatedPublicationISSN": "0021-972X",
+    "title": "Novel laboratory index, based on fasting blood parameters, accurately reflects insulin sensitivity",
+    "authors": [
+     {
+      "firstName": "Monika",
+      "lastName": "Karczewska-Kupczewska",
+      "email": "monika3101@wp.pl",
+      "affiliation": "Medical University of Bia\u0142ystok",
+      "affiliationROR": "https://ror.org/00y4ya841",
+      "affiliations": [
+       {
+        "organization": "Medical University of Bia\u0142ystok",
+        "identifier": "https://ror.org/00y4ya841"
+       }
+      ],
+      "orcid": "0000-0003-1396-4290"
+     },
+     {
+      "firstName": "Agnieszka",
+      "lastName": "Niko\u0142ajuk",
+      "email": "",
+      "affiliation": "Polish Academy of Sciences",
+      "affiliationROR": "https://ror.org/01dr6c206",
+      "affiliations": [
+       {
+        "organization": "Polish Academy of Sciences",
+        "identifier": "https://ror.org/01dr6c206"
+       }
+      ]
+     },
+     {
+      "firstName": "Magdalena",
+      "lastName": "Stefanowicz",
+      "email": "",
+      "affiliation": "Medical University of Bia\u0142ystok",
+      "affiliationROR": "https://ror.org/00y4ya841",
+      "affiliations": [
+       {
+        "organization": "Medical University of Bia\u0142ystok",
+        "identifier": "https://ror.org/00y4ya841"
+       }
+      ]
+     },
+     {
+      "firstName": "Natalia",
+      "lastName": "Matulewicz",
+      "email": "",
+      "affiliation": "Medical University of Bia\u0142ystok",
+      "affiliationROR": "https://ror.org/00y4ya841",
+      "affiliations": [
+       {
+        "organization": "Medical University of Bia\u0142ystok",
+        "identifier": "https://ror.org/00y4ya841"
+       }
+      ]
+     },
+     {
+      "firstName": "Maria",
+      "lastName": "Arnoriaga-Rodriguez",
+      "email": "",
+      "affiliation": "Hospital Universitari de Girona Doctor Josep Trueta",
+      "affiliationROR": "https://ror.org/04g27v387",
+      "affiliations": [
+       {
+        "organization": "Hospital Universitari de Girona Doctor Josep Trueta",
+        "identifier": "https://ror.org/04g27v387"
+       }
+      ]
+     },
+     {
+      "firstName": "Jose Manuel",
+      "lastName": "Fernandez-Real",
+      "email": "",
+      "affiliation": "Hospital Universitari de Girona Doctor Josep Trueta",
+      "affiliationROR": "https://ror.org/04g27v387",
+      "affiliations": [
+       {
+        "organization": "Hospital Universitari de Girona Doctor Josep Trueta",
+        "identifier": "https://ror.org/04g27v387"
+       }
+      ]
+     },
+     {
+      "firstName": "Marek",
+      "lastName": "Str\u0105czkowski",
+      "email": "",
+      "affiliation": "Polish Academy of Sciences",
+      "affiliationROR": "https://ror.org/01dr6c206",
+      "affiliations": [
+       {
+        "organization": "Polish Academy of Sciences",
+        "identifier": "https://ror.org/01dr6c206"
+       }
+      ]
+     }
+    ],
+    "abstract": "<p>Simple and reliable measurement of insulin sensitivity may be important for the prevention of insulin-resistance related diseases. Surrogate indices of insulin sensitivity are of limited utility in population without signs of metabolic syndrome. The aim of our study was to provide simple and accurate index of insulin sensitivity. The study group comprised 150 young healthy participants. Hyperinsulinemic-euglycemic clamp was performed. Regression models with different laboratory parameters were constructed. Validation cohort 1 comprised independent group of 110 subjects, including individuals with prediabetes and newly diagnosed type 2 diabetes. Validation cohort 2 comprised 38 obese subjects before and after diet-induced weight loss. Validation cohort 3 comprised 60 nondiabetic subjects from an independent center. The supervised principal component model established optimal set of variables correlated with insulin sensitivity. This model (Fasting Laboratory Assessment of Insulin Sensitivity, FLAIS) used red blood cell count, alanine aminotransferase activity, serum C-peptide, SHBG, IGF-binding protein 1 and adiponectin concentrations. FLAIS exhibited strong correlation with clamp-derived insulin sensitivity. The sensitivity of the model was 90% and the specificity was 68%. In the validation cohort 1, differences in FLAIS among the groups paralleled those observed with the clamp, with the lowest values in prediabetes and diabetes. In the validation cohort 2, FLAIS reflected the change in insulin sensitivity after weight loss. The main findings were confirmed in the validation cohort 3. We provide simple and accurate method of assessing insulin sensitivity, which allows to identify insulin resistance even in the population without overt metabolic disturbances.</p>\r\n",
+    "relatedWorks": [
+     {
+      "relationship": "primary_article",
+      "identifierType": "DOI",
+      "identifier": "https://doi.org/10.1210/clinem/dgab489"
+     }
+    ],
+    "versionNumber": 8,
+    "versionStatus": "submitted",
+    "curationStatus": "Published",
+    "versionChanges": "metadata_changed",
+    "publicationDate": "2021-07-28",
+    "lastModificationDate": "2021-07-28",
+    "visibility": "public",
+    "sharingLink": "http://datadryad.org/dataset/doi:10.5061/dryad.cjsxksn58",
+    "license": "https://spdx.org/licenses/CC0-1.0.html",
+    "metrics": {
+     "views": 270,
+     "downloads": 36,
+     "citations": 1
+    }
+   },
+   {
+    "_links": {
+     "self": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.ch4nr"
+     },
+     "stash:versions": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.ch4nr/versions"
+     },
+     "stash:version": {
+      "href": "/api/v2/versions/20298"
+     },
+     "stash:download": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.ch4nr/download"
+     },
+     "curies": [
+      {
+       "name": "stash",
+       "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+       "templated": "true"
+      }
+     ]
+    },
+    "identifier": "doi:10.5061/dryad.ch4nr",
+    "id": 20234,
+    "storageSize": 39720345,
+    "relatedPublicationISSN": "1932-6203",
+    "title": "Data from: Effects of chronic consumption of sugar-enriched diets on brain metabolism and insulin sensitivity in adult Yucatan Minipigs",
+    "authors": [
+     {
+      "firstName": "Melissa",
+      "lastName": "Ochoa",
+      "affiliation": "Institut National de la Recherche Agronomique",
+      "affiliationROR": "https://ror.org/01x3gbx83",
+      "affiliations": [
+       {
+        "organization": "Institut National de la Recherche Agronomique",
+        "identifier": "https://ror.org/01x3gbx83"
+       }
+      ]
+     },
+     {
+      "firstName": "Charles-Henri",
+      "lastName": "Malbert",
+      "affiliation": "Institut National de la Recherche Agronomique",
+      "affiliationROR": "https://ror.org/01x3gbx83",
+      "affiliations": [
+       {
+        "organization": "Institut National de la Recherche Agronomique",
+        "identifier": "https://ror.org/01x3gbx83"
+       }
+      ]
+     },
+     {
+      "firstName": "Paul",
+      "lastName": "Meurice",
+      "affiliation": "Institut National de la Recherche Agronomique",
+      "affiliationROR": "https://ror.org/01x3gbx83",
+      "affiliations": [
+       {
+        "organization": "Institut National de la Recherche Agronomique",
+        "identifier": "https://ror.org/01x3gbx83"
+       }
+      ]
+     },
+     {
+      "firstName": "David",
+      "lastName": "Val-Laillet",
+      "affiliation": "Institut National de la Recherche Agronomique",
+      "affiliationROR": "https://ror.org/01x3gbx83",
+      "affiliations": [
+       {
+        "organization": "Institut National de la Recherche Agronomique",
+        "identifier": "https://ror.org/01x3gbx83"
+       }
+      ]
+     }
+    ],
+    "abstract": "Excessive sugar intake might increase the risk to develop eating disorders via an altered reward circuitry, but it remains unknown whether different sugar sources induce different neural effects and whether these effects are dependent from body weight. Therefore, we compared the effects of three high-fat and isocaloric diets varying only in their carbohydrate sources on brain activity of reward-related regions, and assessed whether brain activity is dependent on insulin sensitivity. Twenty-four minipigs underwent 18FDG PET brain imaging following 7-month intake of high-fat diets of which 20% in dry matter weight (36.3% of metabolisable energy) was provided by starch, glucose or fructose (n = 8 per diet). Animals were then subjected to a euglycemic hyperinsulinemic clamp to determine peripheral insulin sensitivity. After a 7-month diet treatment, all groups had substantial increases in body weight (from 36.02\u00b10.85 to 63.33\u00b10.81 kg; P<0.0001), regardless of the diet. All groups presented similar insulin sensitivity index (ISI = 1.39\u00b10.10 mL\u00b7min-1\u00b7\u03bcUI\u00b7kg). Compared to starch, chronic exposure to fructose and glucose induced bilateral brain activations, i.e. increased basal cerebral glucose metabolism, in several reward-related brain regions including the anterior and dorsolateral prefrontal cortex, the orbitofrontal cortex, the anterior cingulate cortex, the caudate and putamen. The lack of differences in insulin sensitivity index and body weight suggests that the observed differences in basal brain glucose metabolism are not related to differences in peripheral insulin sensitivity and weight gain. The differences in basal brain metabolism in reward-related brain areas suggest the onset of cerebral functional alterations induced by chronic consumption of dietary sugars. Further studies should explore the underlying mechanisms, such as the availability of intestinal and brain sugar transporter, or the appearance of addictive-like behavioral correlates of these brain functional characteristics.",
+    "keywords": [
+     "dietary sugars",
+     "insulin sensitivity",
+     "minipig",
+     "brain reward circuitry",
+     "fructose",
+     "food reward"
+    ],
+    "usageNotes": "<div class=\"o-metadata__file-usage-entry\"><h4 class=\"o-heading__level3-file-title\">PET raw data</h4><div class=\"o-metadata__file-description\">Raw FDG PET images in nifty format. Images were obtained 45 minutes after FDG injection. See additional file for animals groups.</div><div class=\"o-metadata__file-name\">Images.zip</br></div></div><div class=\"o-metadata__file-usage-entry\"><h4 class=\"o-heading__level3-file-title\">Clamp Data & animals groups assignment</h4><div class=\"o-metadata__file-description\">Excel file with all data required to calculate M value from Defronzo formula plus animal assignment to three different groups defined by their diet</div><div class=\"o-metadata__file-name\">Clamp Data.xlsx</br></div></div>",
+    "relatedWorks": [
+     {
+      "relationship": "primary_article",
+      "identifierType": "DOI",
+      "identifier": "https://doi.org/10.1371/journal.pone.0161228"
+     }
+    ],
+    "versionNumber": 1,
+    "versionStatus": "submitted",
+    "curationStatus": "Published",
+    "versionChanges": "none",
+    "publicationDate": "2016-09-21",
+    "lastModificationDate": "2020-06-24",
+    "visibility": "public",
+    "sharingLink": "http://datadryad.org/dataset/doi:10.5061/dryad.ch4nr",
+    "license": "https://spdx.org/licenses/CC0-1.0.html",
+    "metrics": {
+     "views": 520,
+     "downloads": 71,
+     "citations": 1
+    }
+   },
+   {
+    "_links": {
+     "self": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.s1rn8pk3t"
+     },
+     "stash:versions": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.s1rn8pk3t/versions"
+     },
+     "stash:version": {
+      "href": "/api/v2/versions/43886"
+     },
+     "stash:download": {
+      "href": "/api/v2/datasets/doi%3A10.5061%2Fdryad.s1rn8pk3t/download"
+     },
+     "curies": [
+      {
+       "name": "stash",
+       "href": "https://github.com/datadryad/dryad-app/blob/main/documentation/apis/link_relations.md#{rel}",
+       "templated": "true"
+      }
+     ]
+    },
+    "identifier": "doi:10.5061/dryad.s1rn8pk3t",
+    "id": 38010,
+    "storageSize": 220672,
+    "relatedPublicationISSN": "0021-972X",
+    "title": "Classification of Type 2 Diabetes Genetic Variants and a Novel Genetic Risk Score Association with Insulin Clearance",
+    "authors": [
+     {
+      "firstName": "Mark",
+      "lastName": "Goodarzi",
+      "email": "mark.goodarzi@cshs.org",
+      "affiliation": "Cedars-Sinai Medical Center",
+      "affiliationROR": "https://ror.org/02pammg90",
+      "affiliations": [
+       {
+        "organization": "Cedars-Sinai Medical Center",
+        "identifier": "https://ror.org/02pammg90"
+       }
+      ],
+      "orcid": "0000-0001-6364-5103"
+     },
+     {
+      "firstName": "Nicholette D",
+      "lastName": "Palmer",
+      "affiliation": "Wake Forest University",
+      "affiliationROR": "https://ror.org/0207ad724",
+      "affiliations": [
+       {
+        "organization": "Wake Forest University",
+        "identifier": "https://ror.org/0207ad724"
+       }
+      ]
+     },
+     {
+      "firstName": "Jinrui",
+      "lastName": "Cui",
+      "affiliation": "Cedars-Sinai Medical Center",
+      "affiliationROR": "https://ror.org/02pammg90",
+      "affiliations": [
+       {
+        "organization": "Cedars-Sinai Medical Center",
+        "identifier": "https://ror.org/02pammg90"
+       }
+      ]
+     },
+     {
+      "firstName": "Xiuqing",
+      "lastName": "Guo",
+      "email": "",
+      "affiliation": "Harbor\u2013UCLA Medical Center",
+      "affiliationROR": "https://ror.org/05h4zj272",
+      "affiliations": [
+       {
+        "organization": "Harbor\u2013UCLA Medical Center",
+        "identifier": "https://ror.org/05h4zj272"
+       }
+      ]
+     },
+     {
+      "firstName": "Yii-Der I",
+      "lastName": "Chen",
+      "email": "",
+      "affiliation": "Harbor\u2013UCLA Medical Center",
+      "affiliationROR": "https://ror.org/05h4zj272",
+      "affiliations": [
+       {
+        "organization": "Harbor\u2013UCLA Medical Center",
+        "identifier": "https://ror.org/05h4zj272"
+       }
+      ]
+     },
+     {
+      "firstName": "Kent D",
+      "lastName": "Taylor",
+      "email": "",
+      "affiliation": "Harbor\u2013UCLA Medical Center",
+      "affiliationROR": "https://ror.org/05h4zj272",
+      "affiliations": [
+       {
+        "organization": "Harbor\u2013UCLA Medical Center",
+        "identifier": "https://ror.org/05h4zj272"
+       }
+      ]
+     },
+     {
+      "firstName": "Leslie J",
+      "lastName": "Raffel",
+      "email": "",
+      "affiliation": "University of California, Irvine",
+      "affiliationROR": "https://ror.org/04gyf1771",
+      "affiliations": [
+       {
+        "organization": "University of California, Irvine",
+        "identifier": "https://ror.org/04gyf1771"
+       }
+      ]
+     },
+     {
+      "firstName": "Lynne E",
+      "lastName": "Wagenknecht",
+      "email": "",
+      "affiliation": "Wake Forest University",
+      "affiliationROR": "https://ror.org/0207ad724",
+      "affiliations": [
+       {
+        "organization": "Wake Forest University",
+        "identifier": "https://ror.org/0207ad724"
+       }
+      ]
+     },
+     {
+      "firstName": "Thomas A",
+      "lastName": "Buchanan",
+      "email": "",
+      "affiliation": "University of Southern California",
+      "affiliationROR": "https://ror.org/03taz7m60",
+      "affiliations": [
+       {
+        "organization": "University of Southern California",
+        "identifier": "https://ror.org/03taz7m60"
+       }
+      ]
+     },
+     {
+      "firstName": "Willa A",
+      "lastName": "Hsueh",
+      "affiliation": "The Ohio State University Wexner Medical Center",
+      "affiliationROR": "https://ror.org/00c01js51",
+      "affiliations": [
+       {
+        "organization": "The Ohio State University Wexner Medical Center",
+        "identifier": "https://ror.org/00c01js51"
+       }
+      ]
+     },
+     {
+      "firstName": "Jerome I",
+      "lastName": "Rotter",
+      "email": "",
+      "affiliation": "Harbor\u2013UCLA Medical Center",
+      "affiliationROR": "https://ror.org/05h4zj272",
+      "affiliations": [
+       {
+        "organization": "Harbor\u2013UCLA Medical Center",
+        "identifier": "https://ror.org/05h4zj272"
+       }
+      ]
+     }
+    ],
+    "abstract": "<jats:title>Abstract</jats:title>\n               <jats:sec>\n                  <jats:title>Context</jats:title>\n                  <jats:p>Genome-wide association studies have identified &gt;450 single nucleotide polymorphisms (SNPs) for type 2 diabetes (T2D).</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Objective</jats:title>\n                  <jats:p>To facilitate use of these SNPs in future genetic risk score (GRS)-based analyses, we aimed to classify the SNPs based on physiology. We also sought to validate GRS associations with insulin-related traits in deeply-phenotyped Mexican Americans.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Design, Setting, and Participants</jats:title>\n                  <jats:p>457 T2D SNPs from the literature were assigned physiologic function based on association studies and cluster analyses. All SNPs (All-GRS), beta-cell (BC-GRS), insulin resistance (IR-GRS), lipodystrophy (Lipo-GRS), and body mass index plus lipids (B+L-GRS) were evaluated for association with diabetes and indexes of insulin secretion (from oral glucose tolerance test), insulin sensitivity and insulin clearance (from euglycemic clamp), and adiposity and lipid markers in 1,587 Mexican Americans.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Results</jats:title>\n                  <jats:p>Of the 457 SNPs, 52 were classified as BC, 30 as IR, 12 as Lipo, 12 as B+L, while physiologic function of 351 was undefined. All-GRS was strongly associated with T2D. Among the non-diabetic Mexican-Americans, BC-GRS was associated with reduced insulinogenic index, IR-GRS was associated with reduced insulin sensitivity, and Lipo-GRS was associated with reduced adiposity. B+L-GRS was associated with increased insulin clearance. The latter did not replicate in an independent cohort wherein insulin clearance was assessed by a different method.</jats:p>\n               </jats:sec>\n               <jats:sec>\n                  <jats:title>Conclusions</jats:title>\n                  <jats:p>Supporting their utility, BC-GRS, IR-GRS, and Lipo-GRS, based on SNPs discovered largely in Europeans, exhibited expected associations in Mexican Americans. The novel association of B+L-GRS with insulin clearance suggests that impaired ability to reduce insulin clearance in compensation for insulin resistance may play a role in the pathogenesis of T2D. Whether this applies to other ethnic groups remains to be determined.</jats:p>\n               </jats:sec>",
+    "relatedWorks": [
+     {
+      "relationship": "primary_article",
+      "identifierType": "DOI",
+      "identifier": "https://doi.org/10.1210/clinem/dgz198"
+     }
+    ],
+    "versionNumber": 2,
+    "versionStatus": "submitted",
+    "curationStatus": "Published",
+    "versionChanges": "metadata_changed",
+    "publicationDate": "2019-11-25",
+    "lastModificationDate": "2019-11-26",
+    "visibility": "public",
+    "sharingLink": "http://datadryad.org/dataset/doi:10.5061/dryad.s1rn8pk3t",
+    "license": "https://spdx.org/licenses/CC0-1.0.html",
+    "metrics": {
+     "views": 345,
+     "downloads": 74,
+     "citations": 1
+    }
+   }
+  ]
+ }
+}
