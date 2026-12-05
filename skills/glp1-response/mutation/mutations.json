@@ -1,0 +1,229 @@
+{
+ "description": "Mutations applied to a copy of the glp1-response skill, one at a time. Each replaces `old` (which must occur exactly once in `file`) with `new`. A mutation is killed when the skill's own test suite then fails.",
+ "mutations": [
+  {
+   "id": "M01",
+   "rule": "strand_guessing",
+   "file": "glp1_genotype.py",
+   "old": "        if d_fwd == d_rev:\n            return Resolution(\"ok\", d_fwd, \"either\")",
+   "new": "        if True:\n            return Resolution(\"ok\", d_fwd, \"either\")",
+   "description": "A call valid on both strands is accepted as forward even when the two strands give different dosages (guesses the strand)."
+  },
+  {
+   "id": "M02",
+   "rule": "strand_not_flipped",
+   "file": "glp1_genotype.py",
+   "old": "return Resolution(\"ok\", d_rev, \"flipped\")",
+   "new": "return Resolution(\"ok\", d_fwd, \"flipped\")",
+   "description": "An opposite-strand call is recognised but its dosage is counted on the forward strand."
+  },
+  {
+   "id": "M03",
+   "rule": "wrong_allele_orientation",
+   "file": "glp1_genotype.py",
+   "old": "d_fwd = sum(a == effect for a in alleles)",
+   "new": "d_fwd = sum(a != effect for a in alleles)",
+   "description": "Forward-strand dosage counts the other allele instead of the effect allele."
+  },
+  {
+   "id": "M04",
+   "rule": "allele_mismatch_accepted",
+   "file": "glp1_genotype.py",
+   "old": "return Resolution(\"allele_mismatch\", None, None)",
+   "new": "return Resolution(\"ok\", d_fwd, \"forward\")",
+   "description": "A call whose alleles are not the variant's two alleles on either strand is accepted instead of refused."
+  },
+  {
+   "id": "M05",
+   "rule": "build_conflict_ignored",
+   "file": "glp1_genotype.py",
+   "old": "if votes[declared] == 0 and votes[other] > 0:",
+   "new": "if False:",
+   "description": "A declared build that contradicts the file's positions is no longer refused."
+  },
+  {
+   "id": "M06",
+   "rule": "position_check_skipped",
+   "file": "glp1_genotype.py",
+   "old": "if build in (\"GRCh37\", \"GRCh38\") and call.pos is not None and (call.chrom != t[\"chrom\"] or call.pos != t[build]):",
+   "new": "if False:",
+   "description": "An rsID found at the wrong genomic position is accepted."
+  },
+  {
+   "id": "M07",
+   "rule": "ci_derived_when_not_printed",
+   "file": "glp1_estimate.py",
+   "old": "value, lo, hi = claim_value(eff.get(\"value\")), claim_value(eff.get(\"ci_low\")), claim_value(eff.get(\"ci_high\"))",
+   "new": "value = claim_value(eff.get(\"value\")); lo = claim_value(eff.get(\"ci_low\")); hi = claim_value(eff.get(\"ci_high\")); lo = value - 0.06 * 1.96 if (lo is None and value is not None) else lo; hi = value + 0.06 * 1.96 if (hi is None and value is not None) else hi",
+   "description": "A missing confidence interval is filled in from a standard error of 0.06 (derives an interval the source does not print)."
+  },
+  {
+   "id": "M08",
+   "rule": "no_ci_guard_removed",
+   "file": "glp1_estimate.py",
+   "old": "if (dose > 0 or proxied) and value is not None and not has_ci:",
+   "new": "if False:",
+   "description": "The RAW_ONLY cap for a carrier of an allele with no printed interval is removed."
+  },
+  {
+   "id": "M09",
+   "rule": "missing_variant_imputed_as_zero",
+   "file": "glp1_estimate.py",
+   "old": "reasons.append(\"MISSING_VARIANT\")",
+   "new": "dose = 0",
+   "description": "A variant absent from the file with no usable proxy is given dosage 0 instead of being reported missing."
+  },
+  {
+   "id": "M10",
+   "rule": "interval_not_in_quadrature",
+   "file": "glp1_estimate.py",
+   "old": "down2 += (p_i - lo_i) ** 2",
+   "new": "down2 += abs(p_i - lo_i)",
+   "description": "Lower interval arms of several variants are added linearly instead of in quadrature."
+  },
+  {
+   "id": "M11",
+   "rule": "proxy_r2_floor_removed",
+   "file": "glp1_estimate.py",
+   "old": "elif p.r2 < min_r2:",
+   "new": "elif False:",
+   "description": "An LD proxy below the r2 floor is used."
+  },
+  {
+   "id": "M12",
+   "rule": "proxy_orientation_guessed",
+   "file": "glp1_estimate.py",
+   "old": "if p.effect_allele_on_tag is None:",
+   "new": "if False:",
+   "description": "A proxy whose allele phase is unknown is used."
+  },
+  {
+   "id": "M13",
+   "rule": "quote_check_skipped",
+   "file": "glp1_sources.py",
+   "old": "    if quote not in src:",
+   "new": "    if False:",
+   "description": "A claim's verbatim quote is no longer required to be in the saved source (value claims)."
+  },
+  {
+   "id": "M14",
+   "rule": "quote_only_check_skipped",
+   "file": "glp1_sources.py",
+   "old": "return None if normalise(entry[\"quote\"]) in src else \"quote_not_found\"",
+   "new": "return None",
+   "description": "A quote-only claim (no value) is accepted whether or not its quote is in the saved source."
+  },
+  {
+   "id": "M15",
+   "rule": "value_not_checked_against_token",
+   "file": "glp1_sources.py",
+   "old": "    if not _close(abs(value), parsed):",
+   "new": "    if False:",
+   "description": "A claimed value may disagree with the number printed in its quote."
+  },
+  {
+   "id": "M16",
+   "rule": "negative_sign_unjustified",
+   "file": "glp1_sources.py",
+   "old": "if not word or word.lower() not in quote.lower():",
+   "new": "if False:",
+   "description": "A negative value is accepted without a sign word in its quote."
+  },
+  {
+   "id": "M17",
+   "rule": "source_hash_not_checked",
+   "file": "glp1_sources.py",
+   "old": "if digest != meta[\"sha256\"]:",
+   "new": "if False:",
+   "description": "A saved source file that differs from its pinned SHA-256 is accepted."
+  },
+  {
+   "id": "M18",
+   "rule": "significance_threshold_loosened",
+   "file": "glp1_sources.py",
+   "old": "GWAS_SIGNIFICANCE = 5e-8",
+   "new": "GWAS_SIGNIFICANCE = 5e-6",
+   "description": "The genome-wide significance threshold is loosened from 5e-8 to 5e-6."
+  },
+  {
+   "id": "M19",
+   "rule": "query_cap_off_by_one",
+   "file": "glp1_gapmap.py",
+   "old": "if self.used >= self.maximum:",
+   "new": "if self.used > self.maximum:",
+   "description": "The PubMed query budget allows one query more than its maximum."
+  },
+  {
+   "id": "M20",
+   "rule": "query_cap_raised",
+   "file": "glp1_gapmap.py",
+   "old": "MAX_QUERIES = 10",
+   "new": "MAX_QUERIES = 20",
+   "description": "The PubMed query cap is raised from 10 to 20."
+  },
+  {
+   "id": "M21",
+   "rule": "query_cap_not_checked_on_fixture",
+   "file": "glp1_gapmap.py",
+   "old": "if search_fx[\"queries_run\"] > MAX_QUERIES:",
+   "new": "if False:",
+   "description": "A search fixture recording more queries than the cap is accepted."
+  },
+  {
+   "id": "M22",
+   "rule": "gapmap_any_facet_qualifies",
+   "file": "glp1_gapmap.py",
+   "old": "qualifies = all(facets.values()) and pop_s is not None",
+   "new": "qualifies = any(facets.values()) and pop_s is not None",
+   "description": "A PubMed record counts as Middle Eastern evidence when any one of the four facets holds instead of all four."
+  },
+  {
+   "id": "M23",
+   "rule": "posterior_floor_removed",
+   "file": "glp1_gate.py",
+   "old": "top < POSTERIOR_FLOOR",
+   "new": "top < 0.0",
+   "description": "An inferred ancestry of any posterior is accepted."
+  },
+  {
+   "id": "M24",
+   "rule": "discovery_match_always",
+   "file": "glp1_gate.py",
+   "old": "if sp in variant[\"discovery_super_pops\"]:",
+   "new": "if True:",
+   "description": "Every ancestry is treated as inside the discovery population."
+  },
+  {
+   "id": "M25",
+   "rule": "population_allele_orientation",
+   "file": "glp1_popgen.py",
+   "old": "c[\"ac\"] if eff == alt else c[\"an\"] - c[\"ac\"]",
+   "new": "c[\"ac\"]",
+   "description": "When the effect allele is the reference allele its frequency is taken from the alternate allele count."
+  },
+  {
+   "id": "M26",
+   "rule": "hwe_tail_reversed",
+   "file": "glp1_popgen.py",
+   "old": "if p <= observed * (1 + 1e-9)",
+   "new": "if p >= observed * (1 + 1e-9)",
+   "description": "The exact Hardy-Weinberg p-value sums the wrong tail."
+  },
+  {
+   "id": "M27",
+   "rule": "hwe_genotype_counts_wrong",
+   "file": "glp1_popgen.py",
+   "old": "het = ac_alt - 2 * hom_alt",
+   "new": "het = ac_alt - hom_alt",
+   "description": "Heterozygote count derived from the allele count ignores that homozygotes carry two copies."
+  },
+  {
+   "id": "M28",
+   "rule": "ratio_zero_count_interval",
+   "file": "glp1_popgen.py",
+   "old": "    if a1 == 0 or a2 == 0:",
+   "new": "    if False:",
+   "description": "A frequency ratio with a zero count is given an interval instead of none."
+  }
+ ]
+}

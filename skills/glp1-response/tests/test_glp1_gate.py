@@ -47,3 +47,13 @@ def test_worst_verdict_wins(gate):
     assert gate.worst(["REPORT", "RAW_ONLY", "REPORT"]) == "RAW_ONLY"
     assert gate.worst(["REPORT", "ABSTAIN", "RAW_ONLY"]) == "ABSTAIN"
     assert gate.worst([]) == "ABSTAIN"
+
+
+@pytest.mark.parametrize("top,verdict,code", [(0.89, "ABSTAIN", "ANCESTRY_UNCERTAIN"), (0.5, "ABSTAIN", "ANCESTRY_UNCERTAIN"),
+                                              (0.9, "REPORT", "DISCOVERY_MATCH"), (0.97, "REPORT", "DISCOVERY_MATCH")])
+def test_the_posterior_floor_alone_decides_even_when_confidence_is_not_low(gate, verified, ancestry, top, verdict, code):
+    """The 0.9 floor is the skill's stated design choice (SKILL.md). A mutation check found the suite never exercised it
+    without confidence == 'low', so removing the floor went unnoticed."""
+    a = ancestry.AncestryCall(method="inferred", superpop="EUR", posterior={"EUR": top, "SAS": 1 - top}, confidence="high")
+    r = gate.transfer_verdict(variant(verified, "rs10305420"), a)
+    assert (r["verdict"], r["reason_code"]) == (verdict, code)

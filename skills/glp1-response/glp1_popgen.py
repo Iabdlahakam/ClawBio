@@ -11,10 +11,15 @@ Method, so a reader can check it by hand:
 * Ratio of two frequencies (Middle Eastern over another group): Katz log method, SE(log RR) = sqrt(1/a1 - 1/n1 + 1/a2 - 1/n2),
   95% CI = RR * exp(+-1.959964 * SE). It treats alleles as independent draws; a zero count, or a frequency of exactly 1,
   gives no interval (no continuity correction is applied silently).
+* Hardy-Weinberg exact test (Wigginton, Cutler & Abecasis 2005, Am J Hum Genet 76:887): two-sided, conditional on the allele
+  counts; the p-value is the summed probability of every heterozygote count no more probable under HWE than the observed one.
+  Genotype counts come from gnomAD's alternate allele count, allele number and alternate-homozygote count: people = an / 2,
+  hets = ac - 2 * hom, reference homozygotes = people - hets - hom. The test is symmetric in the two alleles, so it does not
+  depend on which one is the effect allele. A low p flags a departure from HWE; it does not say why.
 * Hardy-Weinberg expectation from p: non-carrier (1-p)^2, heterozygote 2p(1-p), homozygote p^2, carrier 1-(1-p)^2. The observed
   alternate-allele homozygote count from gnomAD is shown beside the expected count when the effect allele is the alternate allele.
 
-Public surface: analyse, effect_counts, frequency_ratio, wilson, hwe, direction_text, discovery_assumption, write_csv,
+Public surface: analyse, effect_counts, frequency_ratio, wilson, hwe, hwe_exact, genotype_counts, direction_text, discovery_assumption, write_csv,
 forest_figure, figure_footnote, GROUPS, ASSUMPTIONS
 """
 
@@ -37,6 +42,11 @@ _TICKS = [0.05, 0.1, 0.2, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 10, 20, 50, 100]
 _TICKS_WIDE = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]      # for panels spanning more than a factor of 8
 
 ASSUMPTIONS_FIXED = {
+    "hwe_test": ("Hardy-Weinberg exact test (Wigginton, Cutler & Abecasis 2005), two-sided, on genotype counts derived from the "
+                 "gnomAD allele count, allele number and alternate-homozygote count. A small p-value means the observed genotype "
+                 "counts depart from Hardy-Weinberg proportions; it does not say why (population substructure within the group, a "
+                 "genotyping or calling artefact, and other causes are all possible). Every variant-by-group test is reported "
+                 "with no multiple-testing correction; read the p-values against that."),
     "hwe": ("Hardy-Weinberg equilibrium: the carrier and genotype proportions are expected values computed from the allele "
             "frequency (random mating, no selection, no population substructure). They are not observed genotype counts; the "
             "observed homozygote count from gnomAD is shown beside the expected one where the fixture holds it."),
@@ -99,6 +109,53 @@ def hwe(p) -> dict:
     return {"non_carrier": q * q, "het": 2 * p * q, "hom": p * p, "carrier": 1.0 - q * q}
 
 
+def genotype_counts(ac_alt, an, hom_alt) -> dict | None:
+    """Diploid genotype counts from allele count, allele number and alt-homozygote count; None when they cannot be derived or are
+    inconsistent (no homozygote count, odd allele number, more homozygote alleles than alleles)."""
+    if ac_alt is None or an is None or hom_alt is None:
+        return None
+    if an <= 0 or an % 2 or hom_alt < 0 or ac_alt < 0 or ac_alt > an or 2 * hom_alt > ac_alt:
+        return None
+    n = an // 2
+    het = ac_alt - 2 * hom_alt
+    ref_hom = n - het - hom_alt
+    if ref_hom < 0:
+        return None
+    return {"n": n, "ref_hom": ref_hom, "het": het, "alt_hom": hom_alt}
+
+
+def hwe_exact(n_aa, n_ab, n_bb) -> float | None:
+    """Two-sided exact Hardy-Weinberg p-value (Wigginton et al. 2005) from genotype counts; None when there are no samples."""
+    for name, x in (("n_aa", n_aa), ("n_ab", n_ab), ("n_bb", n_bb)):
+        if isinstance(x, bool) or not isinstance(x, int) or x < 0:
+            raise ValueError(f"{name} must be a non-negative integer, got {x!r}")
+    n = n_aa + n_ab + n_bb
+    if n == 0:
+        return None
+    n_a, n_b = 2 * n_aa + n_ab, 2 * n_bb + n_ab
+    rare = min(n_a, n_b)
+    mid = int(rare * (2 * n - rare) / (2 * n))
+    if mid % 2 != rare % 2:
+        mid += 1
+    probs = [0.0] * (rare + 1)            # relative probabilities, 1.0 at the mode; normalised at the end
+    probs[mid] = 1.0
+    total = 1.0
+    hets, homr = mid, (rare - mid) // 2
+    homc = n - hets - homr
+    while hets > 1:
+        probs[hets - 2] = probs[hets] * hets * (hets - 1) / (4.0 * (homr + 1) * (homc + 1))
+        total += probs[hets - 2]
+        hets, homr, homc = hets - 2, homr + 1, homc + 1
+    hets, homr = mid, (rare - mid) // 2
+    homc = n - hets - homr
+    while hets <= rare - 2:
+        probs[hets + 2] = probs[hets] * 4.0 * homr * homc / ((hets + 2.0) * (hets + 1.0))
+        total += probs[hets + 2]
+        hets, homr, homc = hets + 2, homr - 1, homc - 1
+    observed = probs[n_ab]
+    return min(1.0, sum(p for p in probs if p <= observed * (1 + 1e-9)) / total)
+
+
 # --- counts from the fixture ----------------------------------------------------------------------------------------------
 
 def effect_counts(fx: dict, variant: dict, pop: str) -> dict | None:
@@ -116,7 +173,7 @@ def effect_counts(fx: dict, variant: dict, pop: str) -> dict | None:
         return None
     source, c = best
     return {"source": source, "ac": c["ac"] if eff == alt else c["an"] - c["ac"], "an": c["an"], "ac_alt": c["ac"],
-            "hom_observed": c.get("hom") if eff == alt else None}
+            "hom_observed": c.get("hom") if eff == alt else None, "hom_alt": c.get("hom")}
 
 
 def direction_text(variant: dict) -> str:
@@ -159,7 +216,7 @@ def analyse(verified: dict, fx: dict, groups: list[str] | None = None) -> dict:
                  "effect_allele": v["effect_allele"], "population": pop, "population_label": POP_LABELS[pop],
                  "source": None, "ac": None, "an": None, "af": None, "af_lo": None, "af_hi": None,
                  "ratio": None, "ratio_lo": None, "ratio_hi": None, "ratio_note": "", "hwe": None,
-                 "hom_observed": None, "hom_expected": None}
+                 "hom_observed": None, "hom_expected": None, "hwe_p": None, "het_observed": None}
             if c is None:
                 r["ratio_note"] = "group_absent_from_gnomad_source"
             else:
@@ -167,6 +224,9 @@ def analyse(verified: dict, fx: dict, groups: list[str] | None = None) -> dict:
                 lo, hi = wilson(c["ac"], c["an"])
                 r.update(source=c["source"], ac=c["ac"], an=c["an"], af=af, af_lo=lo, af_hi=hi, hwe=hwe(af),
                          hom_observed=c["hom_observed"], hom_expected=c["an"] / 2 * af * af)
+                g = genotype_counts(c["ac_alt"], c["an"], c["hom_alt"])
+                if g is not None:
+                    r.update(het_observed=g["het"], hwe_p=hwe_exact(g["ref_hom"], g["het"], g["alt_hom"]))
                 if pop == REFERENCE:
                     r["ratio_note"] = "reference"
                 elif ref_counts is None:
@@ -175,7 +235,7 @@ def analyse(verified: dict, fx: dict, groups: list[str] | None = None) -> dict:
                     q = frequency_ratio(ref_counts["ac"], ref_counts["an"], c["ac"], c["an"])
                     r.update(ratio=q["ratio"], ratio_lo=q["lo"], ratio_hi=q["hi"], ratio_note=q["note"])
             rows.append(r)
-    assumptions = [ASSUMPTIONS_FIXED["hwe"], ASSUMPTIONS_FIXED["not_response"], discovery_assumption(verified),
+    assumptions = [ASSUMPTIONS_FIXED["hwe"], ASSUMPTIONS_FIXED["hwe_test"], ASSUMPTIONS_FIXED["not_response"], discovery_assumption(verified),
                    ASSUMPTIONS_FIXED["mid_label"], ASSUMPTIONS_FIXED["intervals"], ASSUMPTIONS_FIXED["source"]]
     return {"reference": REFERENCE, "groups": groups, "discovery_non_mid": not any("MID" in v.get("discovery_super_pops", []) for v in verified["variants"]), "dataset": fx["dataset"], "fetched": fx["fetched"],
             "reference_genome": fx["reference_genome"], "assumptions": assumptions, "rows": rows}
@@ -186,7 +246,7 @@ def analyse(verified: dict, fx: dict, groups: list[str] | None = None) -> dict:
 CSV_COLUMNS = ["rsid", "gene", "outcome_kind", "effect_allele_does", "effect_allele", "population", "population_label", "source",
                "effect_allele_count", "allele_number", "af", "af_ci_low", "af_ci_high", "ratio_mid_vs_population", "ratio_ci_low",
                "ratio_ci_high", "ratio_note", "hwe_non_carrier", "hwe_heterozygote", "hwe_homozygote", "hwe_carrier",
-               "homozygotes_observed", "homozygotes_expected_hwe", "dataset", "fetched"]
+               "homozygotes_observed", "homozygotes_expected_hwe", "hwe_het_observed", "hwe_exact_p", "dataset", "fetched"]
 
 
 def _f(x) -> str:
@@ -205,7 +265,8 @@ def write_csv(analysis: dict, path: Path) -> None:
                     _f(r["af_lo"]), _f(r["af_hi"]), _f(r["ratio"]), _f(r["ratio_lo"]), _f(r["ratio_hi"]), r["ratio_note"],
                     _f(h.get("non_carrier")), _f(h.get("het")), _f(h.get("hom")), _f(h.get("carrier")),
                     "" if r["hom_observed"] is None else r["hom_observed"],
-                    "" if r["hom_expected"] is None else f"{r['hom_expected']:.3f}", analysis["dataset"], analysis["fetched"]])
+                    "" if r["hom_expected"] is None else f"{r['hom_expected']:.3f}",
+                    "" if r["het_observed"] is None else r["het_observed"], "" if r["hwe_p"] is None else f"{r['hwe_p']:.6g}", analysis["dataset"], analysis["fetched"]])
     write_text_lf_atomic(Path(path), buf.getvalue())
 
 

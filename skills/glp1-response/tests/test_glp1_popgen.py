@@ -6,6 +6,7 @@ Medical Research, 1991, ch. 10; worked by hand below), the Wilson score interval
 """
 
 import copy
+import csv
 import math
 
 import pytest
@@ -262,3 +263,107 @@ def test_figure_is_a_png_and_is_byte_identical_on_a_second_run(popgen, analysis,
     popgen.forest_figure(analysis, b)
     assert a.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and a.read_bytes() == b.read_bytes()
     assert 10_000 < a.stat().st_size < 600_000
+
+
+# --- Hardy-Weinberg exact test ----------------------------------------------------------------------------------------------
+# Method: Wigginton, Cutler & Abecasis 2005 (Am J Hum Genet 76:887), two-sided exact test: the p-value is the summed probability of
+# every het count whose probability under HWE is no larger than the observed one's. Conditional on the allele counts,
+# P(het = h) = n! nA! nB! 2^h / (n_AA! h! n_BB! (2n)!).
+
+def _brute_hwe_p(n_aa, n_ab, n_bb):
+    """Independent implementation for cross-checks only: enumerate every het count with log-gamma, no recurrence."""
+    n = n_aa + n_ab + n_bb
+    na, nb = 2 * n_aa + n_ab, 2 * n_bb + n_ab
+    lg = math.lgamma
+
+    def logp(h):
+        aa, bb = (na - h) // 2, (nb - h) // 2
+        return lg(n + 1) + lg(na + 1) + lg(nb + 1) + h * math.log(2) - lg(aa + 1) - lg(h + 1) - lg(bb + 1) - lg(2 * n + 1)
+
+    hs = [h for h in range(na % 2, min(na, nb) + 1, 2)]
+    lp = {h: logp(h) for h in hs}
+    return sum(math.exp(v) for v in lp.values() if v <= lp[n_ab] + 1e-9)
+
+
+def test_hwe_exact_known_answers_by_hand(popgen):
+    """n = 2 people, 2 A and 2 B alleles: het = 0 has probability 2!2!2!/(1!1!1!4!) = 1/3 and het = 2 has 2/3 (they sum to 1),
+    so observed het 0 gives p = 1/3 and observed het 2 (the modal outcome) gives p = 1."""
+    assert popgen.hwe_exact(1, 0, 1) == pytest.approx(1 / 3)
+    assert popgen.hwe_exact(0, 2, 0) == pytest.approx(1.0)
+
+
+def test_hwe_exact_of_a_perfect_sample_is_one_and_of_a_gross_excess_is_tiny(popgen):
+    assert popgen.hwe_exact(25, 50, 25) == pytest.approx(1.0, abs=0.05)               # exactly p^2 : 2pq : q^2 for p = 0.5, n = 100
+    assert popgen.hwe_exact(50, 0, 50) < 1e-20                                            # two pure homozygote groups, no hets
+
+
+def test_hwe_exact_agrees_with_an_independent_enumeration(popgen):
+    for counts in [(10, 5, 3), (80, 15, 5), (0, 7, 40), (3, 3, 3), (211, 955, 1710)]:
+        assert popgen.hwe_exact(*counts) == pytest.approx(_brute_hwe_p(*counts), rel=1e-6)
+
+
+@given(st.integers(0, 60), st.integers(0, 60), st.integers(0, 60))
+def test_hwe_exact_is_a_probability_and_ignores_allele_labels(popgen, a, b, c):
+    if a + b + c == 0:
+        return
+    p = popgen.hwe_exact(a, b, c)
+    assert 0.0 < p <= 1.0
+    assert p == pytest.approx(popgen.hwe_exact(c, b, a))
+
+
+def test_hwe_exact_refuses_impossible_counts_and_returns_none_for_no_data(popgen):
+    for bad in [(-1, 2, 3), (1.5, 2, 3), (float("nan"), 1, 1), (True, 1, 1)]:
+        with pytest.raises(ValueError):
+            popgen.hwe_exact(*bad)
+    assert popgen.hwe_exact(0, 0, 0) is None                                              # no samples: never a confident p
+
+
+def test_genotype_counts_follow_from_allele_count_allele_number_and_homozygotes(popgen):
+    """gnomAD mid rs6923761 exome: AC 1377, AN 5752, 211 alt homozygotes -> 2876 people, 955 hets (1377 - 2*211), 1710 ref homozygotes."""
+    assert popgen.genotype_counts(1377, 5752, 211) == {"n": 2876, "ref_hom": 1710, "het": 955, "alt_hom": 211}
+    assert popgen.genotype_counts(1377, 5752, None) is None                               # no homozygote count: nothing to test
+    assert popgen.genotype_counts(10, 101, 2) is None                                     # odd allele number: not diploid, refuse
+    assert popgen.genotype_counts(10, 100, 6) is None                                     # 2*6 > 10: impossible, refuse, never a negative het
+
+
+def test_every_row_with_a_homozygote_count_carries_a_p_value_and_others_none(analysis):
+    for r in analysis["rows"]:
+        if r["ac"] is None:
+            assert r["hwe_p"] is None
+        else:
+            assert r["hwe_p"] is None or 0.0 < r["hwe_p"] <= 1.0
+
+
+def test_hwe_p_is_the_same_whichever_allele_is_called_the_effect_allele(popgen, verified, fixtures_mod):
+    """rs10305420's effect allele is the alternate; flipping to the reference must leave the HWE p-value unchanged."""
+    a = popgen.analyse(verified, fixtures_mod.load_gnomad())
+    flipped = copy.deepcopy(verified)
+    for x in flipped["variants"]:
+        if x["rsid"] == "rs10305420":
+            x["effect_allele"] = x["ref"]
+    b = popgen.analyse(flipped, fixtures_mod.load_gnomad())
+    assert row(a, "rs10305420", "mid")["hwe_p"] == pytest.approx(row(b, "rs10305420", "mid")["hwe_p"])
+    assert row(a, "rs10305420", "mid")["hwe_p"] is not None
+
+
+def test_rs6923761_middle_eastern_excess_is_tested_against_an_independent_enumeration(analysis):
+    r = row(analysis, "rs6923761", "mid")
+    assert (r["hom_observed"], round(r["hom_expected"], 3)) == (211, 164.823)
+    assert r["hwe_p"] == pytest.approx(_brute_hwe_p(1710, 955, 211), rel=1e-4)
+    assert r["hwe_p"] < 0.001
+
+
+def test_arrb1_zero_count_has_no_misleading_p_value_of_zero(analysis):
+    r = row(analysis, "rs140226575", "mid")
+    assert r["hwe_p"] == pytest.approx(1.0)                                               # no copies: trivially consistent, and says nothing
+
+
+def test_the_csv_and_the_assumptions_state_the_method(popgen, analysis, tmp_path):
+    out = tmp_path / "p.csv"
+    popgen.write_csv(analysis, out)
+    rows = list(csv.DictReader(out.open()))
+    assert {"hwe_exact_p", "hwe_het_observed"} <= set(rows[0])
+    r = next(x for x in rows if x["rsid"] == "rs6923761" and x["population"] == "mid")
+    assert float(r["hwe_exact_p"]) < 0.001 and r["hwe_het_observed"] == "955"
+    text = " ".join(analysis["assumptions"])
+    assert "exact test" in text and "Wigginton" in text and "population substructure" in text

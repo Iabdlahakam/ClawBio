@@ -1,0 +1,421 @@
+{
+ "tool": "glp1_mutation.py",
+ "date": "2026-12-05",
+ "skill": "glp1-response",
+ "git_commit": "7c1a00cc",
+ "python": "3.12.2",
+ "test_command": "pytest skills/glp1-response/tests -x -q --tb=no -p no:cacheprovider --deselect=skills/glp1-response/tests/test_glp1_mutation.py",
+ "description": "Mutations applied to a copy of the glp1-response skill, one at a time. Each replaces `old` (which must occur exactly once in `file`) with `new`. A mutation is killed when the skill's own test suite then fails.",
+ "source_sha256_before_mutation": {
+  "glp1_estimate.py": "78b823e45504541d04742a54216b35a4ed36883a990f0dd1287cef39bb3bbba9",
+  "glp1_gapmap.py": "eadac36181bc060795c6e62da6312d12a0c966a335c16c39d27df0d7c80f442f",
+  "glp1_gate.py": "aa3dd0b035eeb847b7aaba93c6528782531cf5987951688c53a76bdb9287ed73",
+  "glp1_genotype.py": "755938d1ea58499ff39bed48ccae7eab475718c9da8bd434eb35662a61e5e490",
+  "glp1_popgen.py": "9cfcb71f3a4374cc04b61be4730804b51d0e506728177d10406bc7b64f5c4426",
+  "glp1_sources.py": "5d71d3c80ad7047646922f5ddab2d8e5db762d2257d001c5c3d2e5577cd09b08"
+ },
+ "baseline_passed": true,
+ "summary": {
+  "total": 28,
+  "killed": 28,
+  "survived": 0,
+  "error": 0,
+  "kill_score": 1.0,
+  "complete": true
+ },
+ "results": [
+  {
+   "id": "M01",
+   "rule": "strand_guessing",
+   "file": "glp1_genotype.py",
+   "description": "A call valid on both strands is accepted as forward even when the two strands give different dosages (guesses the strand).",
+   "old": "        if d_fwd == d_rev:\n            return Resolution(\"ok\", d_fwd, \"either\")",
+   "new": "        if True:\n            return Resolution(\"ok\", d_fwd, \"either\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_genotype.py::test_homozygous_ambiguous_calls_are_refused[A-T]"
+   ],
+   "seconds": 4.6
+  },
+  {
+   "id": "M02",
+   "rule": "strand_not_flipped",
+   "file": "glp1_genotype.py",
+   "description": "An opposite-strand call is recognised but its dosage is counted on the forward strand.",
+   "old": "return Resolution(\"ok\", d_rev, \"flipped\")",
+   "new": "return Resolution(\"ok\", d_fwd, \"flipped\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_genotype.py::test_opposite_strand_is_flipped_back"
+   ],
+   "seconds": 4.2
+  },
+  {
+   "id": "M03",
+   "rule": "wrong_allele_orientation",
+   "file": "glp1_genotype.py",
+   "description": "Forward-strand dosage counts the other allele instead of the effect allele.",
+   "old": "d_fwd = sum(a == effect for a in alleles)",
+   "new": "d_fwd = sum(a != effect for a in alleles)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_accepted_proxy_gives_a_proxy_based_estimate_with_a_widened_interval"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "id": "M04",
+   "rule": "allele_mismatch_accepted",
+   "file": "glp1_genotype.py",
+   "description": "A call whose alleles are not the variant's two alleles on either strand is accepted instead of refused.",
+   "old": "return Resolution(\"allele_mismatch\", None, None)",
+   "new": "return Resolution(\"ok\", d_fwd, \"forward\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_genotype.py::test_a_third_allele_is_refused"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "M05",
+   "rule": "build_conflict_ignored",
+   "file": "glp1_genotype.py",
+   "description": "A declared build that contradicts the file's positions is no longer refused.",
+   "old": "if votes[declared] == 0 and votes[other] > 0:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_genotype.py::test_declared_build_that_contradicts_the_positions_is_refused"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "M06",
+   "rule": "position_check_skipped",
+   "file": "glp1_genotype.py",
+   "description": "An rsID found at the wrong genomic position is accepted.",
+   "old": "if build in (\"GRCh37\", \"GRCh38\") and call.pos is not None and (call.chrom != t[\"chrom\"] or call.pos != t[build]):",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_genotype.py::test_rsid_at_the_wrong_position_is_refused_for_that_variant_only"
+   ],
+   "seconds": 4.2
+  },
+  {
+   "id": "M07",
+   "rule": "ci_derived_when_not_printed",
+   "file": "glp1_estimate.py",
+   "description": "A missing confidence interval is filled in from a standard error of 0.06 (derives an interval the source does not print).",
+   "old": "value, lo, hi = claim_value(eff.get(\"value\")), claim_value(eff.get(\"ci_low\")), claim_value(eff.get(\"ci_high\"))",
+   "new": "value = claim_value(eff.get(\"value\")); lo = claim_value(eff.get(\"ci_low\")); hi = claim_value(eff.get(\"ci_high\")); lo = value - 0.06 * 1.96 if (lo is None and value is not None) else lo; hi = value + 0.06 * 1.96 if (hi is None and value is not None) else hi",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_hba1c_with_the_arrb1_allele_has_no_ci_so_no_interval_and_no_number"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "M08",
+   "rule": "no_ci_guard_removed",
+   "file": "glp1_estimate.py",
+   "description": "The RAW_ONLY cap for a carrier of an allele with no printed interval is removed.",
+   "old": "if (dose > 0 or proxied) and value is not None and not has_ci:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_hba1c_with_the_arrb1_allele_has_no_ci_so_no_interval_and_no_number"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "M09",
+   "rule": "missing_variant_imputed_as_zero",
+   "file": "glp1_estimate.py",
+   "description": "A variant absent from the file with no usable proxy is given dosage 0 instead of being reported missing.",
+   "old": "reasons.append(\"MISSING_VARIANT\")",
+   "new": "dose = 0",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_a_missing_variant_is_never_imputed_as_zero"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "M10",
+   "rule": "interval_not_in_quadrature",
+   "file": "glp1_estimate.py",
+   "description": "Lower interval arms of several variants are added linearly instead of in quadrature.",
+   "old": "down2 += (p_i - lo_i) ** 2",
+   "new": "down2 += abs(p_i - lo_i)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_weight_known_answer[1--0.76--1.27--0.34]"
+   ],
+   "seconds": 3.7
+  },
+  {
+   "id": "M11",
+   "rule": "proxy_r2_floor_removed",
+   "file": "glp1_estimate.py",
+   "description": "An LD proxy below the r2 floor is used.",
+   "old": "elif p.r2 < min_r2:",
+   "new": "elif False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_proxy_below_the_r2_floor_is_reported_but_not_used"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "id": "M12",
+   "rule": "proxy_orientation_guessed",
+   "file": "glp1_estimate.py",
+   "description": "A proxy whose allele phase is unknown is used.",
+   "old": "if p.effect_allele_on_tag is None:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_proxy_without_orientation_is_reported_but_never_guessed"
+   ],
+   "seconds": 3.9
+  },
+  {
+   "id": "M13",
+   "rule": "quote_check_skipped",
+   "file": "glp1_sources.py",
+   "description": "A claim's verbatim quote is no longer required to be in the saved source (value claims).",
+   "old": "    if quote not in src:",
+   "new": "    if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_curation.py::test_a_changed_number_in_the_curation_is_withheld"
+   ],
+   "seconds": 3.7
+  },
+  {
+   "id": "M14",
+   "rule": "quote_only_check_skipped",
+   "file": "glp1_sources.py",
+   "description": "A quote-only claim (no value) is accepted whether or not its quote is in the saved source.",
+   "old": "return None if normalise(entry[\"quote\"]) in src else \"quote_not_found\"",
+   "new": "return None",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_sources.py::test_text_only_quote_is_verified_too"
+   ],
+   "seconds": 28.1
+  },
+  {
+   "id": "M15",
+   "rule": "value_not_checked_against_token",
+   "file": "glp1_sources.py",
+   "description": "A claimed value may disagree with the number printed in its quote.",
+   "old": "    if not _close(abs(value), parsed):",
+   "new": "    if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_curation.py::test_a_changed_number_in_the_curation_is_withheld"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "id": "M16",
+   "rule": "negative_sign_unjustified",
+   "file": "glp1_sources.py",
+   "description": "A negative value is accepted without a sign word in its quote.",
+   "old": "if not word or word.lower() not in quote.lower():",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_sources.py::test_negative_value_with_unsigned_token_needs_a_sign_word_in_the_quote"
+   ],
+   "seconds": 32.6
+  },
+  {
+   "id": "M17",
+   "rule": "source_hash_not_checked",
+   "file": "glp1_sources.py",
+   "description": "A saved source file that differs from its pinned SHA-256 is accepted.",
+   "old": "if digest != meta[\"sha256\"]:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_curation.py::test_tampering_with_a_saved_source_is_refused"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "M18",
+   "rule": "significance_threshold_loosened",
+   "file": "glp1_sources.py",
+   "description": "The genome-wide significance threshold is loosened from 5e-8 to 5e-6.",
+   "old": "GWAS_SIGNIFICANCE = 5e-8",
+   "new": "GWAS_SIGNIFICANCE = 5e-6",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_sources.py::test_evidence_grade_rules"
+   ],
+   "seconds": 30.8
+  },
+  {
+   "id": "M19",
+   "rule": "query_cap_off_by_one",
+   "file": "glp1_gapmap.py",
+   "description": "The PubMed query budget allows one query more than its maximum.",
+   "old": "if self.used >= self.maximum:",
+   "new": "if self.used > self.maximum:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gapmap.py::test_at_most_ten_queries_are_ever_sent"
+   ],
+   "seconds": 4.7
+  },
+  {
+   "id": "M20",
+   "rule": "query_cap_raised",
+   "file": "glp1_gapmap.py",
+   "description": "The PubMed query cap is raised from 10 to 20.",
+   "old": "MAX_QUERIES = 10",
+   "new": "MAX_QUERIES = 20",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gapmap.py::test_at_most_ten_queries_are_ever_sent"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "M21",
+   "rule": "query_cap_not_checked_on_fixture",
+   "file": "glp1_gapmap.py",
+   "description": "A search fixture recording more queries than the cap is accepted.",
+   "old": "if search_fx[\"queries_run\"] > MAX_QUERIES:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gapmap.py::test_a_stale_or_incomplete_search_fixture_is_refused"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "M22",
+   "rule": "gapmap_any_facet_qualifies",
+   "file": "glp1_gapmap.py",
+   "description": "A PubMed record counts as Middle Eastern evidence when any one of the four facets holds instead of all four.",
+   "old": "qualifies = all(facets.values()) and pop_s is not None",
+   "new": "qualifies = any(facets.values()) and pop_s is not None",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gapmap.py::test_a_record_missing_any_one_facet_does_not_qualify[In 120 Saudi participants, GLP1R carriers lost less body weight on semaglutide.-variant_named]"
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "M23",
+   "rule": "posterior_floor_removed",
+   "file": "glp1_gate.py",
+   "description": "An inferred ancestry of any posterior is accepted.",
+   "old": "top < POSTERIOR_FLOOR",
+   "new": "top < 0.0",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gate.py::test_the_posterior_floor_alone_decides_even_when_confidence_is_not_low[0.89-ABSTAIN-ANCESTRY_UNCERTAIN]"
+   ],
+   "seconds": 4.1
+  },
+  {
+   "id": "M24",
+   "rule": "discovery_match_always",
+   "file": "glp1_gate.py",
+   "description": "Every ancestry is treated as inside the discovery population.",
+   "old": "if sp in variant[\"discovery_super_pops\"]:",
+   "new": "if True:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_estimate.py::test_far_ancestry_returns_no_number"
+   ],
+   "seconds": 3.7
+  },
+  {
+   "id": "M25",
+   "rule": "population_allele_orientation",
+   "file": "glp1_popgen.py",
+   "description": "When the effect allele is the reference allele its frequency is taken from the alternate allele count.",
+   "old": "c[\"ac\"] if eff == alt else c[\"an\"] - c[\"ac\"]",
+   "new": "c[\"ac\"]",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_gapmap.py::test_gnomad_mid_frequency_is_the_effect_allele_frequency_with_a_quote_that_matches_the_fixture"
+   ],
+   "seconds": 4.0
+  },
+  {
+   "id": "M26",
+   "rule": "hwe_tail_reversed",
+   "file": "glp1_popgen.py",
+   "description": "The exact Hardy-Weinberg p-value sums the wrong tail.",
+   "old": "if p <= observed * (1 + 1e-9)",
+   "new": "if p >= observed * (1 + 1e-9)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_popgen.py::test_hwe_exact_known_answers_by_hand"
+   ],
+   "seconds": 27.2
+  },
+  {
+   "id": "M27",
+   "rule": "hwe_genotype_counts_wrong",
+   "file": "glp1_popgen.py",
+   "description": "Heterozygote count derived from the allele count ignores that homozygotes carry two copies.",
+   "old": "het = ac_alt - 2 * hom_alt",
+   "new": "het = ac_alt - hom_alt",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_popgen.py::test_genotype_counts_follow_from_allele_count_allele_number_and_homozygotes"
+   ],
+   "seconds": 28.7
+  },
+  {
+   "id": "M28",
+   "rule": "ratio_zero_count_interval",
+   "file": "glp1_popgen.py",
+   "description": "A frequency ratio with a zero count is given an interval instead of none.",
+   "old": "    if a1 == 0 or a2 == 0:",
+   "new": "    if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/glp1-response/tests/test_glp1_pipeline.py::test_the_flags_write_the_csvs_and_the_figure_and_put_both_in_result_json"
+   ],
+   "seconds": 14.8
+  }
+ ],
+ "scope_note": "The demo-snapshot test calls the repo's unmutated clawbio entry point and so does not observe a mutation; tests/test_glp1_mutation.py is deselected from each run. The score covers only this mutation list."
+}

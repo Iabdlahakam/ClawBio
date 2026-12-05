@@ -150,15 +150,16 @@ def population_blocks(pa: dict) -> list[tuple]:
         out = []
         for r in rows:
             if r["af"] is None:
-                out.append([r["population_label"], "not in the gnomAD source", "n/a", "n/a", "n/a", "n/a"])
+                out.append([r["population_label"], "not in the gnomAD source", "n/a", "n/a", "n/a", "n/a", "n/a"])
                 continue
             h = r["hwe"]
             out.append([r["population_label"],
                         f"{_pct(r['af'])} [{_pct(r['af_lo'])} to {_pct(r['af_hi'])}] ({r['ac']:,} of {r['an']:,} alleles; {r['source']})",
                         _ratio_text(r), _pct(h["carrier"]), f"{_pct(h['non_carrier'])} / {_pct(h['het'])} / {_pct(h['hom'])}",
-                        "n/a" if r["hom_observed"] is None else f"{r['hom_observed']:,} / {r['hom_expected']:,.{1 if r['hom_expected'] < 10 else 0}f}"])
+                        "n/a" if r["hom_observed"] is None else f"{r['hom_observed']:,} / {r['hom_expected']:,.{1 if r['hom_expected'] < 10 else 0}f}",
+                        "n/a" if r["hwe_p"] is None else f"{r['hwe_p']:.3g}"])
         B.append(("table", ["Group", "Effect-allele frequency [95% CI] (alleles counted)", "Middle Eastern ÷ group (95% CI)",
-                            "Expected carriers (HWE)", "Expected 0 / 1 / 2 copies (HWE)", "Homozygotes observed / expected"], out))
+                            "Expected carriers (HWE)", "Expected 0 / 1 / 2 copies (HWE)", "Homozygotes observed / expected", "HWE exact test p"], out))
     return B
 
 
