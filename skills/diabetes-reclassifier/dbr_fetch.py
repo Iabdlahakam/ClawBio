@@ -10,6 +10,7 @@ reads the Sharp supplement PDF.)
 
 What it fetches (all public, none of it patient data):
   Europe PMC   Sharp 2019 full text + supplement, Udler 2018 full text + supplement, ISPAD 2022 full text
+  PubMed       abstract records of Oram 2016 (PMID 26577414) and Patel 2016 (PMID 27207547); their full texts are not open access
   ClinGen      gene-disease validity table; Criteria Specification Registry rule sets for the Monogenic Diabetes EP
   ClinVar      every 'reviewed by expert panel' record in GCK, HNF1A, HNF4A (eutils esummary + efetch for the submitter)
   Ensembl      GRCh37 and GRCh38 coordinates and 1000 Genomes EUR frequencies of every score variant; the gene windows
@@ -74,6 +75,15 @@ def fetch_epmc(dest: Path) -> None:
     txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout
     (dest / "sharp_supp.txt").write_text(txt, encoding="utf-8")
     print(f"  sharp_supp.txt: {len(txt):,} chars (pdftotext -layout of the supplement PDF)")
+
+
+ORAM_PMIDS = ("26577414", "27207547")
+
+
+def fetch_pubmed(dest: Path) -> None:
+    for pmid in ORAM_PMIDS:
+        save(dest, f"pubmed_{pmid}.xml", get(f"{EUTILS}/efetch.fcgi?db=pubmed&rettype=xml&id={pmid}"))
+        time.sleep(0.4)
 
 
 def fetch_clingen(dest: Path) -> None:
@@ -154,7 +164,7 @@ def score_rsids(dest: Path) -> list[str]:
 
 def fetch_all(dest: Path, only: set[str] | None = None) -> None:
     dest.mkdir(parents=True, exist_ok=True)
-    steps = {"epmc": lambda: fetch_epmc(dest), "clingen": lambda: fetch_clingen(dest), "clinvar": lambda: fetch_clinvar(dest),
+    steps = {"epmc": lambda: fetch_epmc(dest), "pubmed": lambda: fetch_pubmed(dest), "clingen": lambda: fetch_clingen(dest), "clinvar": lambda: fetch_clinvar(dest),
              "ensembl": lambda: fetch_ensembl(dest, score_rsids(dest)), "gnomad": lambda: fetch_gnomad(dest)}
     for name, fn in steps.items():
         if only and name not in only:
@@ -166,7 +176,7 @@ def fetch_all(dest: Path, only: set[str] | None = None) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--downloads", required=True, help="directory to write the raw downloads into")
-    ap.add_argument("--only", nargs="*", choices=["epmc", "clingen", "clinvar", "ensembl", "gnomad"])
+    ap.add_argument("--only", nargs="*", choices=["epmc", "pubmed", "clingen", "clinvar", "ensembl", "gnomad"])
     args = ap.parse_args(argv)
     if shutil.which("pdftotext") is None and (not args.only or "epmc" in args.only):
         print("ERROR: pdftotext (poppler) is needed to read the Sharp supplement PDF", file=sys.stderr)

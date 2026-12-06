@@ -10,7 +10,7 @@ trace. Nothing is estimated and no score is blended here.
 
 A rule that rests on a source sentence needs that sentence to have been verified; a withheld sentence abstains.
 
-Public surface: t1d_verdict, partition_verdict, assay_verdict, worst, REASONS, POSTERIOR_FLOOR
+Public surface: t1d_verdict, oram_verdict, partition_verdict, assay_verdict, worst, REASONS, POSTERIOR_FLOOR
 """
 
 from __future__ import annotations
@@ -26,6 +26,8 @@ REASONS = {
     "ANCESTRY_UNKNOWN": "Ancestry could not be inferred from the genotype and none was self-reported.",
     "ANCESTRY_UNCERTAIN": "Inferred ancestry has a posterior below the floor (admixed or poorly resolved).",
     "SOURCE_VALUE_WITHHELD": "A source sentence this rule rests on could not be found verbatim in the saved excerpt and was withheld.",
+    "VALIDATION_MATCH": "The ancestry used (inferred or self-reported: see Ancestry) is the one the verified source text describes (white European samples).",
+    "FAR_FROM_VALIDATION": "No verified source statement covers this ancestry: these scores were validated in European cohorts.",
     "ARRAY_CANNOT_COVER_CODING_REGIONS": "A genotyping array covers a small fraction of coding variants: a monogenic diabetes screen from it would report 'nothing found' without having looked.",
     "VARIANT_LEVEL_EVIDENCE": "Variant classifications are not calibrated to an ancestry; they rest on a ClinGen expert-panel assertion.",
 }
@@ -81,6 +83,22 @@ def t1d_verdict(verified: dict, ancestry) -> dict:
         return {"verdict": "ABSTAIN", "reason_code": "EVIDENCE_UNPUBLISHED", "trace": trace}
     trace.append(f"source: no statement for {sp}; limitation to European cohorts")
     return {"verdict": "ABSTAIN", "reason_code": "FAR_FROM_DISCOVERY", "trace": trace}
+
+
+def oram_verdict(verified: dict, ancestry) -> dict:
+    """Oram 2016 / Patel 2016 T1D-GRS: European only. Only the abstracts are quotable, so only 'white European' is verified."""
+    sp, trace, early = _ancestry_gate(ancestry)
+    if early:
+        return early
+    eur = verified["validation"]["european"]
+    if not _ok(eur):
+        return {"verdict": "ABSTAIN", "reason_code": "SOURCE_VALUE_WITHHELD", "trace": trace + ["the sentence that describes the validation samples was withheld"]}
+    said = f"verified source text (Patel 2016 abstract): \"{eur['quote']}\""
+    if sp == "EUR":
+        return {"verdict": "REPORT", "reason_code": "VALIDATION_MATCH", "trace": trace + [said]}
+    return {"verdict": "ABSTAIN", "reason_code": "FAR_FROM_VALIDATION",
+            "trace": trace + [f"these scores were validated in European cohorts; {said}",
+                              f"no verified statement supports use in {sp}; the full texts, which could describe other cohorts, are not open access"]}
 
 
 def partition_verdict(verified: dict, ancestry) -> dict:

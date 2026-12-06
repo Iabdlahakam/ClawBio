@@ -19,6 +19,13 @@ VERDICT_TEXT = {
 }
 
 
+ORAM_VERDICT_TEXT = {
+    "REPORT": "Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim.",
+    "RAW_ONLY": VERDICT_TEXT["RAW_ONLY"],
+    "ABSTAIN": "Abstained: no score is shown.",
+}
+
+
 def _f(x, nd=2):
     return "n/a" if x is None else f"{x:.{nd}f}"
 
@@ -41,6 +48,33 @@ def _t1d_blocks(t: dict) -> list:
     if t.get("centile") is None and g["verdict"] == "RAW_ONLY":
         b.append(("p", "No centile: the source prints no calibration for this ancestry."))
     b.append(("p", "Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval."))
+    return b
+
+
+def _oram_blocks(o: dict) -> list:
+    b: list = [("h", 2, "Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)")]
+    g, sc, pub = o["gate"], o["score"], o["published"]
+    b.append(("p", f"{ORAM_VERDICT_TEXT[g['verdict']]} Reason: {g['reason_code']}. " + "; ".join(g["trace"])))
+    rows = [["Score status", sc["status"]]]
+    if sc["status"] == "SCORED":
+        rows += [["Score (measured part)", _f(sc["known"], 3)], ["Interval (missing variants bounded)", f"{_f(sc['lo'], 3)} to {_f(sc['hi'], 3)}"],
+                 ["Variants observed", f"{sc['n_observed']} of {sc['n_expected']}"]]
+        if sc["missing"]:
+            rows.append(["Missing variants", ", ".join(sc["missing"])])
+        br = sc["bracket"] or {}
+        rows.append(["Against published cut-offs", br.get("text") or br.get("reason") or "n/a"])
+    elif sc["status"] == "REFUSED_COVERAGE":
+        rows += [["Variants observed", f"{sc['n_observed']} of {sc['n_expected']} (minimum {sc['min_coverage']:.0%})"], ["Missing variants", ", ".join(sc["missing"]) or "all"]]
+    elif sc["status"] == "WITHHELD":
+        rows.append(["Reason", sc["reason"]])
+    b.append(("table", ["Item", "Value"], rows))
+    if o["explanation"]:
+        b.append(("p", o["explanation"]))
+    b.append(("p", f"Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC {_f(pub['auc_mody_vs_t1d'])} in {pub['n_mody']} MODY and {pub['n_t1d']} T1D "
+                   f"(Patel 2016); T1D vs T2D AUC {_f(pub['auc_t1d_vs_t2d'])} (Oram 2016, {pub['n_variants']} variants). Published T1D-centile cut-offs: "
+                   f"above {_f(pub['cutoff_t1d'], 3)} (50th centile) indicates T1D, below {_f(pub['cutoff_t2d'], 3)} (5th centile) indicates T2D."))
+    b.append(("ul", [f"\"{q}\" ({k})" for k, q in o["quotes"].items() if k in ("auc_t1d_vs_t2d", "auc_mody_vs_t1d", "cutoff_t1d", "cutoff_t2d")]))
+    b.append(("p", "Sources: " + "; ".join(f"{m['citation']} {m['url']} (retrieved {m['retrieved']})" for m in o["sources"].values())))
     return b
 
 
@@ -99,7 +133,7 @@ def build_blocks(d: dict) -> list:
         b.append(("p", n))
     for c in d["recommendation"]["context"]:
         b.append(("p", f"Context: \"{c['quote']}\" ({c['source']})"))
-    b += _t1d_blocks(d["t1d"]) + _mono_blocks(d["monogenic"]) + _part_blocks(d["partition"])
+    b += _t1d_blocks(d["t1d"]) + _oram_blocks(d["t1d_oram"]) + _mono_blocks(d["monogenic"]) + _part_blocks(d["partition"])
     b.append(("h", 2, "Clinical inputs"))
     b.append(("table", ["Input", "Value"], [[k, str(v)] for k, v in d["recommendation"]["inputs"].items()]))
     if d["withheld"]:

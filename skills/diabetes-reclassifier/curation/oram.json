@@ -1,0 +1,117 @@
+{
+ "note": "Every value was cut from the saved PubMed abstract named in 'source' by dbr_curate_oram.py. A claim that cannot be found word for word in its saved excerpt is withheld at run time, never repaired. The weights are not curated: see weights.access.",
+ "sources": {
+  "oram_abstract": {
+   "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+   "doi": "10.2337/dc15-1111",
+   "pmid": "26577414",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/",
+   "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+   "retrieved": "2026-12-06",
+   "full_text_open_access": false,
+   "file": "oram2016_abstract_pubmed26577414_excerpt.txt",
+   "sha256": "3b773ed29676a360e77230886d94a4c300e6884a005c5e428193b9b954b343b1"
+  },
+  "patel_abstract": {
+   "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+   "doi": "10.2337/db15-1690",
+   "pmid": "27207547",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/",
+   "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+   "retrieved": "2026-12-06",
+   "full_text_open_access": false,
+   "file": "patel2016_abstract_pubmed27207547_excerpt.txt",
+   "sha256": "054ffe2eada0298d6aa09b3d37169ee6c8536c13d760e1253387181772a0d3e9"
+  }
+ },
+ "n_variants": {
+  "value": 30,
+  "token": "30",
+  "quote": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+  "source": "oram_abstract"
+ },
+ "auc": {
+  "t1d_vs_t2d": {
+   "value": 0.88,
+   "token": "0.88",
+   "quote": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+   "source": "oram_abstract"
+  },
+  "mody_vs_t1d": {
+   "value": 0.87,
+   "token": "0.87",
+   "quote": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+   "source": "patel_abstract"
+  }
+ },
+ "cohorts": {
+  "n_mody": {
+   "value": 805,
+   "token": "805",
+   "quote": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+   "source": "patel_abstract"
+  },
+  "n_t1d": {
+   "value": 1963,
+   "token": "1,963",
+   "quote": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+   "source": "patel_abstract"
+  },
+  "n_wtccc": {
+   "value": 3887,
+   "token": "3,887",
+   "quote": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887).",
+   "source": "oram_abstract"
+  }
+ },
+ "cutoffs": {
+  "t1d": {
+   "value": 0.28,
+   "token": "0.280",
+   "quote": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+   "source": "oram_abstract"
+  },
+  "t2d": {
+   "value": 0.234,
+   "token": "0.234",
+   "quote": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+   "source": "oram_abstract"
+  },
+  "patel_t1d": {
+   "value": 0.28,
+   "token": "0.280",
+   "quote": "A T1D-GRS of >0.280 (>50th T1D centile) was indicative of T1D (94% specificity, 50% sensitivity).",
+   "source": "patel_abstract"
+  }
+ },
+ "validation": {
+  "european": {
+   "quote": "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.",
+   "source": "patel_abstract"
+  }
+ },
+ "weights": {
+  "status": "WITHHELD_SOURCE_NOT_OPEN_ACCESS",
+  "access": {
+   "retrieved": "2026-12-06",
+   "what_is_withheld": "the 30 variant weights and risk alleles of the Oram 2016 T1D-GRS (and so the score itself)",
+   "why": "The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID.",
+   "sources": [
+    {
+     "pmcid": "PMC5642867",
+     "doi": "10.2337/dc15-1111",
+     "open_access": false,
+     "evidence": "Europe PMC search record isOpenAccess=N; /PMC5642867/supplementaryFiles answered 'Article with id PMC5642867 is not open access one'; /PMC5642867/fullTextXML answered HTTP 500."
+    },
+    {
+     "pmcid": "PMC4920219",
+     "doi": "10.2337/db15-1690",
+     "open_access": false,
+     "evidence": "Europe PMC search record isOpenAccess=N; /PMC4920219/fullTextXML answered HTTP 500."
+    }
+   ],
+   "to_unlock": "To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests."
+  },
+  "variants": []
+ }
+}

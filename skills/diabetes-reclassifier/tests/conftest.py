@@ -97,3 +97,13 @@ def synth():
 @pytest.fixture(scope="session")
 def made_examples():
     return load("dbr_make_examples")
+
+
+@pytest.fixture(scope="session")
+def oram(sources, genotype, fixtures_mod, gate):
+    return load("dbr_oram")
+
+
+@pytest.fixture(scope="session")
+def oram_verified(oram):
+    return oram.load_verified_oram()

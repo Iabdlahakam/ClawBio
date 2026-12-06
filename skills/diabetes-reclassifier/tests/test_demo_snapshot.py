@@ -51,6 +51,13 @@ def test_demo_output_matches_snapshot(tmp_path):
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <p>No score: MISSING_DRDQ {&quot;marker&quot;: &quot;rs17843689&quot;, &quot;why&quot;: &quot;not measured&quot;}</p>
+<h2>Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)</h2>
+<p>Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): &quot;We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.&quot;</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Score status</td><td>WITHHELD</td></tr><tr><td>Reason</td><td>NO_WEIGHTS_CURATED</td></tr></table>
+<p>Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.</p>
+<p>Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.</p>
+<ul><li>&quot;In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P &lt; 0.0001)&quot; (auc_t1d_vs_t2d)</li><li>&quot;The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).&quot; (auc_mody_vs_t1d)</li><li>&quot;A T1D GRS &gt;0.280 (&gt;50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).&quot; (cutoff_t1d)</li><li>&quot;A low T1D GRS (&lt;0.234, &lt;5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).&quot; (cutoff_t2d)</li></ul>
+<p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
 <p>Status: REFUSED (ARRAY_CANNOT_COVER_CODING_REGIONS).</p>
 <p>input is genotyping-array text, not sequence data</p>
@@ -63,7 +70,7 @@ def test_demo_output_matches_snapshot(tmp_path):
 <h2>Clinical inputs</h2>
 <table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>30.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>unknown</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
 <h2>Not confirmed</h2>
-<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
+<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.</li><li>The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -89,6 +96,26 @@ The monogenic diabetes screen was not screened or not assessable for this input:
 Reported: the person's ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)
 
 No score: MISSING_DRDQ {"marker": "rs17843689", "why": "not measured"}
+
+## Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)
+
+Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes."
+
+| Item | Value |
+|---|---|
+| Score status | WITHHELD |
+| Reason | NO_WEIGHTS_CURATED |
+
+Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.
+
+Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.
+
+- "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)" (auc_t1d_vs_t2d)
+- "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87)." (auc_mody_vs_t1d)
+- "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity)." (cutoff_t1d)
+- "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity)." (cutoff_t2d)
+
+Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
@@ -132,15 +159,17 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 - Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.
 - Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.
 - The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.
+- Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.
+- The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.
 - ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.
 
 ## Disclaimer
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'dtc_array/reproducibility/checksums.sha256': """\
-865e7dd81710f2a26817848087805be81727fba7fca3e8044cd59f929647effb  report.md
-9d83256e4f488f4ec554baa6bb0d640fb4cdff36045e463d1780ddafdb1b1d1b  report.html
-0b9a0fcb8ccd532fa502955265899cbb6bb757c452bbdee9a492ab160e50964e  result.json
+4de9da6066cf44c03b1cd5a76570ea138da3abfd02847b2c545235a7fbbb1090  report.md
+0d6b097b401d71404f2fb277ee43dafcc4fb89663b71b7a3da876fa1e72149d7  report.html
+4cbb7a82f844acc3f4be65f023936f601517a840b217212d46c88c3c21d9e7eb  result.json
 035d3d37086c0f9a58dccd3fe44120688bff95538dd6ca6621224006132039a6  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 ef421926fab5714146255437e85dea3850fef0ad60883c53245273ea80a95474  tables/partitioned_scores.tsv
@@ -343,12 +372,75 @@ dependencies:
       "score": null,
       "withheld_reason": "No score: MISSING_DRDQ {\\"marker\\": \\"rs17843689\\", \\"why\\": \\"not measured\\"}"
     },
+    "t1d_oram": {
+      "explanation": "Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.",
+      "gate": {
+        "reason_code": "VALIDATION_MATCH",
+        "trace": [
+          "ancestry EUR from self_report",
+          "verified source text (Patel 2016 abstract): \\"We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.\\""
+        ],
+        "verdict": "REPORT"
+      },
+      "published": {
+        "auc_mody_vs_t1d": 0.87,
+        "auc_t1d_vs_t2d": 0.88,
+        "cutoff_t1d": 0.28,
+        "cutoff_t2d": 0.234,
+        "n_mody": 805,
+        "n_t1d": 1963,
+        "n_variants": 30,
+        "n_wtccc": 3887
+      },
+      "quotes": {
+        "auc_mody_vs_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "auc_t1d_vs_t2d": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "cutoff_t1d": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+        "cutoff_t2d": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+        "n_mody": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_variants": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "n_wtccc": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887)."
+      },
+      "score": {
+        "bracket": null,
+        "coverage": null,
+        "hi": null,
+        "known": null,
+        "lo": null,
+        "min_coverage": 0.9,
+        "missing": [],
+        "n_expected": 30,
+        "n_observed": 0,
+        "reason": "NO_WEIGHTS_CURATED",
+        "status": "WITHHELD"
+      },
+      "sources": {
+        "oram_abstract": {
+          "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "26577414",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/"
+        },
+        "patel_abstract": {
+          "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "27207547",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/"
+        }
+      },
+      "withheld": []
+    },
     "unconfirmed": [
       "Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.",
       "For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell 'reference' from 'not sequenced'; the number of assumed sites is in input_qc.json.",
       "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
       "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
       "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+      "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+      "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
       "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance."
     ],
     "withheld": []
@@ -358,6 +450,7 @@ dependencies:
   "summary": {
     "ancestry": "EUR",
     "monogenic_status": "REFUSED",
+    "oram_score": "WITHHELD",
     "partition_verdict": "REPORT",
     "recommendation": "CONFIRM_AUTOANTIBODIES",
     "synthetic": true,
@@ -412,6 +505,13 @@ Liver/lipid	0.0	0.0	1.682952	0.0	0.083787	5
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>5.22</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>3.34 to 10.04</td></tr><tr><td>DR-DQ term</td><td>0.00</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>below the 70.2th population centile</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
 <p>Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.</p>
+<h2>Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)</h2>
+<p>Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): &quot;We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.&quot;</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Score status</td><td>WITHHELD</td></tr><tr><td>Reason</td><td>NO_WEIGHTS_CURATED</td></tr></table>
+<p>Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.</p>
+<p>Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.</p>
+<ul><li>&quot;In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P &lt; 0.0001)&quot; (auc_t1d_vs_t2d)</li><li>&quot;The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).&quot; (auc_mody_vs_t1d)</li><li>&quot;A T1D GRS &gt;0.280 (&gt;50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).&quot; (cutoff_t1d)</li><li>&quot;A low T1D GRS (&lt;0.234, &lt;5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).&quot; (cutoff_t2d)</li></ul>
+<p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
 <p>Status: SCREENED.</p>
 <table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>4</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
@@ -427,7 +527,7 @@ Liver/lipid	0.0	0.0	1.682952	0.0	0.083787	5
 <h2>Clinical inputs</h2>
 <table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>14.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>parent_and_relatives</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
 <h2>Not confirmed</h2>
-<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
+<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.</li><li>The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -463,6 +563,26 @@ Reported: the person's ancestry is the population the score was built and calibr
 | Evidence grade | PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY |
 
 Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.
+
+## Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)
+
+Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes."
+
+| Item | Value |
+|---|---|
+| Score status | WITHHELD |
+| Reason | NO_WEIGHTS_CURATED |
+
+Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.
+
+Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.
+
+- "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)" (auc_t1d_vs_t2d)
+- "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87)." (auc_mody_vs_t1d)
+- "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity)." (cutoff_t1d)
+- "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity)." (cutoff_t2d)
+
+Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
@@ -518,15 +638,17 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 - Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.
 - Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.
 - The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.
+- Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.
+- The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.
 - ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.
 
 ## Disclaimer
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'gck_expert_panel_vcf/reproducibility/checksums.sha256': """\
-3920d41cd496b9b5e9eb7efacc760e12a0ed6b6a74315643e2209f91793ca006  report.md
-a62ae54702ca7606edc1dde47597e79000ac98e2c72c1e7ffdaa1565f25746aa  report.html
-a8daf50f6f26d4ab44a3f46bb8a454f5047780abe7a8822ad6b9a8d3263ec537  result.json
+0c72253e3f2d691f03d78ba3868f88251f1522d50f07a6d20aa28e74b77ad517  report.md
+63596a76bcbd7d6571eaaa1089e764f99ef6b88a5796356c0eed0f05c4db5efc  report.html
+bad12ebc39e12ef08f75775d576eaf9b704d2d21ff32b8deaf604b84190d4700  result.json
 a78790bb3e12a13d157a5a50e98376434868d32a2540ee1e94106720dcd26649  input_qc.json
 419a55c03acffa6150b490c4395744cf4ce9bd6e77e9985e8656be1f78e7923e  tables/monogenic_findings.tsv
 f2392ac1f134d6be7ecfd339edc7d537a003220bb50621d90ae24210f80415b2  tables/partitioned_scores.tsv
@@ -793,12 +915,75 @@ dependencies:
         ]
       }
     },
+    "t1d_oram": {
+      "explanation": "Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.",
+      "gate": {
+        "reason_code": "VALIDATION_MATCH",
+        "trace": [
+          "ancestry EUR from self_report",
+          "verified source text (Patel 2016 abstract): \\"We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.\\""
+        ],
+        "verdict": "REPORT"
+      },
+      "published": {
+        "auc_mody_vs_t1d": 0.87,
+        "auc_t1d_vs_t2d": 0.88,
+        "cutoff_t1d": 0.28,
+        "cutoff_t2d": 0.234,
+        "n_mody": 805,
+        "n_t1d": 1963,
+        "n_variants": 30,
+        "n_wtccc": 3887
+      },
+      "quotes": {
+        "auc_mody_vs_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "auc_t1d_vs_t2d": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "cutoff_t1d": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+        "cutoff_t2d": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+        "n_mody": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_variants": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "n_wtccc": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887)."
+      },
+      "score": {
+        "bracket": null,
+        "coverage": null,
+        "hi": null,
+        "known": null,
+        "lo": null,
+        "min_coverage": 0.9,
+        "missing": [],
+        "n_expected": 30,
+        "n_observed": 0,
+        "reason": "NO_WEIGHTS_CURATED",
+        "status": "WITHHELD"
+      },
+      "sources": {
+        "oram_abstract": {
+          "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "26577414",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/"
+        },
+        "patel_abstract": {
+          "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "27207547",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/"
+        }
+      },
+      "withheld": []
+    },
     "unconfirmed": [
       "Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.",
       "For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell 'reference' from 'not sequenced'; the number of assumed sites is in input_qc.json.",
       "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
       "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
       "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+      "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+      "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
       "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance."
     ],
     "withheld": []
@@ -808,6 +993,7 @@ dependencies:
   "summary": {
     "ancestry": "EUR",
     "monogenic_status": "SCREENED",
+    "oram_score": "WITHHELD",
     "partition_verdict": "REPORT",
     "recommendation": "CONFIRM_VARIANT",
     "synthetic": true,
@@ -862,6 +1048,13 @@ Liver/lipid	0.0	0.0	0.0	0.0	0.0	5
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self_report; source: &#x27;possibly less so in Africans&#x27;; limitation to European cohorts</p>
 <p>Abstained: no score is computed or shown.</p>
+<h2>Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)</h2>
+<p>Abstained: no score is shown. Reason: FAR_FROM_VALIDATION. ancestry AFR from self_report; these scores were validated in European cohorts; verified source text (Patel 2016 abstract): &quot;We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.&quot;; no verified statement supports use in AFR; the full texts, which could describe other cohorts, are not open access</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Score status</td><td>WITHHELD</td></tr><tr><td>Reason</td><td>NO_WEIGHTS_CURATED</td></tr></table>
+<p>Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.</p>
+<p>Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.</p>
+<ul><li>&quot;In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P &lt; 0.0001)&quot; (auc_t1d_vs_t2d)</li><li>&quot;The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).&quot; (auc_mody_vs_t1d)</li><li>&quot;A T1D GRS &gt;0.280 (&gt;50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).&quot; (cutoff_t1d)</li><li>&quot;A low T1D GRS (&lt;0.234, &lt;5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).&quot; (cutoff_t2d)</li></ul>
+<p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
 <p>Status: SCREENED.</p>
 <table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
@@ -873,7 +1066,7 @@ Liver/lipid	0.0	0.0	0.0	0.0	0.0	5
 <h2>Clinical inputs</h2>
 <table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>positive</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
 <h2>Not confirmed</h2>
-<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
+<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.</li><li>The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -895,6 +1088,26 @@ No further classification test is prioritised by these inputs.
 Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self_report; source: 'possibly less so in Africans'; limitation to European cohorts
 
 Abstained: no score is computed or shown.
+
+## Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)
+
+Abstained: no score is shown. Reason: FAR_FROM_VALIDATION. ancestry AFR from self_report; these scores were validated in European cohorts; verified source text (Patel 2016 abstract): "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes."; no verified statement supports use in AFR; the full texts, which could describe other cohorts, are not open access
+
+| Item | Value |
+|---|---|
+| Score status | WITHHELD |
+| Reason | NO_WEIGHTS_CURATED |
+
+Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.
+
+Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.
+
+- "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)" (auc_t1d_vs_t2d)
+- "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87)." (auc_mody_vs_t1d)
+- "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity)." (cutoff_t1d)
+- "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity)." (cutoff_t2d)
+
+Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
@@ -934,15 +1147,17 @@ Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self
 - Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.
 - Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.
 - The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.
+- Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.
+- The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.
 - ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.
 
 ## Disclaimer
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'non_european_abstains/reproducibility/checksums.sha256': """\
-8d6031a4fb2710d72696d0b509c47bb43b98ad67436a079f5018fa353459e1ef  report.md
-d151d0c99f3eb54627c724616c859fc2ada4ff7ae155492d88532874b9889d90  report.html
-08671dab4d825ea7d5ebcc40c5e5479435a94fff2da997bf843e59c7479aa4c8  result.json
+4de84bc89b6c65b9a12c5e037778b38447869d36171fa1d67e6d136733a1549d  report.md
+ff7172b7dba3ad2c866e57fa77ff6c7d4fd3c7ca7b76880c40bbfa4fac9e3f30  report.html
+ef4ab30397b14d3205dfa04649e80db73ceb3b0b8456bc398b90abd0857c1952  result.json
 40a37c3495bb5c2d3476dd411bca6363d69878a624b70367baf63e7b8dc4e3d0  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 """, 'non_european_abstains/reproducibility/commands.sh': """\
@@ -1113,12 +1328,76 @@ dependencies:
       "score": null,
       "withheld_reason": "Abstained: no score is computed or shown."
     },
+    "t1d_oram": {
+      "explanation": "Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.",
+      "gate": {
+        "reason_code": "FAR_FROM_VALIDATION",
+        "trace": [
+          "ancestry AFR from self_report",
+          "these scores were validated in European cohorts; verified source text (Patel 2016 abstract): \\"We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.\\"",
+          "no verified statement supports use in AFR; the full texts, which could describe other cohorts, are not open access"
+        ],
+        "verdict": "ABSTAIN"
+      },
+      "published": {
+        "auc_mody_vs_t1d": 0.87,
+        "auc_t1d_vs_t2d": 0.88,
+        "cutoff_t1d": 0.28,
+        "cutoff_t2d": 0.234,
+        "n_mody": 805,
+        "n_t1d": 1963,
+        "n_variants": 30,
+        "n_wtccc": 3887
+      },
+      "quotes": {
+        "auc_mody_vs_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "auc_t1d_vs_t2d": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "cutoff_t1d": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+        "cutoff_t2d": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+        "n_mody": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_variants": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "n_wtccc": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887)."
+      },
+      "score": {
+        "bracket": null,
+        "coverage": null,
+        "hi": null,
+        "known": null,
+        "lo": null,
+        "min_coverage": 0.9,
+        "missing": [],
+        "n_expected": 30,
+        "n_observed": 0,
+        "reason": "NO_WEIGHTS_CURATED",
+        "status": "WITHHELD"
+      },
+      "sources": {
+        "oram_abstract": {
+          "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "26577414",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/"
+        },
+        "patel_abstract": {
+          "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "27207547",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/"
+        }
+      },
+      "withheld": []
+    },
     "unconfirmed": [
       "Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.",
       "For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell 'reference' from 'not sequenced'; the number of assumed sites is in input_qc.json.",
       "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
       "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
       "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+      "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+      "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
       "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance."
     ],
     "withheld": []
@@ -1128,6 +1407,7 @@ dependencies:
   "summary": {
     "ancestry": "AFR",
     "monogenic_status": "SCREENED",
+    "oram_score": "WITHHELD",
     "partition_verdict": "ABSTAIN",
     "recommendation": "NO_PRIORITY_TEST",
     "synthetic": true,
@@ -1226,6 +1506,13 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>37.57</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>35.69 to 42.39</td></tr><tr><td>DR-DQ term</td><td>3.63</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>at or above the 99.9th population centile (the highest published point)</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
 <p>Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.</p>
+<h2>Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)</h2>
+<p>Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): &quot;We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.&quot;</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Score status</td><td>WITHHELD</td></tr><tr><td>Reason</td><td>NO_WEIGHTS_CURATED</td></tr></table>
+<p>Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.</p>
+<p>Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.</p>
+<ul><li>&quot;In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P &lt; 0.0001)&quot; (auc_t1d_vs_t2d)</li><li>&quot;The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).&quot; (auc_mody_vs_t1d)</li><li>&quot;A T1D GRS &gt;0.280 (&gt;50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).&quot; (cutoff_t1d)</li><li>&quot;A low T1D GRS (&lt;0.234, &lt;5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).&quot; (cutoff_t2d)</li></ul>
+<p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
 <p>Status: SCREENED.</p>
 <table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
@@ -1240,7 +1527,7 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <h2>Clinical inputs</h2>
 <table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
 <h2>Not confirmed</h2>
-<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
+<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.</li><li>The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -1274,6 +1561,26 @@ Reported: the person's ancestry is the population the score was built and calibr
 | Evidence grade | PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY |
 
 Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.
+
+## Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)
+
+Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes."
+
+| Item | Value |
+|---|---|
+| Score status | WITHHELD |
+| Reason | NO_WEIGHTS_CURATED |
+
+Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.
+
+Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.
+
+- "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)" (auc_t1d_vs_t2d)
+- "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87)." (auc_mody_vs_t1d)
+- "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity)." (cutoff_t1d)
+- "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity)." (cutoff_t2d)
+
+Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
@@ -1325,15 +1632,17 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 - Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.
 - Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.
 - The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.
+- Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.
+- The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.
 - ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.
 
 ## Disclaimer
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 't1d_high_vcf/reproducibility/checksums.sha256': """\
-afbd0f83374d418624b1b0e976ce0c6b6abe1b58d71ffac31009f0e5f3c61dd3  report.md
-9a85868c2b12dedac2ac81b645900d9cfc03c7a57c4d39cf4c4d981e717fe66e  report.html
-08d01cc82ada7da6f0293f0244117f31ed66443849839530f40f16acf76fb778  result.json
+7ceeeb933be1074f0545bd26c7d240233f3d015d1c3cb8cf58366f73688a976d  report.md
+13accc513f272f6123e3824be6e2f0508ea15823380273b830d47bc2da5f2095  report.html
+d5e86843a614982250b695e2177caeee216f5064f32c26c52be3762b99523116  result.json
 40a37c3495bb5c2d3476dd411bca6363d69878a624b70367baf63e7b8dc4e3d0  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 f2392ac1f134d6be7ecfd339edc7d537a003220bb50621d90ae24210f80415b2  tables/partitioned_scores.tsv
@@ -1575,12 +1884,75 @@ dependencies:
         ]
       }
     },
+    "t1d_oram": {
+      "explanation": "Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.",
+      "gate": {
+        "reason_code": "VALIDATION_MATCH",
+        "trace": [
+          "ancestry EUR from self_report",
+          "verified source text (Patel 2016 abstract): \\"We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.\\""
+        ],
+        "verdict": "REPORT"
+      },
+      "published": {
+        "auc_mody_vs_t1d": 0.87,
+        "auc_t1d_vs_t2d": 0.88,
+        "cutoff_t1d": 0.28,
+        "cutoff_t2d": 0.234,
+        "n_mody": 805,
+        "n_t1d": 1963,
+        "n_variants": 30,
+        "n_wtccc": 3887
+      },
+      "quotes": {
+        "auc_mody_vs_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "auc_t1d_vs_t2d": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "cutoff_t1d": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+        "cutoff_t2d": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+        "n_mody": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_variants": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "n_wtccc": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887)."
+      },
+      "score": {
+        "bracket": null,
+        "coverage": null,
+        "hi": null,
+        "known": null,
+        "lo": null,
+        "min_coverage": 0.9,
+        "missing": [],
+        "n_expected": 30,
+        "n_observed": 0,
+        "reason": "NO_WEIGHTS_CURATED",
+        "status": "WITHHELD"
+      },
+      "sources": {
+        "oram_abstract": {
+          "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "26577414",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/"
+        },
+        "patel_abstract": {
+          "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "27207547",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/"
+        }
+      },
+      "withheld": []
+    },
     "unconfirmed": [
       "Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.",
       "For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell 'reference' from 'not sequenced'; the number of assumed sites is in input_qc.json.",
       "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
       "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
       "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+      "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+      "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
       "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance."
     ],
     "withheld": []
@@ -1590,6 +1962,7 @@ dependencies:
   "summary": {
     "ancestry": "EUR",
     "monogenic_status": "SCREENED",
+    "oram_score": "WITHHELD",
     "partition_verdict": "REPORT",
     "recommendation": "REPEAT_AUTOANTIBODIES",
     "synthetic": true,
@@ -1644,6 +2017,13 @@ Liver/lipid	0.0	0.0	0.0	0.0	0.0	5
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>-5.58</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>-7.46 to -0.76</td></tr><tr><td>DR-DQ term</td><td>0.00</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>below the 70.2th population centile</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
 <p>Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.</p>
+<h2>Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)</h2>
+<p>Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): &quot;We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.&quot;</p>
+<table><tr><th>Item</th><th>Value</th></tr><tr><td>Score status</td><td>WITHHELD</td></tr><tr><td>Reason</td><td>NO_WEIGHTS_CURATED</td></tr></table>
+<p>Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.</p>
+<p>Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.</p>
+<ul><li>&quot;In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P &lt; 0.0001)&quot; (auc_t1d_vs_t2d)</li><li>&quot;The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).&quot; (auc_mody_vs_t1d)</li><li>&quot;A T1D GRS &gt;0.280 (&gt;50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).&quot; (cutoff_t1d)</li><li>&quot;A low T1D GRS (&lt;0.234, &lt;5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).&quot; (cutoff_t2d)</li></ul>
+<p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
 <p>Status: SCREENED.</p>
 <table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
@@ -1658,7 +2038,7 @@ Liver/lipid	0.0	0.0	0.0	0.0	0.0	5
 <h2>Clinical inputs</h2>
 <table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>24.0</td></tr><tr><td>bmi</td><td>31.0</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>detectable</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>7</td></tr></table>
 <h2>Not confirmed</h2>
-<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
+<ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.</li><li>The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -1695,6 +2075,26 @@ Reported: the person's ancestry is the population the score was built and calibr
 | Evidence grade | PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY |
 
 Source: Sharp et al. 2019, Diabetes Care (PMC6341291). Four repeat-length variants cannot be scored from a genotype file, so they widen the interval.
+
+## Type 1 diabetes genetic risk score, 30 variants (Oram 2016; Patel 2016)
+
+Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim. Reason: VALIDATION_MATCH. ancestry EUR from self_report; verified source text (Patel 2016 abstract): "We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes."
+
+| Item | Value |
+|---|---|
+| Score status | WITHHELD |
+| Reason | NO_WEIGHTS_CURATED |
+
+Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.
+
+Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants). Published T1D-centile cut-offs: above 0.280 (50th centile) indicates T1D, below 0.234 (5th centile) indicates T2D.
+
+- "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)" (auc_t1d_vs_t2d)
+- "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87)." (auc_mody_vs_t1d)
+- "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity)." (cutoff_t1d)
+- "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity)." (cutoff_t2d)
+
+Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
@@ -1746,15 +2146,17 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 - Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.
 - Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.
 - The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.
+- Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.
+- The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.
 - ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.
 
 ## Disclaimer
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 't1d_low_vcf/reproducibility/checksums.sha256': """\
-622d1eeed536cfed2e16f86cd3be00c5ab4574becab8db8896036152e938d49c  report.md
-a2dbad5968614f6239537fb807819fe6c97d50b2a9fac66e7600bf20b60958ec  report.html
-7d6a673334ee49dc6fecedcdb1cc1fc78cb2b6cfe09b9fe0c77b98b20a66f260  result.json
+02550cb543ea177a1be32180482bece96c504a1e004ac445ea09403fdeacc9e8  report.md
+b497d849e5f24d015ef49821e804ba30db08e2db98cca6e8b185f7ce4dc953a0  report.html
+864862ce0a72cfaf5521aaca2d2c5b119ee219fb1a575c24b3d0ecec8ab2928b  result.json
 e9a5300beb6db93090e1ae4cf08709a17683adf375b6c7e447533c6204618f79  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 f2392ac1f134d6be7ecfd339edc7d537a003220bb50621d90ae24210f80415b2  tables/partitioned_scores.tsv
@@ -2016,12 +2418,75 @@ dependencies:
         ]
       }
     },
+    "t1d_oram": {
+      "explanation": "Score withheld (NO_WEIGHTS_CURATED). The weights are in the full text and supplement of papers that are not open access: the abstract is the only text that can be quoted, and it prints no weight and no rsID. The score is not estimated, reconstructed from memory or replaced by another score. To unlock: save the open-access supplementary table as curation/sources/oram2016_weights_excerpt.txt, add one number claim per variant ({rsid, effect_allele, value, token, quote, source}) under weights.variants, register the source with its sha256, and re-run the tests.",
+      "gate": {
+        "reason_code": "VALIDATION_MATCH",
+        "trace": [
+          "ancestry EUR from self_report",
+          "verified source text (Patel 2016 abstract): \\"We then analyzed the T1D-GRS of 242 white European patients with neonatal diabetes (NDM) who had been tested for all known NDM genes.\\""
+        ],
+        "verdict": "REPORT"
+      },
+      "published": {
+        "auc_mody_vs_t1d": 0.87,
+        "auc_t1d_vs_t2d": 0.88,
+        "cutoff_t1d": 0.28,
+        "cutoff_t2d": 0.234,
+        "n_mody": 805,
+        "n_t1d": 1963,
+        "n_variants": 30,
+        "n_wtccc": 3887
+      },
+      "quotes": {
+        "auc_mody_vs_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "auc_t1d_vs_t2d": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "cutoff_t1d": "A T1D GRS >0.280 (>50th centile in those with T1D) is indicative of T1D (50% sensitivity, 95% specificity).",
+        "cutoff_t2d": "A low T1D GRS (<0.234, <5th centile T1D) is indicative of T2D (53% sensitivity, 95% specificity).",
+        "n_mody": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_t1d": "The T1D-GRS was highly discriminative of proven maturity-onset diabetes of young (MODY) (n = 805) and T1D (n = 1,963) (receiver operating characteristic area under the curve 0.87).",
+        "n_variants": "In the WTCCC, the T1D GRS, based on 30 T1D-associated risk variants, was highly discriminative of T1D and T2D (area under the curve [AUC] 0.88 [95% CI 0.87-0.89]; P < 0.0001)",
+        "n_wtccc": "We first tested whether the scores could distinguish clinically defined T1D and T2D from the Wellcome Trust Case Control Consortium (WTCCC) (n = 3,887)."
+      },
+      "score": {
+        "bracket": null,
+        "coverage": null,
+        "hi": null,
+        "known": null,
+        "lo": null,
+        "min_coverage": 0.9,
+        "missing": [],
+        "n_expected": 30,
+        "n_observed": 0,
+        "reason": "NO_WEIGHTS_CURATED",
+        "status": "WITHHELD"
+      },
+      "sources": {
+        "oram_abstract": {
+          "citation": "Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "26577414",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26577414/"
+        },
+        "patel_abstract": {
+          "citation": "Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9.",
+          "licence": "Readers may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered (the ADA licence line printed in the PubMed abstract record).",
+          "pmid": "27207547",
+          "retrieved": "2026-12-06",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27207547/"
+        }
+      },
+      "withheld": []
+    },
     "unconfirmed": [
       "Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.",
       "For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell 'reference' from 'not sequenced'; the number of assumed sites is in input_qc.json.",
       "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
       "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
       "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+      "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+      "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
       "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance."
     ],
     "withheld": []
@@ -2031,6 +2496,7 @@ dependencies:
   "summary": {
     "ancestry": "EUR",
     "monogenic_status": "SCREENED",
+    "oram_score": "WITHHELD",
     "partition_verdict": "REPORT",
     "recommendation": "CONFIRM_MODY_TESTING",
     "synthetic": true,

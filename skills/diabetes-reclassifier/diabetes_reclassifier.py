@@ -34,6 +34,7 @@ import dbr_fixtures  # noqa: E402
 import dbr_gate  # noqa: E402
 import dbr_genotype  # noqa: E402
 import dbr_monogenic  # noqa: E402
+import dbr_oram  # noqa: E402
 import dbr_partition  # noqa: E402
 import dbr_report  # noqa: E402
 import dbr_sources  # noqa: E402
@@ -53,6 +54,8 @@ UNCONFIRMED = [
     "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
     "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
     "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
+    "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted. The 30 weights could not be verified, so that score is withheld; whether the papers validated it in non-European cohorts was not checked.",
+    "The Oram coverage threshold (27 of 30 variants) is a design choice of this skill, not a published rule.",
     "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.",
 ]
 
@@ -107,6 +110,29 @@ def _t1d(verified, ensembl, gnomad, parsed, anc) -> tuple[dict, dict]:
     return out, {"calls": vc, "model": model}
 
 
+def _oram(oram_verified, ensembl, parsed, anc) -> dict:
+    """Module 1: the Oram 2016 30-variant T1D-GRS. With the weights withheld nothing is called or scored; the gate and the published context are still shown."""
+    model = dbr_oram.build_model(oram_verified, ensembl)
+    gate = dbr_gate.oram_verdict(oram_verified, anc)
+    dos: dict = {}
+    if not model.withheld_reason:
+        vc = dbr_genotype.call_panel(parsed, model.panel(), assume_reference_if_absent=parsed.kind == "vcf")
+        dos = _dosages(vc.calls)
+    r = dbr_oram.score(model, dos)
+    score = {"status": r.status, "reason": r.reason, "known": None, "lo": None, "hi": None, "coverage": r.coverage, "n_observed": r.n_observed,
+             "n_expected": r.n_expected, "missing": r.missing, "min_coverage": dbr_oram.MIN_COVERAGE, "bracket": None}
+    if r.status == "SCORED":
+        if gate["verdict"] == "ABSTAIN":
+            score["status"], score["reason"] = "ABSTAIN", gate["reason_code"]
+        else:
+            score.update(known=round(r.known, 6), lo=round(r.lo, 6), hi=round(r.hi, 6), bracket=dbr_oram.cutoff_bracket(model, r.lo, r.hi))
+    explanation = dbr_oram.withheld_explanation(oram_verified, model) if model.withheld_reason else None
+    return {"gate": gate, "score": score, "explanation": explanation, "published": dbr_oram.published(oram_verified),
+            "sources": {k: {f: m[f] for f in ("citation", "pmid", "url", "licence", "retrieved")} for k, m in oram_verified["sources"].items()},
+            "quotes": {k: c["quote"] for k, c in dbr_oram.published_claims(oram_verified).items() if c.get("verified")},
+            "withheld": oram_verified["withheld"]}
+
+
 def _partition(verified, ensembl, parsed, anc) -> tuple[dict, object]:
     model = dbr_partition.build_model(verified, ensembl)
     vc = dbr_genotype.call_panel(parsed, model.panel(), assume_reference_if_absent=parsed.kind == "vcf")
@@ -129,6 +155,7 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
     clinical = clinical or dbr_clinical.Clinical()
     _prepare_output(out)
     verified = dbr_sources.load_verified()
+    oram_verified = dbr_oram.load_verified_oram()
     ensembl, gnomad, clinvar = dbr_fixtures.load_ensembl(), dbr_fixtures.load_gnomad_hla(), dbr_fixtures.load_clinvar()
 
     t1d_model = dbr_t1d.build_model(verified, ensembl, gnomad)
@@ -140,6 +167,7 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
     panel = dbr_ancestry.bundled_panel()
     anc = dbr_ancestry.call_ancestry(dbr_genotype.resolve_panel(parsed, panel), self_reported_ancestry, panel)
 
+    oram = _oram(oram_verified, ensembl, parsed, anc)
     t1d, t1d_ctx = _t1d(verified, ensembl, gnomad, parsed, anc)
     mono_full = dbr_monogenic.screen(parsed, verified, ensembl, clinvar)
     part, part_vc = _partition(verified, ensembl, parsed, anc)
@@ -153,11 +181,11 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
         "assay": dbr_gate.assay_verdict(parsed.kind),
         "ancestry": {"method": anc.method, "superpop": anc.superpop, "posterior": anc.posterior, "confidence": anc.confidence,
                      "aim_coverage": anc.aim_coverage, "notes": list(anc.notes)},
-        "t1d": t1d, "monogenic": mono, "partition": part, "recommendation": rec,
+        "t1d": t1d, "t1d_oram": oram, "monogenic": mono, "partition": part, "recommendation": rec,
         "withheld": verified["withheld"], "unconfirmed": UNCONFIRMED,
         "fixtures": dbr_fixtures.fixture_dates(),
     }
-    summary = {"t1d_verdict": t1d["gate"]["verdict"], "monogenic_status": mono["status"], "partition_verdict": part["gate"]["verdict"],
+    summary = {"t1d_verdict": t1d["gate"]["verdict"], "oram_score": oram["score"]["status"], "monogenic_status": mono["status"], "partition_verdict": part["gate"]["verdict"],
                "recommendation": rec["recommendation"]["id"], "ancestry": anc.superpop, "synthetic": bool(label)}
     envelope = {"skill": SKILL, "version": skill_version(__file__), "summary": summary, "data": data, "disclaimer": DISCLAIMER}
     write_text_lf_atomic(out / "result.json", json.dumps(envelope, indent=2, sort_keys=True, default=str) + "\n")
