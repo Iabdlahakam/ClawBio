@@ -96,8 +96,9 @@ def test_interpretation_is_conditional_and_ranks_three_diagnoses(demo):
 def test_mody_probability_is_never_invented(demo):
     md = text(demo, "gck_mody")
     assert "not computed" in md.lower()
-    assert "could not be verified" in md.lower() and "mody_calculator_search.md" in md
-    assert "no open-access source exists" not in md.lower()
+    assert "prints its beta coefficients but not its intercept" in md and "mody_calculator_search.md" in md
+    assert "no intercept is derived or guessed" in md
+    assert ">25%" in md and ">10%" in md and "solely white Europeans" in md
     assert not re.search(r"MODY probability[^.\n]*\d+(\.\d+)?\s*%", md)
 
 
@@ -134,3 +135,10 @@ def workup_mod(workup):
 def test_every_case_carries_the_mody_probability_line_once(demo):
     for case in ("gck_mody", "hnf1a_mody", "type_1", "type_2", "qatari_ambiguous"):
         assert text(demo, case).lower().count("mody probability: not computed") == 1
+
+
+def test_index_report_carries_the_published_evidence_and_the_not_computable_marker(demo):
+    md = (demo / "report.md").read_text(encoding="utf-8")
+    assert "Shields 2012" in md and "not computable from open sources" in md
+    assert "| Parent diabetic | 1.74 |" in md and "| Parent diabetic | 3.14 |" in md  # Table 1, as printed
+    assert "| 30 | 97 | 86 | 6.7 | 24.4 |" in md                                        # Table 2, T2D vs MODY at 30%

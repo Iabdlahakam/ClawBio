@@ -357,7 +357,7 @@ def run_clinical_demo(out: Path) -> dict:
     index = [[c["entered"]["title"], f"[report]({c['name']}/report.md)"] for c in cases]
     blocks = [("h", 1, "Diabetes clinical workup: demo"), ("banner", dbr_synthetic.SYNTHETIC_LABEL),
               ("p", "Five synthetic clinical cases, each written as a workup: data entered, clinical assessment, gate decision, genetics, interpretation. technical_report.md in each folder holds the module-by-module output."),
-              ("table", ["Case", "Workup"], index), ("h", 2, "Disclaimer"), ("p", DISCLAIMER)]
+              ("table", ["Case", "Workup"], index)] + dbr_workup.evidence_blocks() + [("h", 2, "Disclaimer"), ("p", DISCLAIMER)]
     write_text_lf_atomic(out / "report.md", dbr_report.render_markdown(blocks))
     write_text_lf_atomic(out / "report.html", dbr_report.render_html(blocks))
     envelope = {"skill": SKILL, "version": skill_version(__file__), "summary": {"scenarios": sorted(results)}, "data": {"runs": sorted(results)}, "disclaimer": DISCLAIMER}

@@ -43,7 +43,9 @@ def test_demo_output_matches_snapshot(tmp_path):
 <table><tr><th>Field</th><th>Supplied</th></tr><tr><td>Age at diagnosis</td><td>not supplied (24 years old at presentation)</td></tr><tr><td>BMI</td><td>22</td></tr><tr><td>Family history</td><td>diabetes in a parent and that parent&#x27;s first-degree relatives</td></tr><tr><td>Autoantibodies</td><td>negative</td></tr><tr><td>C-peptide</td><td>detectable (0.7 nmol/L (normal))</td></tr><tr><td>Treatment</td><td>none stated</td></tr><tr><td>HbA1c</td><td>6.3% (45 mmol/mol)</td></tr><tr><td>Genetic data</td><td>provided (VCF, synthetic)</td></tr></table>
 <p>HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.</p>
 <h2>2. Clinical assessment</h2>
-<p>MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Published limitation (Shields et al. 2012): &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <p>Published criteria for considering a monogenic cause, each against the information supplied:</p>
 <table><tr><th>Criterion</th><th>Result</th><th>Source</th></tr><tr><td>Diagnosis before 6 months of age</td><td>not assessable</td><td>&quot;All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Family history in a parent and that parent&#x27;s first-degree relatives</td><td>met</td><td>&quot;A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Islet autoantibodies absent</td><td>met</td><td>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Preserved beta-cell function (detectable C-peptide)</td><td>met</td><td>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Body weight (obesity does not exclude a monogenic cause; shown, never counted against)</td><td>context</td><td>&quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr></table>
 <h2>3. Gate decision</h2>
@@ -86,7 +88,11 @@ HbA1c, treatment and the C-peptide value are recorded for the reader; the rules 
 
 ## 2. Clinical assessment
 
-MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).
+MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).
+
+Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Published limitation (Shields et al. 2012): "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 Published criteria for considering a monogenic cause, each against the information supplied:
 
@@ -431,7 +437,9 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <table><tr><th>Field</th><th>Supplied</th></tr><tr><td>Age at diagnosis</td><td>17 years</td></tr><tr><td>BMI</td><td>23</td></tr><tr><td>Family history</td><td>diabetes in a parent and that parent&#x27;s first-degree relatives</td></tr><tr><td>Autoantibodies</td><td>negative</td></tr><tr><td>C-peptide</td><td>detectable (0.8 nmol/L two years after diagnosis)</td></tr><tr><td>Treatment</td><td>basal-bolus insulin</td></tr><tr><td>HbA1c</td><td>not supplied</td></tr><tr><td>Genetic data</td><td>provided (VCF, synthetic)</td></tr></table>
 <p>HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.</p>
 <h2>2. Clinical assessment</h2>
-<p>MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Published limitation (Shields et al. 2012): &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <p>Published criteria for considering a monogenic cause, each against the information supplied:</p>
 <table><tr><th>Criterion</th><th>Result</th><th>Source</th></tr><tr><td>Diagnosis before 6 months of age</td><td>not met</td><td>&quot;All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Family history in a parent and that parent&#x27;s first-degree relatives</td><td>met</td><td>&quot;A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Islet autoantibodies absent</td><td>met</td><td>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Preserved beta-cell function (detectable C-peptide)</td><td>met</td><td>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Body weight (obesity does not exclude a monogenic cause; shown, never counted against)</td><td>context</td><td>&quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr></table>
 <h2>3. Gate decision</h2>
@@ -474,7 +482,11 @@ HbA1c, treatment and the C-peptide value are recorded for the reader; the rules 
 
 ## 2. Clinical assessment
 
-MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).
+MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).
+
+Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Published limitation (Shields et al. 2012): "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 Published criteria for considering a monogenic cause, each against the information supplied:
 
@@ -827,7 +839,9 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <table><tr><th>Field</th><th>Supplied</th></tr><tr><td>Age at diagnosis</td><td>26 years</td></tr><tr><td>BMI</td><td>29</td></tr><tr><td>Family history</td><td>diabetes in a parent and that parent&#x27;s first-degree relatives</td></tr><tr><td>Autoantibodies</td><td>negative</td></tr><tr><td>C-peptide</td><td>detectable (0.55 nmol/L (low-normal))</td></tr><tr><td>Treatment</td><td>metformin</td></tr><tr><td>HbA1c</td><td>7.4% (57 mmol/mol)</td></tr><tr><td>Genetic data</td><td>provided (VCF, synthetic)</td></tr></table>
 <p>HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.</p>
 <h2>2. Clinical assessment</h2>
-<p>MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Published limitation (Shields et al. 2012): &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <p>Published criteria for considering a monogenic cause, each against the information supplied:</p>
 <table><tr><th>Criterion</th><th>Result</th><th>Source</th></tr><tr><td>Diagnosis before 6 months of age</td><td>not met</td><td>&quot;All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Family history in a parent and that parent&#x27;s first-degree relatives</td><td>met</td><td>&quot;A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Islet autoantibodies absent</td><td>met</td><td>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Preserved beta-cell function (detectable C-peptide)</td><td>met</td><td>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Body weight (obesity does not exclude a monogenic cause; shown, never counted against)</td><td>context</td><td>&quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr></table>
 <h2>3. Gate decision</h2>
@@ -872,7 +886,11 @@ HbA1c, treatment and the C-peptide value are recorded for the reader; the rules 
 
 ## 2. Clinical assessment
 
-MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).
+MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).
+
+Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Published limitation (Shields et al. 2012): "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 Published criteria for considering a monogenic cause, each against the information supplied:
 
@@ -1175,6 +1193,21 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <p class="banner"><strong>SYNTHETIC DEMONSTRATION. The genotype in this run was written by hand for the demo; it is not a real person. It shows the pipeline working, nothing more.</strong></p>
 <p>Five synthetic clinical cases, each written as a workup: data entered, clinical assessment, gate decision, genetics, interpretation. technical_report.md in each folder holds the module-by-module output.</p>
 <table><tr><th>Case</th><th>Workup</th></tr><tr><td>Case 1: 24-year-old woman, mild stable fasting hyperglycaemia</td><td>[report](gck_mody/report.md)</td></tr><tr><td>Case 2: 19-year-old man, diabetes since 17</td><td>[report](hnf1a_mody/report.md)</td></tr><tr><td>Case 3: 14-year-old girl presenting in ketoacidosis</td><td>[report](type_1/report.md)</td></tr><tr><td>Case 4: 52-year-old man with obesity and insulin-resistance features</td><td>[report](type_2/report.md)</td></tr><tr><td>Case 5: 28-year-old Qatari woman, gestational diabetes that persisted</td><td>[report](qatari_ambiguous/report.md)</td></tr></table>
+<h2>Published evidence: Shields 2012 MODY probability model</h2>
+<p>Shields BM, McDonald TJ, Ellard S, Campbell MJ, Hyde C, Hattersley AT. Diabetologia 2012;55:1265-1272. doi:10.1007/s00125-011-2418-8. Open access, CC BY-NC; quoted from an excerpt pinned by hash. MODY probability cannot be computed exactly: the paper prints the beta coefficients but not the intercept, and no intercept is derived or assumed here. The extracted text of the open-access PDF has 0 matches for &#x27;intercept&#x27; and for &#x27;constant&#x27;; Table 1 prints log OR, SE, z, p, OR and 95% CI only. The ESM supplement was not read. The calculator is therefore marked not computable from open sources.</p>
+<h3>Table 1: beta coefficients as published (one unit increase in the variable)</h3>
+<p>Type 2 diabetes vs MODY model (not treated with insulin within 6 months of diagnosis)</p>
+<table><tr><th>Predictor</th><th>Log OR (beta)</th><th>SE</th><th>z</th><th>p</th><th>OR</th></tr><tr><td>Age at diagnosis (years)</td><td>-0.32</td><td>0.03</td><td>-9.27</td><td>&lt;0.0001</td><td>0.73</td></tr><tr><td>BMI (kg/m2)</td><td>-0.23</td><td>0.03</td><td>-7.29</td><td>&lt;0.0001</td><td>0.79</td></tr><tr><td>HbA1c (%)</td><td>-0.63</td><td>0.13</td><td>-4.89</td><td>&lt;0.0001</td><td>0.53</td></tr><tr><td>Parent diabetic</td><td>1.74</td><td>0.42</td><td>4.21</td><td>&lt;0.0001</td><td>5.74</td></tr><tr><td>Age (years)</td><td>-0.04</td><td>0.01</td><td>-2.64</td><td>0.008</td><td>0.97</td></tr><tr><td>Insulin or OHA treated</td><td>-1</td><td>0.44</td><td>-2.26</td><td>0.024</td><td>0.37</td></tr><tr><td>Sex (male=1, female=2)</td><td>0.69</td><td>0.34</td><td>2.05</td><td>0.04</td><td>2</td></tr></table>
+<p>Type 1 diabetes vs MODY model (treated with insulin within 6 months of diagnosis)</p>
+<table><tr><th>Predictor</th><th>Log OR (beta)</th><th>SE</th><th>z</th><th>p</th><th>OR</th></tr><tr><td>Parent diabetic</td><td>3.14</td><td>0.34</td><td>9.12</td><td>&lt;0.0001</td><td>23.11</td></tr><tr><td>Age (years)</td><td>-0.08</td><td>0.01</td><td>-6.86</td><td>&lt;0.0001</td><td>0.92</td></tr><tr><td>HbA1c (%)</td><td>-0.66</td><td>0.1</td><td>-6.31</td><td>&lt;0.0001</td><td>0.52</td></tr><tr><td>Age at diagnosis (years)</td><td>0.1</td><td>0.02</td><td>4.25</td><td>&lt;0.0001</td><td>1.11</td></tr><tr><td>Sex (male=1, female=2)</td><td>1.31</td><td>0.35</td><td>3.71</td><td>0.0002</td><td>3.72</td></tr></table>
+<h3>Table 2: performance at each probability cut-off, as published</h3>
+<p>Type 2 diabetes vs MODY model (not treated with insulin within 6 months of diagnosis)</p>
+<table><tr><th>Cut-off (%)</th><th>Sensitivity (%)</th><th>Specificity (%)</th><th>LR+</th><th>PPV (%)</th></tr><tr><td>10</td><td>99</td><td>73</td><td>3.7</td><td>15.1</td></tr><tr><td>20</td><td>97</td><td>82</td><td>5.5</td><td>21</td></tr><tr><td>30</td><td>97</td><td>86</td><td>6.7</td><td>24.4</td></tr><tr><td>40</td><td>96</td><td>91</td><td>10.2</td><td>32.9</td></tr><tr><td>50</td><td>94</td><td>92</td><td>11.6</td><td>35.8</td></tr><tr><td>60</td><td>92</td><td>95</td><td>17.3</td><td>45.5</td></tr><tr><td>70</td><td>90</td><td>97</td><td>28.6</td><td>58</td></tr><tr><td>80</td><td>86</td><td>98</td><td>34.4</td><td>62.4</td></tr><tr><td>90</td><td>80</td><td>99</td><td>63.9</td><td>75.5</td></tr></table>
+<p>Type 1 diabetes vs MODY model (treated with insulin within 6 months of diagnosis)</p>
+<table><tr><th>Cut-off (%)</th><th>Sensitivity (%)</th><th>Specificity (%)</th><th>LR+</th><th>PPV (%)</th></tr><tr><td>10</td><td>96</td><td>65</td><td>2.8</td><td>1.9</td></tr><tr><td>20</td><td>94</td><td>76</td><td>3.8</td><td>2.6</td></tr><tr><td>30</td><td>91</td><td>85</td><td>5.9</td><td>4</td></tr><tr><td>40</td><td>87</td><td>88</td><td>7.3</td><td>4.9</td></tr><tr><td>50</td><td>83</td><td>91</td><td>9.6</td><td>6.4</td></tr><tr><td>60</td><td>80</td><td>93</td><td>11.1</td><td>7.2</td></tr><tr><td>70</td><td>73</td><td>94</td><td>12.7</td><td>8.2</td></tr><tr><td>80</td><td>66</td><td>97</td><td>20.4</td><td>12.6</td></tr><tr><td>90</td><td>50</td><td>99.6</td><td>138.2</td><td>49.4</td></tr></table>
+<p>PPV basis as printed: Positive predictive value (PPV; post-test probability) for MODY0(sensitivity×prevalence)/[(sensitivity×prevalence)+([1–specificity]×[1−prevalence])], assuming prevalences for MODY of 4.6% for the T2D vs MODY and 0.7% for T1D vs MODY models, respectively</p>
+<p>Recommended testing thresholds, quoted: &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Stated limitation, quoted: &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -1192,6 +1225,70 @@ Five synthetic clinical cases, each written as a workup: data entered, clinical 
 | Case 3: 14-year-old girl presenting in ketoacidosis | [report](type_1/report.md) |
 | Case 4: 52-year-old man with obesity and insulin-resistance features | [report](type_2/report.md) |
 | Case 5: 28-year-old Qatari woman, gestational diabetes that persisted | [report](qatari_ambiguous/report.md) |
+
+## Published evidence: Shields 2012 MODY probability model
+
+Shields BM, McDonald TJ, Ellard S, Campbell MJ, Hyde C, Hattersley AT. Diabetologia 2012;55:1265-1272. doi:10.1007/s00125-011-2418-8. Open access, CC BY-NC; quoted from an excerpt pinned by hash. MODY probability cannot be computed exactly: the paper prints the beta coefficients but not the intercept, and no intercept is derived or assumed here. The extracted text of the open-access PDF has 0 matches for 'intercept' and for 'constant'; Table 1 prints log OR, SE, z, p, OR and 95% CI only. The ESM supplement was not read. The calculator is therefore marked not computable from open sources.
+
+### Table 1: beta coefficients as published (one unit increase in the variable)
+
+Type 2 diabetes vs MODY model (not treated with insulin within 6 months of diagnosis)
+
+| Predictor | Log OR (beta) | SE | z | p | OR |
+|---|---|---|---|---|---|
+| Age at diagnosis (years) | -0.32 | 0.03 | -9.27 | <0.0001 | 0.73 |
+| BMI (kg/m2) | -0.23 | 0.03 | -7.29 | <0.0001 | 0.79 |
+| HbA1c (%) | -0.63 | 0.13 | -4.89 | <0.0001 | 0.53 |
+| Parent diabetic | 1.74 | 0.42 | 4.21 | <0.0001 | 5.74 |
+| Age (years) | -0.04 | 0.01 | -2.64 | 0.008 | 0.97 |
+| Insulin or OHA treated | -1 | 0.44 | -2.26 | 0.024 | 0.37 |
+| Sex (male=1, female=2) | 0.69 | 0.34 | 2.05 | 0.04 | 2 |
+
+Type 1 diabetes vs MODY model (treated with insulin within 6 months of diagnosis)
+
+| Predictor | Log OR (beta) | SE | z | p | OR |
+|---|---|---|---|---|---|
+| Parent diabetic | 3.14 | 0.34 | 9.12 | <0.0001 | 23.11 |
+| Age (years) | -0.08 | 0.01 | -6.86 | <0.0001 | 0.92 |
+| HbA1c (%) | -0.66 | 0.1 | -6.31 | <0.0001 | 0.52 |
+| Age at diagnosis (years) | 0.1 | 0.02 | 4.25 | <0.0001 | 1.11 |
+| Sex (male=1, female=2) | 1.31 | 0.35 | 3.71 | 0.0002 | 3.72 |
+
+### Table 2: performance at each probability cut-off, as published
+
+Type 2 diabetes vs MODY model (not treated with insulin within 6 months of diagnosis)
+
+| Cut-off (%) | Sensitivity (%) | Specificity (%) | LR+ | PPV (%) |
+|---|---|---|---|---|
+| 10 | 99 | 73 | 3.7 | 15.1 |
+| 20 | 97 | 82 | 5.5 | 21 |
+| 30 | 97 | 86 | 6.7 | 24.4 |
+| 40 | 96 | 91 | 10.2 | 32.9 |
+| 50 | 94 | 92 | 11.6 | 35.8 |
+| 60 | 92 | 95 | 17.3 | 45.5 |
+| 70 | 90 | 97 | 28.6 | 58 |
+| 80 | 86 | 98 | 34.4 | 62.4 |
+| 90 | 80 | 99 | 63.9 | 75.5 |
+
+Type 1 diabetes vs MODY model (treated with insulin within 6 months of diagnosis)
+
+| Cut-off (%) | Sensitivity (%) | Specificity (%) | LR+ | PPV (%) |
+|---|---|---|---|---|
+| 10 | 96 | 65 | 2.8 | 1.9 |
+| 20 | 94 | 76 | 3.8 | 2.6 |
+| 30 | 91 | 85 | 5.9 | 4 |
+| 40 | 87 | 88 | 7.3 | 4.9 |
+| 50 | 83 | 91 | 9.6 | 6.4 |
+| 60 | 80 | 93 | 11.1 | 7.2 |
+| 70 | 73 | 94 | 12.7 | 8.2 |
+| 80 | 66 | 97 | 20.4 | 12.6 |
+| 90 | 50 | 99.6 | 138.2 | 49.4 |
+
+PPV basis as printed: Positive predictive value (PPV; post-test probability) for MODY0(sensitivity×prevalence)/[(sensitivity×prevalence)+([1–specificity]×[1−prevalence])], assuming prevalences for MODY of 4.6% for the T2D vs MODY and 0.7% for T1D vs MODY models, respectively
+
+Recommended testing thresholds, quoted: "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Stated limitation, quoted: "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 ## Disclaimer
 
@@ -1257,7 +1354,9 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <table><tr><th>Field</th><th>Supplied</th></tr><tr><td>Age at diagnosis</td><td>14 years</td></tr><tr><td>BMI</td><td>19</td></tr><tr><td>Family history</td><td>none reported</td></tr><tr><td>Autoantibodies</td><td>positive</td></tr><tr><td>C-peptide</td><td>undetectable (undetectable)</td></tr><tr><td>Treatment</td><td>not supplied</td></tr><tr><td>HbA1c</td><td>not supplied</td></tr><tr><td>Genetic data</td><td>provided (VCF, synthetic)</td></tr></table>
 <p>HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.</p>
 <h2>2. Clinical assessment</h2>
-<p>MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Published limitation (Shields et al. 2012): &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <p>Published criteria for considering a monogenic cause, each against the information supplied:</p>
 <table><tr><th>Criterion</th><th>Result</th><th>Source</th></tr><tr><td>Diagnosis before 6 months of age</td><td>not met</td><td>&quot;All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Family history in a parent and that parent&#x27;s first-degree relatives</td><td>not met</td><td>&quot;A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Islet autoantibodies absent</td><td>not met</td><td>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Preserved beta-cell function (detectable C-peptide)</td><td>not met</td><td>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Body weight (obesity does not exclude a monogenic cause; shown, never counted against)</td><td>context</td><td>&quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr></table>
 <h2>3. Gate decision</h2>
@@ -1297,7 +1396,11 @@ HbA1c, treatment and the C-peptide value are recorded for the reader; the rules 
 
 ## 2. Clinical assessment
 
-MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).
+MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).
+
+Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Published limitation (Shields et al. 2012): "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 Published criteria for considering a monogenic cause, each against the information supplied:
 
@@ -1636,7 +1739,9 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <table><tr><th>Field</th><th>Supplied</th></tr><tr><td>Age at diagnosis</td><td>52 years</td></tr><tr><td>BMI</td><td>34</td></tr><tr><td>Family history</td><td>not supplied</td></tr><tr><td>Autoantibodies</td><td>negative</td></tr><tr><td>C-peptide</td><td>detectable (1.6 nmol/L (elevated))</td></tr><tr><td>Treatment</td><td>not supplied</td></tr><tr><td>HbA1c</td><td>8.2% (66 mmol/mol) at diagnosis</td></tr><tr><td>Genetic data</td><td>provided (VCF, synthetic)</td></tr></table>
 <p>HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.</p>
 <h2>2. Clinical assessment</h2>
-<p>MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).</p>
+<p>Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): &quot;In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of &gt;25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of &gt;10% could be considered appropriate&quot;</p>
+<p>Published limitation (Shields et al. 2012): &quot;The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably&quot;</p>
 <p>Published criteria for considering a monogenic cause, each against the information supplied:</p>
 <table><tr><th>Criterion</th><th>Result</th><th>Source</th></tr><tr><td>Diagnosis before 6 months of age</td><td>not met</td><td>&quot;All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Family history in a parent and that parent&#x27;s first-degree relatives</td><td>not assessable</td><td>&quot;A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Islet autoantibodies absent</td><td>met</td><td>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Preserved beta-cell function (detectable C-peptide)</td><td>met</td><td>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr><tr><td>Body weight (obesity does not exclude a monogenic cause; shown, never counted against)</td><td>context</td><td>&quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</td></tr></table>
 <h2>3. Gate decision</h2>
@@ -1676,7 +1781,11 @@ HbA1c, treatment and the C-peptide value are recorded for the reader; the rules 
 
 ## 2. Clinical assessment
 
-MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).
+MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence (search record: clinical_cases/mody_calculator_search.md).
+
+Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): "In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate"
+
+Published limitation (Shields et al. 2012): "The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably"
 
 Published criteria for considering a monogenic cause, each against the information supplied:
 

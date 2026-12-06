@@ -10,14 +10,16 @@ Public surface: build_workup_blocks, criteria_rows, genetic_branch_blocks, diffe
 from __future__ import annotations
 
 import dbr_clinical
+import dbr_shields
 import dbr_sources
 from clawbio.common.report import DISCLAIMER
 
 ISPAD = "ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426)"
 MDEP = "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
 PANEL_GENES = "GCK, HNF1A and HNF4A"
-MODY_PROBABILITY_LINE = ("MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: "
-                         "two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).")
+MODY_PROBABILITY_LINE = ("MODY probability: not computed. The published model (Shields et al. 2012) prints its beta coefficients but not its intercept, so the probability "
+                         "cannot be computed exactly from open sources; no intercept is derived or guessed. Its coefficients and cut-offs are in the index report at the top of this demo output, as published evidence "
+                         "(search record: clinical_cases/mody_calculator_search.md).")
 FAMILY = {"parent_and_relatives": "diabetes in a parent and that parent's first-degree relatives", "none": "none reported", "unknown": "not supplied"}
 AB = {"positive": "positive", "negative": "negative", "unknown": "not supplied"}
 CP = {"detectable": "detectable", "undetectable": "undetectable", "unknown": "not supplied"}
@@ -62,10 +64,49 @@ def _entered(case: dict, c: dbr_clinical.Clinical, genetic: str) -> list:
             ("p", "HbA1c, treatment and the C-peptide value are recorded for the reader; the rules use only the categories above.")]
 
 
+def _shields_lines() -> list:
+    v = dbr_shields.load_verified()
+    th, lim = dbr_shields.thresholds(v), dbr_shields.limitation(v)
+    out = []
+    if th:
+        out.append(("p", f"Published testing thresholds (Shields et al. 2012, quoted; not applied here because no probability is computed): \"{th['quote']}\""))
+    if lim:
+        out.append(("p", f"Published limitation (Shields et al. 2012): \"{lim['quote']}\""))
+    return out
+
+
+def evidence_blocks() -> list:
+    """The published Shields 2012 model as evidence: Table 1 coefficients, Table 2 cut-off performance, thresholds, limitation."""
+    v = dbr_shields.load_verified()
+    t1, t2, st = dbr_shields.table1(v), dbr_shields.table2(v), dbr_shields.status(v)
+    names = {"t2d_vs_mody": "Type 2 diabetes vs MODY model (not treated with insulin within 6 months of diagnosis)",
+             "t1d_vs_mody": "Type 1 diabetes vs MODY model (treated with insulin within 6 months of diagnosis)"}
+    b: list = [("h", 2, "Published evidence: Shields 2012 MODY probability model"),
+               ("p", f"{v['citation']}. Open access, CC BY-NC; quoted from an excerpt pinned by hash. {st['statement']} The calculator is therefore marked not computable from open sources."),
+               ("h", 3, "Table 1: beta coefficients as published (one unit increase in the variable)")]
+    for m, rows in t1.items():
+        b.append(("p", names[m]))
+        b.append(("table", ["Predictor", "Log OR (beta)", "SE", "z", "p", "OR"], [[r["label"], f"{r['beta']:g}", f"{r['se']:g}", f"{r['z']:g}", r["p"], f"{r['or']:g}"] for r in rows]))
+    b.append(("h", 3, "Table 2: performance at each probability cut-off, as published"))
+    for m in ("t2d_vs_mody", "t1d_vs_mody"):
+        if t2[m]:
+            b.append(("p", names[m]))
+            b.append(("table", ["Cut-off (%)", "Sensitivity (%)", "Specificity (%)", "LR+", "PPV (%)"],
+                      [[str(c), f"{x['sensitivity']:g}", f"{x['specificity']:g}", f"{x['lr_plus']:g}", f"{x['ppv']:g}"] for c, x in t2[m].items()]))
+    b.append(("p", "PPV basis as printed: " + v["table2"]["ppv_basis"]["quote"]))
+    th, lim = dbr_shields.thresholds(v), dbr_shields.limitation(v)
+    if th:
+        b.append(("p", f"Recommended testing thresholds, quoted: \"{th['quote']}\""))
+    if lim:
+        b.append(("p", f"Stated limitation, quoted: \"{lim['quote']}\""))
+    return b
+
+
 def _assessment(c: dbr_clinical.Clinical, verified: dict) -> list:
     rows = criteria_rows(c, verified)
     return [("h", 2, "2. Clinical assessment"),
             ("p", MODY_PROBABILITY_LINE),
+            *_shields_lines(),
             ("p", "Published criteria for considering a monogenic cause, each against the information supplied:"),
             ("table", ["Criterion", "Result", "Source"], rows)]
 
