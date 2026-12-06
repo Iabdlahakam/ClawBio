@@ -1,0 +1,10 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/
+# CC BY-NC 4.0
+# https://creativecommons.org/licenses/by-nc/4.0/
+# 2026-12-06
+
+A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D
+Testing for GCK‐MODY, which is the commonest cause of persistent, incidental hyperglycemia in the pediatric population, is recommended for mild stable fasting hyperglycemia that does not progress
+Diabetes presenting before 6 months of age (as T1D is extremely rare in this age group), or consider NDM if the diagnosis is between 6 and 12 months and there is no evidence of autoimmunity or if the person with diabetes has other features such as congenital defects, or an unusual family history.
+Absence of islet autoantibodies, especially if checked at diagnosis.
+Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis).

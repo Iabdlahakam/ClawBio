@@ -1,0 +1,50 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC9672458/
+# CC BY-NC-ND 4.0
+# https://creativecommons.org/licenses/by-nc-nd/4.0/
+# 2026-12-06
+
+GCK (NM_033507)
+Q19H | 44193054/NA | 369/1/0 (0.1%) | 0% | 0% | VUS
+Variants identified in 370 Emirati women with GDM.
+Variants were classified as being either pathogenic, likely pathogenic, variants of uncertain significance (VUS), likely benign or benign, as per American College of Medical Genetics and Genomics (ACMG) and the Association for Molecular Pathology (AMP) guidelines
+R64H | 44192920/rs746444094 | 369/1/0a (0.1%) | 0.001% | 0% | Pathogenic
+T207 M | 44189421/NA | 368/2/0 (0.3%) | 0.0004% | 0% | Pathogenic
+H318P | 44186131/NA | 369/1/0 (0.1%) | 0% | 0.3% | VUS
+HNF1A (NM_000545)
+I27L | 121416650/rs1169288 | 101/185/64 (48%) | 36% | 43% | Benign
+G52A | 121416726/rs142318174 | 369/1/0 (0.1%) | 0.02% | 0% | VUS
+A98V | 121416864/rs1800574 | 335/33/2 (5%) | 3% | 4% | Benign
+A239V | 121431969/rs587778397 | 368/2/0 (0.3%) | 0.02% | 0.1% | VUS
+L254R | 121432014/NA | 369/1/0 (0.1%) | 0% | 0% | Pathogenic
+P291A | 121432124/rs151256267 | 369/1/0 (0.1%) | 0.0004% | 0.1% | VUS
+S328 N | 121434092/NA | 369/1/0 (0.1%) | 0% | 0% | VUS
+L389V | 121434401/rs115080759 | 367/3/0 (0.4%) | 0.04% | 0% | VUS
+S487 N | 121435427/rs2464196 | 92/173/105 (52%) | 33% | 42% | Benign
+S574G | 121437382/rs1169305 | 369/1/0 (0.1%) | 0.3% | 0.5% | Benign
+HNF4A (NM_175914)
+T117I | 43042364/rs1800961 | 362/8/0 (1%) | 3% | 0.9% | Benign
+V147I | 43043159/rs142204928 | 367/3/0 (0.4%) | 0.2% | 0.3% | VUS
+I441V | 43058267/rs147638455 | 362/8/0 (1%) | 0.03% | 2% | Benign
+HNF1B (NM_000458)
+V25L | 36104803/rs139107479 | 364/5/1b (1%) | 0.002% | 0% | Benign
+S75F | 36104652/NA | 369/1/0 (0.1%) | 0.0004% | 0% | VUS
+S342F | 36091606/rs780035561 | 363/7/0 (1%) | 0.003% | 0% | VUS
+R435H | 36047353/rs200421746 | 369/1/0a (0.1%) | 0.005% | 0% | VUS
+F443L | 36047328/rs8068014 | 366/4/0 (0.5%) | 0.7% | 0% | Benign
+INS (NM_000207.2)
+R55H | 2182038/NA | 369/1/0b (0.1%) | 0.0008% | 0% | Pathogenic
+ABCC8 (NM_001287174)
+R285Q | 17482192/rs199616008 | 369/1/0 (0.1%) | 0.01% | 0% | VUS
+A355T | 17474779/rs145136257 | 369/1/0 (0.1%) | 0.05% | 0% | VUS
+E612D | 17450199/rs764753690 | 369/1/0 (0.1%) | 0.0008% | 0% | Pathogenic
+A958V | 17428948/rs772574110 | 369/1/0 (0.1%) | 0.0004% | 0% | VUS
+A1370S | 17418477/rs757110 | 32/143/195 (72%) | 64% | 73% | Benign
+V1573I | 17414570/rs8192690 | 303/65/2 (9%) | 5% | 8.8% | Benign
+KCNJ11 (NM_000525)
+K23E | 17409572/rs5219 | 28/145/197 (73%) | 65% | 73% | Benign
+L270V | 17408831/rs1800467 | 343/27/0 (4%) | 4% | 4% | Benign
+V337I | 17408630/rs5215 | 29/146/195 (72%) | 65% | 73% | Benign
+R365H | 17408545/rs750689750 | 369/1/0 (0.1%) | 0.003% | 0% | Pathogenic
+S385C | 17408485/rs41282930 | 344/25/1 (3.6%) | 0.5% | 3% | Benign
+Inclusion criteria were; diagnosis with diabetes for the first time during pregnancy and before the age of 45.
+Women were excluded if either glutamic acid decarboxylase (GAD) or islet antigen 2 (IA2) autoantibodies were detected.

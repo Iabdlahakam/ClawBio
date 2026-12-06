@@ -1,0 +1,9 @@
+# https://www.ncbi.nlm.nih.gov/clinvar/variation/211076/
+# CC0 1.0 (ClinGen assertion); ClinVar data use terms
+# https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/
+# 2026-12-06
+
+dbSNP: rs104894005
+NM_000162.5(GCK):c.835G>C (p.Glu279Gln)
+monogenic diabetes
+Benign

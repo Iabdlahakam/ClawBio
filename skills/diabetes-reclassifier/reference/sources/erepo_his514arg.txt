@@ -1,0 +1,10 @@
+# https://erepo.clinicalgenome.org/evrepo/ui/interpretation/16f80b95-4ea3-4440-a3dc-453c6802904d
+# CC0 1.0 (ClinGen curated data)
+# https://www.clinicalgenome.org/docs/terms-of-use/
+# 2026-12-06
+
+NM_000545.8(HNF1A):c.1541A>G (p.His514Arg)
+monogenic diabetes
+Benign
+ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 2.1.0, approved 08/11/2023): BA1, BP5, PP3.
+However, this variant has a Grpmax Filtering allele frequency in gnomAD 2.1.1 of 0.0001150, which is greater than the MDEP threshold for BA1 (0.0001) (BA1).

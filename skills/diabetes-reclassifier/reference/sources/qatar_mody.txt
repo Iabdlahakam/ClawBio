@@ -1,0 +1,61 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC9820507/
+# CC BY 4.0
+# https://creativecommons.org/licenses/by/4.0/
+# 2026-12-06
+
+HNF4A | 1 | rs1555817727 | C/T | p.Arg312cys | 1 | 0.000035 | 100 | T2DM | 30 | DM | P | LP | D | P.D
+This study was based on WGS and phenotypic data of 14,364 participants from the population-based QBB cohort
+reported as disease-causing (DM) or likely disease-causing (DM?) mutations for MODY in the human gene mutation database (HGMD)
+QCI classification criteria are based on the 2015/2016 ACMG/AMP Guidelines.
+GCK | 2 | rs1375656631 | C/T | p.Ala259Thr | 3 | 0.000104 | 66.6 | N.D (1)T2DM (2) | 24.4 | DM | P | P | D | Benign
+GCK | 2 | rs104894005 | C/G | p.Glu279Gln | 1 | 0.000035 | 0 | N.D | 22.2 | DM | LP | P | T | Benign
+HNF1A | 3 | rs137853238 | G/A | p.Arg272his | 1 | 0.000035 | 100 | T2DM | 31 | DM | P | P | D | P.D
+HNF1A | 3 | rs587778397 | C/T | p.Arg177Trp | 5 | 0.000174 | 20 | N.D (4)T2DM (1) | 25.7 | DM | LP | VUS | T | P.D
+HNF1A | 3 | rs371717826 | C/G | p.Pro379arg | 3 | 0.000104 | 0 | N.D (3) | 26.7 | DM | P | N/A | D | P.D
+HNF1A | 3 | rs754729248 | C/G | p.Pro379Ala | 1 | 0.000035 | 0 | N.D (1) | 25 | DM | VUS | P | D | P.D
+KLF11 | 7 | rs121912645 | G/T | p.Ala347Ser | 1 | 0.000035 | 0 | N.D (1) | < 10 | DM | P | P | T | Benign
+BLK | 11 | rs766934515 | T/G | p.Val113Gly | 5 | 0.000174 | 0 | N.D (5) | 29.9 | DM? | LP | N/A | D | P.D
+ABCC8 | 12 | rs761862121 | T/G | p.Lys889Thr | 3 | 0.000104 | 0 | N.D (3) | 27.5 | DM | P | VUS | D | P.D
+HNF4A | 1 | rs769007443 | G/A | p.Gly64Arg | 1 | 0.000035 | 0 | N.D | 25.9 | DM | VUS | N/A | D | P.D
+HNF4A | 1 | rs371124358 | G/A | p.Arg310Gln | 1 | 0.000035 | 100 | T2DM | 23.5 | DM | VUS | VUS | T | Benign
+HNF4A | 1 | rs377151067 | G/A | p.V404I | 1 | 0.000035 | 100 | T2DM | 22.8 | DM | VUS | N/A | T | Benign
+GCK | 2 | rs193922285 | C/A | p.Met462Ile | 5 | 0.000174 | 40 | N.D (3)T2DM (2) | 22.9 | DM | VUS | VUS | T | Benign
+HNF1A | 3 | rs201095611 | G/A | p.Ala161Thr | 6 | 0.000209 | 16.67 | N.D (5)T1DM (1) | 27.3 | DM | VUS | VUS | D | P.D
+HNF1A | 3 | rs867576513 | T/C | p.Met283Thr | 6 | 0.000209 | 33.3 | N.D (4)T2DM (2) | 25.6 | DM | VUS | N/A | D | P.D
+HNF1A | 3 | rs368683806 | G/A | p.Gly415Arg | 1 | 0.000035 | 0 | N.D | 31 | DM | VUS | VUS | D | P.D
+HNF1A | 3 | rs577078110 | C/A | p.His505Asn | 2 | 0.000070 | 0 | N.D (2) | 26.3 | DM | VUS | N/A | D | P.D
+HNF1A | 3 | rs202039659 | A/G | p.His514Arg | 11 | 0.000383 | 27.2 | N.D (8)T2DM (3) | 24.8 | DM | VUS | VUS | D | P.D
+PDX1 | 4 | rs753249965 | G/A | p.Gly55Asp | 3 | 0.000104 | 0 | N.D (3) | 23.7 | DM | VUS | N/A | D | Benign
+HNF1B | 5 | rs113042313 | C/T | p.Gly370Ser | 1 | 0.000035 | 0 | N.D | 21 | DM | VUS | N/A | T | Benign
+BLK | 11 | rs368427116 | C/T | p.Thr270Met | 5 | 0.000174 | 0 | N.D (5) | 25.4 | DM | VUS | N/A | T | P.D
+HNF4A | 1 | 20:44418486 | - | T/C | p.Met237Thr | 1 | 0.000035 | 26.2 | - | D | P.D
+all potentially novel mutations were detected in patients classified as T2DM based on phenotype data.
+Next, we investigated potentially novel MODY-causing mutations based on complete disease penetrance (100%) and a CADD Phred score >20.
+HNF4A | 1 | 20:44424203 | rs776656815 | C/G | p.Leu360Val | 1 | 0.000035 | 22.8 | 0.0000239 | D | Benign
+GCK | 2 | 7:44145572 | - | A/T | p.Met393Lys | 1 | 0.000035 | 26.2 | - | D | Benign
+HNF1A | 3 | 12:120993541 | - | G/A | p.Gly183Glu | 1 | 0.000035 | 26.1 | - | D | P.D
+HNF1A | 3 | 12:120979082 | - | A/T | p.Glu105Val | 2 | 0.000070 | 25.2 | - | D | Benign
+HNF1A | 3 | 12:120999538 | - | C/T | p.Ser591Phe | 1 | 0.000035 | 24.1 | - | D | P.D
+PDX1 | 4 | 13:27924690 | rs1357043267 | G/C | p.Glu281Gln | 3 | 0.000104 | 23.1 | 0.000119 | D | Benign
+HNF1B | 5 | 17:37744622 | - | G/A | p.Thr88Ile | 1 | 0.000035 | 25.4 | - | D | Benign
+HNF1B | 5 | 17:37731607 | rs755951130 | T/C | p.Asn345Asp | 1 | 0.000035 | 22.6 | 0.0000081 | T | Benign
+NEUROD1 | 6 | 2:181678436 | - | G/A | p.Thr142Ile | 1 | 0.000035 | 28.2 | - | D | P.D
+KLF11 | 7 | 2:10046337 | - | A/G | p.Asp77Gly | 1 | 0.000035 | 27.9 | - | D | P.D
+KLF11 | 7 | 2:10048367 | - | C/T | p.Pro344Ser | 1 | 0.000035 | 23.2 | - | D | P.D
+KLF11 | 7 | 2:10046240 | - | A/T | p.Met45Leu | 1 | 0.000035 | 20.1 | - | T | Benign
+CEL | 8 | 9:133070564 | rs766487195 | G/A | p.Gly467Arg | 1 | 0.000035 | 26.1 | 0.0000080 | D | P.D
+CEL | 8 | 9:133064413 | rs748643667 | G/A | p.Val29Met | 1 | 0.000035 | 25.3 | 0.0000040 | D | P.D
+CEL | 8 | 9:133066888 | rs773198000 | C/G | p.Ser243Arg | 1 | 0.000035 | 22.9 | 0.0000242 | D | P.D
+CEL | 8 | 9:133069087 | - | A/G | p.Thr375Ala | 1 | 0.000035 | 22.3 | - | D | Benign
+BLK | 11 | 8:11554800 | rs775313404 | A/G | p.Tyr177Cys | 1 | 0.000035 | 29.4 | 0.0000119 | D | P.D
+ABCC8 | 12 | 11:17404576 | rs769818698 | C/T | p.Val1165Met | 2 | 0.000070 | 23.1 | 0.0000955 | D | Benign
+ABCC8 | 12 | 11:17427908 | - | C/T | p.Gly692Glu | 1 | 0.000035 | 22.7 | - | T | Benign
+KCNJ11 | 13 | 11:17387440 | - | G/T | p.Gln131Lys | 1 | 0.000035 | 24.2 | - | T | P.D
+KCNJ11 | 13 | 11:17387761 | rs867211548 | C/T | p.Val24Ile | 1 | 0.000035 | 20.7 | - | T | Benign
+APPL1 | 14 | 3:57269587 | - | A/T | p.Asn677Ile | 1 | 0.000035 | 21.4 | - | T | Benign
+RFX6 | - | 6:116922098 | rs1485759457 | G/A | p.Val462Met | 1 | 0.000035 | 26.1 | - | D | P.D
+RFX6 | - | 6:116927531 | rs762356403 | C/T | p.Ser797Leu | 1 | 0.000035 | 22.9 | 0.0000081 | D | Benign
+RFX6 | - | 6:116924786 | - | A/C | p.Asn558Thr | 1 | 0.000035 | 22.4 | - | T | Benign
+NKX6-1 | - | 4:84498074 | - | G/A | p.Ser52Phe | 2 | 0.000070 | 24.2 | - | D | Benign
+NKX6-1 | - | 4:84498145 | rs369821275 | C/G | p.Met28Ile | 2 | 0.000070 | 23.5 | 0.0000525 | D | Benign
+being diabetic with normal BMI and the age of onset before <25

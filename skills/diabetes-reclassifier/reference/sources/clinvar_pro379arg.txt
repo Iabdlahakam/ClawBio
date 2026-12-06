@@ -1,0 +1,9 @@
+# https://www.ncbi.nlm.nih.gov/clinvar/variation/1675516/?new_evidence=true
+# CC0 1.0 (ClinGen assertion); ClinVar data use terms
+# https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/
+# 2026-12-06
+
+dbSNP: rs371717826
+NM_000545.8(HNF1A):c.1136C>G (p.Pro379Arg)
+monogenic diabetes
+Pathogenic

@@ -1,0 +1,10 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC10584889/
+# CC BY 4.0
+# https://creativecommons.org/licenses/by/4.0/
+# 2026-12-06
+
+Type 2 diabetes | PGS000014 | LDpred | 5,786,938 | 1.41 (1.32–1.49) | 0.7054 (0.6854-0.7255) | PRS-CS | 1,068,166 | 1.83 (1.74–1.92) | 0.7384 (0.7194–0.7574)
+a cohort of indigenous Arabs from Saudi Arabia consisting of 5399 patients and 1017 population reference participants
+The best-performing score was then tested in a validation set (N = 2699)
+European-derived polygenic scores
+In the training set (N = 2700), we identified the best performing score

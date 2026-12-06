@@ -1,0 +1,10 @@
+# https://link.springer.com/article/10.1186/s12920-024-01855-1
+# CC BY 4.0
+# https://creativecommons.org/licenses/by/4.0/
+# 2026-12-06
+
+The scoring files derived from European ancestry (PGS000036) and multi- ancestry (PGS000804) GWAS were downloaded from the PGS catalog
+Using whole genome sequencing of 11,436 participants (2765 T2D cases and 8671 controls) from the population-based Qatar Biobank (QBB)
+when applied to our cohort showed lower predictive performance (AUC=0.57) compared to its application on European Cohorts (AUC=0.66)
+the PGS were computed by calculating the sum of risk alleles associated with a trait, weighted by the risk allele effect size from polygenic risk score panels
+multi-ancestry PGS when applied to European cohort showed similar predictive performance (AUC=0.66) [38], compared to QBB cohort (AUC=0.66).

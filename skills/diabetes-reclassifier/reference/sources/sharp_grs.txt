@@ -1,0 +1,8 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC6341291/
+# ADA educational noncommercial use with attribution and unaltered text
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC6341291/#copyright-and-license-info
+# 2026-12-06
+
+The final combined T1D GRS2 used a total of 67 SNPs
+The ROC AUC increased from 0.886 to 0.927, P < 0.0001, in the T1DGC discovery data set and from 0.893 to 0.921 in the UK Biobank validation
+Centile in UK Biobank European population.

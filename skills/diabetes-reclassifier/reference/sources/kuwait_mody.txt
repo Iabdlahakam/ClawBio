@@ -1,0 +1,32 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC8352960/
+# CC BY 4.0
+# https://creativecommons.org/licenses/by/4.0/
+# 2026-12-06
+
+1 | PDX1 MODY 4 | Chr13/ | Heterozygous | NP_000200.1: | NR | Novel | Damaging | 3.13 | Confirmed in index case & his affected brother | Yes | Insulin therapy | PM2, PP1, PP2, | Likely pathogenic
+28498447 | c.461C > G | p. Thr154Arg | ≥ 4 supporting
+Patients with suspected MODY (31 families, 45 individuals), based on the International Society of Pediatric and Adolescent Diabetes (ISPAD) clinical criteria9, were referred from all over Kuwait to the DDI-NRC.
+ACMG classification was carried out following the recommendations of Sue Richards et al. (2015).
+NM_000209.3: | PP3, PP4
+2 | HNF1B MODY 5 | Chr17/ | Heterozygous | NP_000449.1: | NR | Novel | Damaging | 1.73 | Confirmed in index case |  | Insulin therapy | PM1, PM2, PP2, PP3, PP4 | Likely pathogenic
+36099563 | c.412G > A | p. Glu138Lys | ≥ 2 supporting
+NM_000458.3: | 2 Moderate AND
+27 | HNF1B MODY 5 | Chr17/ | Heterozygous | NP_000449.1: | NR | rs121918675 | Damaging | 2.32 | Confirmed in index case |  | Insulin therapy | PS1, PM1, PM2, PM5, PP2, PP3, 1 Strong, 3 Moderate | Pathogenic
+ | c.494G > A | 
+36099481 | NM_000458.4: | p. Arg165His
+3 | HNF1A MODY3 | Chr12/ | Heterozygous |  | 0.00001 | rs587776825 | – |  | Confirmed in index case |  | Insulin therapy replaced by Oral agent | PVS1, PM4, PP3, PP4, PP5 1 Very strong (PVS1) AND 1 Moderate and 1 supporting | Pathogenic
+121432116 | c.872dupC | Loss of function
+NM_000545.6: | Gly292Argfs*25
+Following the diagnosis of MODY3, the insulin therapy was replaced with Gliclazide (60 mg, twice daily), resulting in optimal glycemic control (HbA1c = 6.7%).
+The frameshift c.872dupC variant was detected in a 30-year-old Jordanian woman diagnosed with T1D at the age of 16 years
+9 | HNF1A MODY3 | Chr12/ | Heterozygous | NP_000536.5: | NR | Novel | Damaging | 1.14 | Confirmed in index case, her affected mother & 3 siblings | Yes | Oral agent | PM2, PP1, PP2, PP3, PP4 1 Moderate AND ≥ 4 supporting | Likely pathogenic
+121416579 | c.8C > A | p. Ser3Tyr
+NM_000545.6:
+She was slightly overweight with a BMI of 25.5 kg/m2 and had poor glycemic control (HbA1c = 9.0%) while being treated with oral agents
+The other heterozygous c.8C > A variant in HNF1A was identified in a 26-year-old Kuwaiti woman diagnosed with T2D who had a strong family history of diabetes
+8 | HNF4A MODY1 | Chr20/ | Heterozygous |  | 0.00037 | rs147638455 | Tolerated by Polyphen | 1.81 | Confirmed in index case | Maternal history of GDM |  | BS1, PP2 Criteria not met | VUS
+43058267 | c.1387A > G | p. Ile463Val
+NM_000457.4: | NP_000448.3:
+12 | GCK MODY2 | Chr7/ | Heterozygous |  | NR | rs886042610 | Damaging | 3.07 | Confirmed in index case & his affected mother | Yes |  | PM1, PM2, PM5, PP1, PP2, PP3, PP4 ≥ 3 Moderate | Likely pathogenic
+44189575 | c.572G > A | p. Arg191Gln
+NM_000162.5: | NP_000153.1:

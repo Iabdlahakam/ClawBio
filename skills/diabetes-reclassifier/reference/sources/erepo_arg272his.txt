@@ -1,0 +1,10 @@
+# https://erepo.clinicalgenome.org/evrepo/ui/interpretation/d5d2e5b3-43bd-4c42-a38d-791aad7cd241
+# CC0 1.0 (ClinGen curated data)
+# https://www.clinicalgenome.org/docs/terms-of-use/
+# 2026-12-06
+
+NM_000545.8(HNF1A):c.815G>A (p.Arg272His)
+monogenic diabetes
+Pathogenic
+ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 1.1, approved 9/30/2021): PP1_Strong, PS4, PM1, PP3, PM2_Supporting, PS3_Supporting.
+Functional studies demonstrated the p.Arg272His protein has transactivation below 40% of wildtype, indicating that this variant impacts protein function (PS3_Supporting; PMID: 16781669).

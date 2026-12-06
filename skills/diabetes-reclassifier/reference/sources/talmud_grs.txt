@@ -1,0 +1,9 @@
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC4407866/
+# ADA educational noncommercial use with attribution and unaltered text
+# https://pmc.ncbi.nlm.nih.gov/articles/PMC4407866/#copyright-and-license-info
+# 2026-12-06
+
+a U.K.-based consortium of prospective studies, with subjects initially free from T2D (N = 13,294; 37.3% women
+using the published coefficients (log odds ratios [ORs]) for 65 SNPs identified by prior GWAS meta-analysis
+The AROC was 0.60 (95% CI 0.58–0.62).
+we also calculated an unweighted score by summing the number of risk alleles.

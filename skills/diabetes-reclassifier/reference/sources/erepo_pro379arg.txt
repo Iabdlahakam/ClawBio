@@ -1,0 +1,10 @@
+# https://erepo.clinicalgenome.org/evrepo/ui/interpretation/bc82f8ab-c82c-4497-b59a-b899a6ac82e7
+# CC0 1.0 (ClinGen curated data)
+# https://www.clinicalgenome.org/docs/terms-of-use/
+# 2026-12-06
+
+NM_000545.8(HNF1A):c.1136C>G (p.Pro379Arg)
+monogenic diabetes
+Pathogenic
+ACMG/AMP criteria applied, as specified by the ClinGen MDEP (specification version 2.1.0, approved 8/11/2023): PM2_Supporting, PP3, PP4_Moderate, PS4, PP1_Strong.
+This variant segregated with diabetes, with at least 4 informative meioses in 3 families with MODY (PP1_Strong; PMID: 15657605, internal lab contributors).
