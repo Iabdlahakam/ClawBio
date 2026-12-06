@@ -73,6 +73,8 @@ Last full result: 1132 passed, 5 skipped, 2 xfailed (`tests/` plus the skill tes
 
 ## Open items
 
+- Missing VCF sites: the workflow in `skills/diabetes-reclassifier/SKILL.md` says to count an absent site as homozygous reference, while this handoff says it counts as missing. Leave the workflow and logic as they are in this session and follow the existing tests. An absent record alone cannot establish callability. Treat it as missing unless there is positive, sample-specific evidence of callability, such as a gVCF reference block or a callable-regions file. Only a reference call supported by the file can establish the reference genotype.
+
 - `--verify-live` is not implemented (see above).
 - Whether common consumer arrays carry all 14 DR-DQ tag probes was not checked.
 - Whether exome VCFs contain the 14 DR-DQ tags and the other score variants was not measured (no exome target file).
