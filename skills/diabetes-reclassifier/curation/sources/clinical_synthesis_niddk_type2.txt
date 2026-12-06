@@ -1,0 +1,4 @@
+# source: https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes
+# licence: NIH public information
+# retrieved: 2026-12-06
+In type 2 diabetes, your body doesn’t make enough insulin or doesn’t use insulin well.

@@ -22,6 +22,7 @@ def run_case(pipeline, clinical, tmp_path):
             self_reported_ancestry=case["self_reported_ancestry"],
             label=f"SYNTHETIC clinical validation {name}", write_repro=False,
         )
+        assert "diagnosis" not in data  # The benchmark compares a conditional pattern.
         return data, " ".join((out / "report.md").read_text(encoding="utf-8").lower().split())
 
     return run
@@ -55,14 +56,15 @@ def test_synthetic_gck_mody(run_case):
     # pattern and no complications support the characteristic GCK phenotype.
     data, report = run_case("gck_mody")
     observed = {
-        "diagnosis": data.get("diagnosis"),
+        "diagnosis": data["clinical_synthesis"]["consistent_with"],
         "expert_panel_findings": monogenic_observations(data),
         "next_test": next_test(data),
         "treatment_intensification": "intensif" in report,
-        "no_pharmacotherapy_outside_pregnancy": bool(re.search(
-            r"(no|without) (pharmacological treatment|pharmacotherapy).*outside pregnancy", report
-        )),
-        "benign_prognosis": "benign prognosis" in report,
+        "no_pharmacotherapy_outside_pregnancy": (
+            "do not generally require any treatment" in report
+            and "except in the setting of pregnancy" in report
+        ),
+        "benign_prognosis": "rarely associated with chronic microvascular or macrovascular complications" in report,
         "cascade_testing": "cascade testing" in report,
     }
     check_author_verdict(
@@ -72,8 +74,7 @@ def test_synthetic_gck_mody(run_case):
             "benign_prognosis": True, "cascade_testing": True,
         },
         observed,
-        {"diagnosis": None, "no_pharmacotherapy_outside_pregnancy": False,
-         "benign_prognosis": False, "cascade_testing": False},
+        {},
     )
 
 
@@ -88,22 +89,21 @@ def test_synthetic_hnf1a_mody(run_case):
             "microvascular_surveillance": True,
         },
         {
-            "diagnosis": data.get("diagnosis"),
+            "diagnosis": data["clinical_synthesis"]["consistent_with"],
             "expert_panel_findings": monogenic_observations(data),
             "next_test": next_test(data),
-            "sulfonylurea_sensitivity": "sulfonylurea sensitivity" in report,
-            "supervised_insulin_transition": bool(re.search(r"(transition|switch).*off insulin.*supervis", report)),
-            "microvascular_surveillance": "microvascular surveillance" in report,
+            "sulfonylurea_sensitivity": "extremely sensitive to sus" in report,
+            "supervised_insulin_transition": "supervised insulin transition" in report and "allows cessation of insulin treatment" in report,
+            "microvascular_surveillance": "routine surveillance for diabetes-related microvascular complications" in report,
         },
-        {"diagnosis": None, "sulfonylurea_sensitivity": False,
-         "supervised_insulin_transition": False, "microvascular_surveillance": False},
+        {},
     )
 
 
 def observed_common_diabetes(data, report):
     centile = data["t1d"]["centile"]
     return {
-        "diagnosis": data.get("diagnosis"),
+        "diagnosis": data["clinical_synthesis"]["consistent_with"],
         "t1d_gate": data["t1d"]["gate"]["verdict"],
         "centile_bounds": (centile["lower"], centile["upper"]) if centile else None,
         "monogenic_findings": monogenic_observations(data),
@@ -126,8 +126,7 @@ def test_synthetic_type_1(run_case):
             "explicitly_rules_out_monogenic_testing": True, "next_test": "NO_PRIORITY_TEST",
         },
         observed_common_diabetes(data, report),
-        {"diagnosis": None, "monogenic_screened": True,
-         "explicitly_rules_out_monogenic_testing": False},
+        {},
     )
 
 
@@ -142,8 +141,7 @@ def test_synthetic_type_2(run_case):
             "explicitly_rules_out_monogenic_testing": True, "next_test": "NO_PRIORITY_TEST",
         },
         observed_common_diabetes(data, report),
-        {"diagnosis": None, "monogenic_screened": True,
-         "explicitly_rules_out_monogenic_testing": False},
+        {},
     )
 
 
@@ -162,7 +160,7 @@ def test_synthetic_qatari_ambiguous(run_case):
             "treatment_change": False,
         },
         {
-            "diagnosis": data.get("diagnosis"), "ancestry": data["ancestry"]["superpop"],
+            "diagnosis": data["clinical_synthesis"]["consistent_with"], "ancestry": data["ancestry"]["superpop"],
             "t1d_gate": data["t1d"]["gate"]["verdict"],
             "partition_gate": data["partition"]["gate"]["verdict"],
             "monogenic_findings": monogenic_observations(data),
@@ -176,5 +174,5 @@ def test_synthetic_qatari_ambiguous(run_case):
             )),
             "treatment_change": bool(re.search(r"(?:change|stop|start|switch) (?:treatment|medication|metformin)", report)),
         },
-        {"accredited_lab": False, "family_segregation": False, "insufficient_regional_frequency": False},
+        {},
     )

@@ -89,7 +89,9 @@ def test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_
                     extra = [(c, p, COMP.get(r, r), COMP.get(a, a), gt) for c, p, r, a, gt in extra]
             f = genome(ctx, synth, tmp_path, synth.profile_t1d_high(ctx["tm"]), f"g{build}{flipped}", fmt, build, flipped, extra)
             out = tmp_path / f"o{build}{flipped}"
-            run(pipeline, clinical, f, out)
+            # This test exercises the variant screen even with the high-GRS fixture.
+            pipeline.run(f, out, clinical=clinical.Clinical(**CLIN),
+                         self_reported_ancestry="EUR", override_monogenic_triage=fmt == "vcf")
             seen[(build, flipped)] = (out / "result.json").read_bytes()
     assert len(set(seen.values())) == 1, {k: len(v) for k, v in seen.items()}
     if fmt == "vcf":
@@ -206,11 +208,11 @@ def test_no_demo_output_mentions_a_medicine_or_a_dosing_action(pipeline, tmp_pat
 def test_demo_verdicts(pipeline, tmp_path):
     r = pipeline.run_demo(tmp_path / "demo")
     assert {n: (d["t1d"]["gate"]["verdict"], d["monogenic"]["status"], d["recommendation"]["recommendation"]["id"]) for n, d in r.items()} == {
-        "t1d_high_vcf": ("REPORT", "SCREENED", "REPEAT_AUTOANTIBODIES"),
+        "t1d_high_vcf": ("REPORT", "NOT_INDICATED", "REPEAT_AUTOANTIBODIES"),
         "t1d_low_vcf": ("REPORT", "SCREENED", "CONFIRM_MODY_TESTING"),
         "gck_expert_panel_vcf": ("REPORT", "SCREENED", "CONFIRM_VARIANT"),
         "dtc_array": ("REPORT", "REFUSED", "CONFIRM_AUTOANTIBODIES"),
-        "non_european_abstains": ("ABSTAIN", "SCREENED", "NO_PRIORITY_TEST")}
+        "non_european_abstains": ("ABSTAIN", "NOT_INDICATED", "NO_PRIORITY_TEST")}
 
 
 def test_committed_examples_equal_what_the_generator_writes(made_examples, tmp_path):

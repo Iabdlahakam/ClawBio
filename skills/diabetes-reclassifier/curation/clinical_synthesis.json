@@ -1,0 +1,99 @@
+{
+  "sources": {
+    "ispad": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/",
+      "file": "clinical_synthesis_ispad.txt",
+      "sha256": "a7b9f6514c60d12603c131817efda6b5a40a5c64d1a3c038527933436ffa5fc9"
+    },
+    "niddk_type1": {
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis",
+      "file": "clinical_synthesis_niddk_type1.txt",
+      "sha256": "9a4c1faf4f7e29f457ba8bb54f653ea3007803848c34c4633b6faafd687d4998"
+    },
+    "niddk_type2": {
+      "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-2-diabetes",
+      "file": "clinical_synthesis_niddk_type2.txt",
+      "sha256": "6ccb692b6dd58113d33ef00cabfab0c6a7996d11bdf2f8eea5309b6be466cb6b"
+    },
+    "anz_consensus": {
+      "url": "https://onlinelibrary.wiley.com/doi/10.5694/mja2.52717",
+      "file": "clinical_synthesis_anz_consensus.txt",
+      "sha256": "7640b6fd3f3dc44af9de9f7cc9c04f3843993ae1ddb16db630fe9c49c183b813"
+    },
+    "exeter_transition": {
+      "url": "https://www.diabetesgenes.org/wp-content/uploads/Guidance-for-transferring-HNF1A-or-HNF4A-patients-from-insulin-to-sulphonylureas-01.03.2017.pdf",
+      "file": "clinical_synthesis_exeter_transition.txt",
+      "sha256": "4a4799c020e37b159b86bab88745a2be53dd9401b91b77d6f106c73a0c1e2b3f"
+    }
+  },
+  "patterns": {
+    "GCK-MODY": {
+      "source": "ispad",
+      "quote": "When the clinical features of asymptomatic, long‐standing, stable mild fasting hyperglycemia are present, specific testing of GCK is appropriate."
+    },
+    "HNF1A-MODY": {
+      "source": "ispad",
+      "quote": "Therefore, HNF1A‐MODY is the first diagnostic possibility to be considered in families with autosomal dominant symptomatic diabetes."
+    },
+    "Type 1": {
+      "source": "niddk_type1",
+      "quote": "If autoantibodies for diabetes are found in your blood, you may have type 1 diabetes."
+    },
+    "Type 2": {
+      "source": "niddk_type2",
+      "quote": "In type 2 diabetes, your body doesn’t make enough insulin or doesn’t use insulin well."
+    }
+  },
+  "implications": {
+    "GCK-MODY": {
+      "treatment": {
+        "source": "ispad",
+        "quote": "affected individuals do not generally require any treatment"
+      },
+      "prognosis": {
+        "source": "ispad",
+        "quote": "this subtype of monogenic diabetes is rarely associated with chronic microvascular or macrovascular complications of diabetes."
+      },
+      "cascade testing": {
+        "source": "ispad",
+        "quote": "testing of a variant found by NGS testing of the first individual in other affected or at‐risk family members (cascade testing)."
+      },
+      "pregnancy": {
+        "source": "ispad",
+        "quote": "except in the setting of pregnancy where an affected mother has an unaffected fetus and there is in utero evidence of accelerated growth."
+      }
+    },
+    "HNF1A-MODY": {
+      "treatment": {
+        "source": "ispad",
+        "quote": "They are extremely sensitive to SUs,"
+      },
+      "prognosis": {
+        "source": "ispad",
+        "quote": "Chronic complications of diabetes are frequent, and their development is related to the degree of glycemic management."
+      },
+      "cascade testing": {
+        "source": "ispad",
+        "quote": "testing of a variant found by NGS testing of the first individual in other affected or at‐risk family members (cascade testing)."
+      },
+      "supervised insulin transition": {
+        "source": "anz_consensus",
+        "quote": "often allows cessation of insulin treatment and improvement in quality of life."
+      },
+      "microvascular surveillance": {
+        "source": "anz_consensus",
+        "quote": "routine surveillance for diabetes-related microvascular complications"
+      },
+      "specialist support during transition": {
+        "source": "exeter_transition",
+        "quote": "We recommend daily contact with a Diabetes Specialist Nurse (DSN) initially for support and dosage adjustment."
+      }
+    },
+    "Type 1": {
+      "individual treatment and prognosis": null
+    },
+    "Type 2": {
+      "individual treatment and prognosis": null
+    }
+  }
+}

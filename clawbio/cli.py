@@ -616,7 +616,9 @@ SKILLS = {
         "description": "Diabetes reclassifier: type 1 genetic risk score (GRS2, VCF only; array input is unsupported for it) with interval and published centile bracket, ClinGen MDEP monogenic diabetes screen (VCF only, expert-panel classifications returned unchanged), partitioned polygenic scores, and one prioritised confirm-next recommendation; abstains where the ancestry is unsupported; never advises on medicines",
         "allowed_extra_flags": {
             "--age-at-diagnosis", "--bmi", "--autoantibodies", "--c-peptide", "--family-history", "--diabetes-duration-years", "--self-reported-ancestry",
+            "--insulin-resistance-pattern", "--override-monogenic-triage",
         },
+        "allowed_extra_flags_without_values": {"--insulin-resistance-pattern", "--override-monogenic-triage"},
         "no_input_required": True,
         "accepts_genotypes": False,  # needs a genotype FILE (VCF or 23andMe / AncestryDNA), not a genotype dict
     },

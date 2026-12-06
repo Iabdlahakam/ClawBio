@@ -48,6 +48,8 @@ def test_demo_output_matches_snapshot(tmp_path):
 <p>Confirm islet autoantibody status (measure it, ideally at diagnosis): it is unknown and decides how every genetic result here is read.</p>
 <ul><li>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</li></ul>
 <p>The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.</p>
+<h2>Conditional clinical synthesis</h2>
+<p>The findings do not support a single clinical synthesis.</p>
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <p>The type 1 genetic risk score is not scored from an array. Input verdict: UNSUPPORTED, reason ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE. input is genotyping-array text, which has no REF base; DR-DQ tag SNPs whose alleles overlap their own complement, so a homozygous call can read two ways: rs12527228, rs17843689, rs1794265, rs9275490; a missing or ambiguous DR-DQ tag makes the DR-DQ term unscoreable, so the score is not reported from an array even when the tags happen to resolve.</p>
@@ -84,7 +86,7 @@ def test_demo_output_matches_snapshot(tmp_path):
 <p>No process is named dominant: the intervals of the leading processes overlap or too much is unmeasured.</p>
 <p>Descriptive only. The dominance rule (leader&#x27;s lowest share above every other process&#x27;s highest) is this skill&#x27;s own choice, not a published ranking. A partitioned score is not a treatment indication.</p>
 <h2>Clinical inputs</h2>
-<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>30.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>unknown</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
+<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>30.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>unknown</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr><tr><td>insulin_resistance_pattern</td><td>False</td></tr></table>
 <h2>Not confirmed</h2>
 <ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue&#x27;s own records.</li><li>The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.</li><li>The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.</li><li>Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
@@ -106,6 +108,10 @@ Confirm islet autoantibody status (measure it, ideally at diagnosis): it is unkn
 - "Absence of islet autoantibodies, especially if checked at diagnosis." (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))
 
 The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.
+
+## Conditional clinical synthesis
+
+The findings do not support a single clinical synthesis.
 
 ## Type 1 diabetes genetic risk score (GRS2)
 
@@ -237,6 +243,7 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 | c_peptide | unknown |
 | family_history | unknown |
 | diabetes_duration_years | None |
+| insulin_resistance_pattern | False |
 
 ## Not confirmed
 
@@ -255,9 +262,9 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'dtc_array/reproducibility/checksums.sha256': """\
-424313aed737636b13614974fd9522f89870bc2d716702792521ae13862f8cf7  report.md
-c5f635703612b97ce84927f97e4659b7b4223e1bae8ec7ab0c04f2ae799cc41e  report.html
-4f3789d80fd4617802f243f6281eaa240dda0640c326fc0b13b07c242840814e  result.json
+947981731f68d7575f6610c6a84e9437095af20021d5fd456dacfa7dd27a37e4  report.md
+0c161af5acacf9ed59de6dd3aa2d56e3b97162bc7222def0d37b4b3ca37243c7  report.html
+f85b006d5e45d6f7edfb825a96f2f57e08755054db1fcf600471705d7cf1d0de  result.json
 035d3d37086c0f9a58dccd3fe44120688bff95538dd6ca6621224006132039a6  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 9d30713a7ae4e103a7597fd446830a02d885af797e7af94a65a37d69ea38d437  tables/pgs_candidates.tsv
@@ -382,6 +389,13 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>Confirm the expert-panel variant in GCK with an accredited clinical genetic testing laboratory, and ask for review by a monogenic diabetes or clinical genetics service. A ClinVar assertion read from a research file is not a diagnosis.</p>
 <ul><li>&quot;Referral to a specialist in monogenic diabetes or an interested clinical genetics unit&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</li></ul>
 <p>Other rules that also applied: CONFIRM_MODY_TESTING.</p>
+<h2>Conditional clinical synthesis</h2>
+<p>Findings are consistent with GCK-MODY. If confirmed in an accredited laboratory, the published implications are listed below. A diabetes specialist can assess which published implications apply.</p>
+<p>Clinical context: “When the clinical features of asymptomatic, long‐standing, stable mild fasting hyperglycemia are present, specific testing of GCK is appropriate.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)</p>
+<p>Treatment: “affected individuals do not generally require any treatment” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)</p>
+<p>Prognosis: “this subtype of monogenic diabetes is rarely associated with chronic microvascular or macrovascular complications of diabetes.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)</p>
+<p>Cascade testing: “testing of a variant found by NGS testing of the first individual in other affected or at‐risk family members (cascade testing).” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)</p>
+<p>Pregnancy: “except in the setting of pregnancy where an affected mother has an unaffected fetus and there is in utero evidence of accelerated growth.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)</p>
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>5.22</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>3.34 to 10.04</td></tr><tr><td>DR-DQ term</td><td>0.00</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>below the 70.2th population centile</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
@@ -420,7 +434,7 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>No process is named dominant: the intervals of the leading processes overlap or too much is unmeasured.</p>
 <p>Descriptive only. The dominance rule (leader&#x27;s lowest share above every other process&#x27;s highest) is this skill&#x27;s own choice, not a published ranking. A partitioned score is not a treatment indication.</p>
 <h2>Clinical inputs</h2>
-<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>14.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>parent_and_relatives</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
+<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>14.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>parent_and_relatives</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr><tr><td>insulin_resistance_pattern</td><td>False</td></tr></table>
 <h2>Not confirmed</h2>
 <ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue&#x27;s own records.</li><li>The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.</li><li>The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.</li><li>Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
@@ -442,6 +456,20 @@ Confirm the expert-panel variant in GCK with an accredited clinical genetic test
 - "Referral to a specialist in monogenic diabetes or an interested clinical genetics unit" (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))
 
 Other rules that also applied: CONFIRM_MODY_TESTING.
+
+## Conditional clinical synthesis
+
+Findings are consistent with GCK-MODY. If confirmed in an accredited laboratory, the published implications are listed below. A diabetes specialist can assess which published implications apply.
+
+Clinical context: “When the clinical features of asymptomatic, long‐standing, stable mild fasting hyperglycemia are present, specific testing of GCK is appropriate.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)
+
+Treatment: “affected individuals do not generally require any treatment” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)
+
+Prognosis: “this subtype of monogenic diabetes is rarely associated with chronic microvascular or macrovascular complications of diabetes.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)
+
+Cascade testing: “testing of a variant found by NGS testing of the first individual in other affected or at‐risk family members (cascade testing).” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)
+
+Pregnancy: “except in the setting of pregnancy where an affected mother has an unaffected fetus and there is in utero evidence of accelerated growth.” (https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/)
 
 ## Type 1 diabetes genetic risk score (GRS2)
 
@@ -576,6 +604,7 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 | c_peptide | unknown |
 | family_history | parent_and_relatives |
 | diabetes_duration_years | None |
+| insulin_resistance_pattern | False |
 
 ## Not confirmed
 
@@ -594,9 +623,9 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'gck_expert_panel_vcf/reproducibility/checksums.sha256': """\
-83bbb0968db58ba9e3b02c5a3304449bf61e6099892f9b3dc47ed75e89ebabd1  report.md
-f6d12a6ecbf3f4a9f197550dd63c2a97c94e82bbad51b67b313843bc6af648ae  report.html
-9db938194bd37c1e707cf998af4972fa21c3a44d8729599b34f9d0dbb257342d  result.json
+c7ca7ebc61171c904bb74a301e02e8f623c0f102da29522c552af741681812bb  report.md
+857688fcd2165fcd0372e65dacbc48d2e870ed982dd7e10f74954797feb9d2fe  report.html
+f5850e3fe6046ed56f4b7917dd31c9b22235229665ca1997a2f9a3269f92751a  result.json
 a78790bb3e12a13d157a5a50e98376434868d32a2540ee1e94106720dcd26649  input_qc.json
 419a55c03acffa6150b490c4395744cf4ce9bd6e77e9985e8656be1f78e7923e  tables/monogenic_findings.tsv
 9d30713a7ae4e103a7597fd446830a02d885af797e7af94a65a37d69ea38d437  tables/pgs_candidates.tsv
@@ -698,8 +727,10 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
   "input_file": "synthetic_t1d_high.vcf",
   "input_sha256": "a43552fd8552250ea6f5cb86f462d6efe8d01586a5be677de79b969765d59c6c",
   "kind": "vcf",
-  "monogenic_build": "GRCh38",
-  "monogenic_notes": [],
+  "monogenic_build": null,
+  "monogenic_notes": [
+    "Monogenic testing is not indicated on these inputs: positive islet autoantibodies."
+  ],
   "n_calls_read": 133,
   "n_no_call": 0,
   "n_vcf_records_kept": 133,
@@ -722,6 +753,12 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>Used: AFR (method: self_report). Ancestry inference failed: only 0 high-Fst marker(s) matched, 30 are required. Self-reported ancestry used as a stated fallback.</p>
 <h2>Confirm next</h2>
 <p>No further classification test is prioritised by these inputs.</p>
+<p>The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.</p>
+<h2>Conditional clinical synthesis</h2>
+<p>The findings do not support a single clinical synthesis.</p>
+<h3>What could clarify this abstention</h3>
+<p>Review the clinical phenotype and existing laboratory results with the diabetes team.</p>
+<p>Family segregation does not resolve polygenic score applicability.</p>
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self_report; source: &#x27;possibly less so in Africans&#x27;; limitation to European cohorts</p>
 <p>Abstained: no score is computed or shown.</p>
@@ -747,15 +784,13 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>Published (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants); cut-offs 0.280 (50th T1D centile) and 0.234 (5th).</p>
 <p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
-<p>Status: SCREENED.</p>
-<table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
-<p>No variant matched an expert-panel record in the covered genes.</p>
-<p>Variants in these genes with no expert-panel record: 9. They are counted, not classified: this skill applies no generic ACMG criteria.</p>
-<p>Genes ClinGen has refuted for monogenic diabetes are never read: APPL1, BLK, KLF11, PAX4.</p>
+<p>Status: NOT_INDICATED (CLINICAL_TRIAGE).</p>
+<p>Monogenic testing is not indicated on these inputs: positive islet autoantibodies.</p>
+<p>No finding is not a negative result here: the screen did not look.</p>
 <h2>Partitioned polygenic scores (Udler 2018)</h2>
 <p>Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self_report; source: loci and cluster weights come from mostly European data; no evidence for AFR</p>
 <h2>Clinical inputs</h2>
-<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>positive</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
+<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>positive</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr><tr><td>insulin_resistance_pattern</td><td>False</td></tr></table>
 <h2>Not confirmed</h2>
 <ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue&#x27;s own records.</li><li>The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.</li><li>The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.</li><li>Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
@@ -773,6 +808,18 @@ Used: AFR (method: self_report). Ancestry inference failed: only 0 high-Fst mark
 ## Confirm next
 
 No further classification test is prioritised by these inputs.
+
+The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.
+
+## Conditional clinical synthesis
+
+The findings do not support a single clinical synthesis.
+
+### What could clarify this abstention
+
+Review the clinical phenotype and existing laboratory results with the diabetes team.
+
+Family segregation does not resolve polygenic score applicability.
 
 ## Type 1 diabetes genetic risk score (GRS2)
 
@@ -853,19 +900,11 @@ Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discriminat
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
-Status: SCREENED.
+Status: NOT_INDICATED (CLINICAL_TRIAGE).
 
-| Gene | Specification | Records in gene | Covered | ClinGen gene validity |
-|---|---|---|---|---|
-| GCK | GN086 v3.1 | 3 | yes | Definitive |
-| HNF1A | GN017 v3.1 | 3 | yes | Definitive |
-| HNF4A | GN085 v4.0 | 4 | yes | Definitive |
+Monogenic testing is not indicated on these inputs: positive islet autoantibodies.
 
-No variant matched an expert-panel record in the covered genes.
-
-Variants in these genes with no expert-panel record: 9. They are counted, not classified: this skill applies no generic ACMG criteria.
-
-Genes ClinGen has refuted for monogenic diabetes are never read: APPL1, BLK, KLF11, PAX4.
+No finding is not a negative result here: the screen did not look.
 
 ## Partitioned polygenic scores (Udler 2018)
 
@@ -881,6 +920,7 @@ Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self
 | c_peptide | unknown |
 | family_history | unknown |
 | diabetes_duration_years | None |
+| insulin_resistance_pattern | False |
 
 ## Not confirmed
 
@@ -899,10 +939,10 @@ Abstained: no score is shown. Reason: FAR_FROM_DISCOVERY. ancestry AFR from self
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 'non_european_abstains/reproducibility/checksums.sha256': """\
-878606b690d196293cb912d094aed2c4ca2a0dfcdbbafd8f29c1afabd47b9c24  report.md
-3020079e3087658948d90f79c9989b57f13bde263eda1fb05daf2c6a0c391889  report.html
-3903464f188a39803c1a89c7ec16433e0dd6c98ef5a954496a31588b0eb5974c  result.json
-40a37c3495bb5c2d3476dd411bca6363d69878a624b70367baf63e7b8dc4e3d0  input_qc.json
+2e45a3d7aae075e0d92f4dc6a5fbfc8c96a78957095c85e25ccdc9329288e6c1  report.md
+f4508ceefbc7e2513142cc0cdfd7e7992342e8cacfb47db7ad91a77f0951f37c  report.html
+89e740b4fffa9ded93e2926195540324302bf3b2cc7a7fefa5294a8d2f7ac611  result.json
+98c973960dd3183692e3b619152b70cdf76a3a54eb0554a4f05086fdb2f93524  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 9d30713a7ae4e103a7597fd446830a02d885af797e7af94a65a37d69ea38d437  tables/pgs_candidates.tsv
 """, 'non_european_abstains/reproducibility/commands.sh': """\
@@ -988,7 +1028,7 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <h1>Diabetes reclassifier: demo</h1>
 <p class="banner"><strong>SYNTHETIC DEMONSTRATION. The genotype in this run was written by hand for the demo; it is not a real person. It shows the pipeline working, nothing more.</strong></p>
 <p>Five synthetic genomes, each run end to end. Open each folder for its own report.md and report.html.</p>
-<table><tr><th>Scenario</th><th>Type 1 score</th><th>Monogenic screen</th><th>Partitioned</th><th>Confirm next</th></tr><tr><td>t1d_high_vcf</td><td>REPORT</td><td>SCREENED</td><td>REPORT</td><td>REPEAT_AUTOANTIBODIES</td></tr><tr><td>t1d_low_vcf</td><td>REPORT</td><td>SCREENED</td><td>REPORT</td><td>CONFIRM_MODY_TESTING</td></tr><tr><td>gck_expert_panel_vcf</td><td>REPORT</td><td>SCREENED</td><td>REPORT</td><td>CONFIRM_VARIANT</td></tr><tr><td>dtc_array</td><td>REPORT</td><td>REFUSED</td><td>REPORT</td><td>CONFIRM_AUTOANTIBODIES</td></tr><tr><td>non_european_abstains</td><td>ABSTAIN</td><td>SCREENED</td><td>ABSTAIN</td><td>NO_PRIORITY_TEST</td></tr></table>
+<table><tr><th>Scenario</th><th>Type 1 score</th><th>Monogenic screen</th><th>Partitioned</th><th>Confirm next</th></tr><tr><td>t1d_high_vcf</td><td>REPORT</td><td>NOT_INDICATED</td><td>REPORT</td><td>REPEAT_AUTOANTIBODIES</td></tr><tr><td>t1d_low_vcf</td><td>REPORT</td><td>SCREENED</td><td>REPORT</td><td>CONFIRM_MODY_TESTING</td></tr><tr><td>gck_expert_panel_vcf</td><td>REPORT</td><td>SCREENED</td><td>REPORT</td><td>CONFIRM_VARIANT</td></tr><tr><td>dtc_array</td><td>REPORT</td><td>REFUSED</td><td>REPORT</td><td>CONFIRM_AUTOANTIBODIES</td></tr><tr><td>non_european_abstains</td><td>ABSTAIN</td><td>NOT_INDICATED</td><td>ABSTAIN</td><td>NO_PRIORITY_TEST</td></tr></table>
 <h2>Disclaimer</h2>
 <p>ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.</p>
 </body></html>
@@ -1001,11 +1041,11 @@ Five synthetic genomes, each run end to end. Open each folder for its own report
 
 | Scenario | Type 1 score | Monogenic screen | Partitioned | Confirm next |
 |---|---|---|---|---|
-| t1d_high_vcf | REPORT | SCREENED | REPORT | REPEAT_AUTOANTIBODIES |
+| t1d_high_vcf | REPORT | NOT_INDICATED | REPORT | REPEAT_AUTOANTIBODIES |
 | t1d_low_vcf | REPORT | SCREENED | REPORT | CONFIRM_MODY_TESTING |
 | gck_expert_panel_vcf | REPORT | SCREENED | REPORT | CONFIRM_VARIANT |
 | dtc_array | REPORT | REFUSED | REPORT | CONFIRM_AUTOANTIBODIES |
-| non_european_abstains | ABSTAIN | SCREENED | ABSTAIN | NO_PRIORITY_TEST |
+| non_european_abstains | ABSTAIN | NOT_INDICATED | ABSTAIN | NO_PRIORITY_TEST |
 
 ## Disclaimer
 
@@ -1044,8 +1084,10 @@ ClawBio is a research and educational tool. It is not a medical device and does 
   "input_file": "synthetic_t1d_high.vcf",
   "input_sha256": "a43552fd8552250ea6f5cb86f462d6efe8d01586a5be677de79b969765d59c6c",
   "kind": "vcf",
-  "monogenic_build": "GRCh38",
-  "monogenic_notes": [],
+  "monogenic_build": null,
+  "monogenic_notes": [
+    "Monogenic testing is not indicated on these inputs: a high calibrated type 1 GRS."
+  ],
   "n_calls_read": 133,
   "n_no_call": 0,
   "n_vcf_records_kept": 133,
@@ -1069,6 +1111,9 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <h2>Confirm next</h2>
 <p>Confirm the negative islet autoantibody result (repeat the test): the type 1 genetic score is high, which sits uneasily with a negative result. &#x27;High&#x27; here means the whole score interval is at or above 14.6, the published Table 1 row for the median T1D case; that threshold is a design choice of this skill, not a published cut-off.</p>
 <p>This rule is a design choice of the skill, not a published rule.</p>
+<p>The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.</p>
+<h2>Conditional clinical synthesis</h2>
+<p>The findings do not support a single clinical synthesis.</p>
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>37.57</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>35.69 to 42.39</td></tr><tr><td>DR-DQ term</td><td>3.63</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>at or above the 99.9th population centile (the highest published point)</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
@@ -1095,18 +1140,16 @@ ClawBio is a research and educational tool. It is not a medical device and does 
 <p>Published (PubMed abstracts, quoted): MODY vs T1D AUC 0.87 in 805 MODY and 1963 T1D (Patel 2016); T1D vs T2D AUC 0.88 (Oram 2016, 30 variants); cut-offs 0.280 (50th T1D centile) and 0.234 (5th).</p>
 <p>Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults. Diabetes Care 2016;39:337-44. https://pubmed.ncbi.nlm.nih.gov/26577414/ (retrieved 2026-12-06); Patel KA et al. Type 1 Diabetes Genetic Risk Score: A Novel Tool to Discriminate Monogenic and Type 1 Diabetes. Diabetes 2016;65:2094-9. https://pubmed.ncbi.nlm.nih.gov/27207547/ (retrieved 2026-12-06)</p>
 <h2>Monogenic diabetes screen (ClinGen MDEP)</h2>
-<p>Status: SCREENED.</p>
-<table><tr><th>Gene</th><th>Specification</th><th>Records in gene</th><th>Covered</th><th>ClinGen gene validity</th></tr><tr><td>GCK</td><td>GN086 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF1A</td><td>GN017 v3.1</td><td>3</td><td>yes</td><td>Definitive</td></tr><tr><td>HNF4A</td><td>GN085 v4.0</td><td>4</td><td>yes</td><td>Definitive</td></tr></table>
-<p>No variant matched an expert-panel record in the covered genes.</p>
-<p>Variants in these genes with no expert-panel record: 9. They are counted, not classified: this skill applies no generic ACMG criteria.</p>
-<p>Genes ClinGen has refuted for monogenic diabetes are never read: APPL1, BLK, KLF11, PAX4.</p>
+<p>Status: NOT_INDICATED (CLINICAL_TRIAGE).</p>
+<p>Monogenic testing is not indicated on these inputs: a high calibrated type 1 GRS.</p>
+<p>No finding is not a negative result here: the screen did not look.</p>
 <h2>Partitioned polygenic scores (Udler 2018)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: loci chosen in DIAGRAMv3 &#x27;study populations of mostly European ancestry&#x27;</p>
 <table><tr><th>Process</th><th>Weighted score</th><th>Interval</th><th>Share of maximum</th></tr><tr><td>Beta-cell</td><td>0.00</td><td>0.00 to 0.00</td><td>0.00 to 0.00</td></tr><tr><td>Proinsulin</td><td>0.00</td><td>0.00 to 0.00</td><td>0.00 to 0.00</td></tr><tr><td>Obesity</td><td>0.00</td><td>0.00 to 0.00</td><td>0.00 to 0.00</td></tr><tr><td>Lipodystrophy</td><td>0.00</td><td>0.00 to 4.21</td><td>0.00 to 0.07</td></tr><tr><td>Liver/lipid</td><td>0.00</td><td>0.00 to 0.00</td><td>0.00 to 0.00</td></tr></table>
 <p>No process is named dominant: the intervals of the leading processes overlap or too much is unmeasured.</p>
 <p>Descriptive only. The dominance rule (leader&#x27;s lowest share above every other process&#x27;s highest) is this skill&#x27;s own choice, not a published ranking. A partitioned score is not a treatment indication.</p>
 <h2>Clinical inputs</h2>
-<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr></table>
+<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>9.0</td></tr><tr><td>bmi</td><td>None</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>unknown</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>None</td></tr><tr><td>insulin_resistance_pattern</td><td>False</td></tr></table>
 <h2>Not confirmed</h2>
 <ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue&#x27;s own records.</li><li>The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.</li><li>The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.</li><li>Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
@@ -1126,6 +1169,12 @@ Used: EUR (method: self_report). Ancestry inference failed: only 0 high-Fst mark
 Confirm the negative islet autoantibody result (repeat the test): the type 1 genetic score is high, which sits uneasily with a negative result. 'High' here means the whole score interval is at or above 14.6, the published Table 1 row for the median T1D case; that threshold is a design choice of this skill, not a published cut-off.
 
 This rule is a design choice of the skill, not a published rule.
+
+The monogenic diabetes screen was not screened or not assessable for this input: its absence of findings is not a negative result.
+
+## Conditional clinical synthesis
+
+The findings do not support a single clinical synthesis.
 
 ## Type 1 diabetes genetic risk score (GRS2)
 
@@ -1216,19 +1265,11 @@ Sources: Oram RA et al. A Type 1 Diabetes Genetic Risk Score Can Aid Discriminat
 
 ## Monogenic diabetes screen (ClinGen MDEP)
 
-Status: SCREENED.
+Status: NOT_INDICATED (CLINICAL_TRIAGE).
 
-| Gene | Specification | Records in gene | Covered | ClinGen gene validity |
-|---|---|---|---|---|
-| GCK | GN086 v3.1 | 3 | yes | Definitive |
-| HNF1A | GN017 v3.1 | 3 | yes | Definitive |
-| HNF4A | GN085 v4.0 | 4 | yes | Definitive |
+Monogenic testing is not indicated on these inputs: a high calibrated type 1 GRS.
 
-No variant matched an expert-panel record in the covered genes.
-
-Variants in these genes with no expert-panel record: 9. They are counted, not classified: this skill applies no generic ACMG criteria.
-
-Genes ClinGen has refuted for monogenic diabetes are never read: APPL1, BLK, KLF11, PAX4.
+No finding is not a negative result here: the screen did not look.
 
 ## Partitioned polygenic scores (Udler 2018)
 
@@ -1256,6 +1297,7 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 | c_peptide | unknown |
 | family_history | unknown |
 | diabetes_duration_years | None |
+| insulin_resistance_pattern | False |
 
 ## Not confirmed
 
@@ -1274,10 +1316,10 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 't1d_high_vcf/reproducibility/checksums.sha256': """\
-1655c2b5b646d0b4762be27a8e3ff3f4b809bc9a0b5907c5005f4544f2305b24  report.md
-7cf6c526ad46cc34e86eac3f25024fb384bd8c4484733f1b0ff013f338f2b406  report.html
-f3b1504bcb41aacb9877b7401dd43537ebc4e2f72f9e6cc115bc080f91221dbc  result.json
-40a37c3495bb5c2d3476dd411bca6363d69878a624b70367baf63e7b8dc4e3d0  input_qc.json
+03d1061d8c719e9a5dd226a27637fd34081dce978ddf063dfd3c18a4289266f7  report.md
+cf0564e07bff8b7d63a8b0224b1405a8fac8615a04d88c8c67e946651c8ba092  report.html
+15ad0afbe22454449d148349fc69e234030d14e347df12552da228e325573c80  result.json
+c452727e80a9b39b5efaeaf742922614f42259f2f405bd2288139b6d4212fc61  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 9d30713a7ae4e103a7597fd446830a02d885af797e7af94a65a37d69ea38d437  tables/pgs_candidates.tsv
 f2392ac1f134d6be7ecfd339edc7d537a003220bb50621d90ae24210f80415b2  tables/partitioned_scores.tsv
@@ -1401,6 +1443,11 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>Consider confirmatory molecular genetic testing for monogenic (MODY) diabetes: islet autoantibodies are negative and the pattern matches the ISPAD scenario.</p>
 <ul><li>&quot;Absence of islet autoantibodies, especially if checked at diagnosis.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</li><li>&quot;Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</li></ul>
 <p>Context: &quot;highlighting the importance of considering a monogenic cause even when obesity may be present.&quot; (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))</p>
+<h2>Conditional clinical synthesis</h2>
+<p>The findings do not support a single clinical synthesis.</p>
+<h3>What could clarify this abstention</h3>
+<p>Confirm with molecular genetic testing in an accredited laboratory and request clinical genetics review.</p>
+<p>A family segregation study may add evidence for or against the candidate variant. It cannot establish pathogenicity on its own.</p>
 <h2>Type 1 diabetes genetic risk score (GRS2)</h2>
 <p>Reported: the person&#x27;s ancestry is the population the score was built and calibrated in. Reason: DISCOVERY_MATCH. ancestry EUR from self_report; source: discovery and Table 1 centiles are in European cohorts (UK Biobank European population)</p>
 <table><tr><th>Item</th><th>Value</th></tr><tr><td>Score (measured part)</td><td>-5.58</td></tr><tr><td>Interval (all unmeasured variants bounded)</td><td>-7.46 to -0.76</td></tr><tr><td>DR-DQ term</td><td>0.00</td></tr><tr><td>Unmeasured or unusable variants</td><td>4</td></tr><tr><td>Population centile</td><td>below the 70.2th population centile</td></tr><tr><td>Centile basis</td><td>UK Biobank European population centiles, Sharp 2019 Table 1 (published points only, not interpolated)</td></tr><tr><td>Evidence grade</td><td>PUBLISHED_SCORE_CALIBRATED_IN_MATCHING_ANCESTRY</td></tr></table>
@@ -1438,7 +1485,7 @@ PGS012555	TA-PS	1116345	not inspected	not inspected	not inspected	{"AFR": 3, "AM
 <p>No process is named dominant: the intervals of the leading processes overlap or too much is unmeasured.</p>
 <p>Descriptive only. The dominance rule (leader&#x27;s lowest share above every other process&#x27;s highest) is this skill&#x27;s own choice, not a published ranking. A partitioned score is not a treatment indication.</p>
 <h2>Clinical inputs</h2>
-<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>24.0</td></tr><tr><td>bmi</td><td>31.0</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>detectable</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>7</td></tr></table>
+<table><tr><th>Input</th><th>Value</th></tr><tr><td>age_at_diagnosis</td><td>24.0</td></tr><tr><td>bmi</td><td>31.0</td></tr><tr><td>autoantibodies</td><td>negative</td></tr><tr><td>c_peptide</td><td>detectable</td></tr><tr><td>family_history</td><td>unknown</td></tr><tr><td>diabetes_duration_years</td><td>7</td></tr><tr><td>insulin_resistance_pattern</td><td>False</td></tr></table>
 <h2>Not confirmed</h2>
 <ul><li>Ancestry for a VCF is not inferred (the ancestry panel has no coordinates to read a VCF by); give --self-reported-ancestry. Array files are inferred when 30 high-Fst markers are present.</li><li>For a VCF a site that is absent is assumed homozygous reference. A variants-only VCF cannot tell &#x27;reference&#x27; from &#x27;not sequenced&#x27;; the number of assumed sites is in input_qc.json.</li><li>Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.</li><li>Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.</li><li>The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.</li><li>Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue&#x27;s own records.</li><li>The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.</li><li>The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.</li><li>Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.</li><li>ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.</li></ul>
 <h2>Disclaimer</h2>
@@ -1461,6 +1508,16 @@ Consider confirmatory molecular genetic testing for monogenic (MODY) diabetes: i
 - "Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)" (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))
 
 Context: "highlighting the importance of considering a monogenic cause even when obesity may be present." (ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426))
+
+## Conditional clinical synthesis
+
+The findings do not support a single clinical synthesis.
+
+### What could clarify this abstention
+
+Confirm with molecular genetic testing in an accredited laboratory and request clinical genetics review.
+
+A family segregation study may add evidence for or against the candidate variant. It cannot establish pathogenicity on its own.
 
 ## Type 1 diabetes genetic risk score (GRS2)
 
@@ -1591,6 +1648,7 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 | c_peptide | detectable |
 | family_history | unknown |
 | diabetes_duration_years | 7 |
+| insulin_resistance_pattern | False |
 
 ## Not confirmed
 
@@ -1609,9 +1667,9 @@ Descriptive only. The dominance rule (leader's lowest share above every other pr
 
 ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.
 """, 't1d_low_vcf/reproducibility/checksums.sha256': """\
-21c7921534dc66c840e004bba1ca2610874ba662daab086b56dbac31263d3c93  report.md
-4eb6671bc2b80f75be830fc030b8a23f3577aa4500cc20ae8a7c6eda339ed153  report.html
-1f19999131068710c7322b3666d1bb8c73879b0e9c794224479fd69b702d815c  result.json
+a0c3924360d4e14b087f93f18bfc3b78080779ac7ea2ef7f91555a2f09f3abd3  report.md
+9ebeca1102ef69e664b2119f876aa0b1488f7de80799b06e825b53e99d6c5f29  report.html
+676763aa84db940ef1ae379cc392ea3c98281ea8c2a8036fa519f5876891cc09  result.json
 e9a5300beb6db93090e1ae4cf08709a17683adf375b6c7e447533c6204618f79  input_qc.json
 7fa7d2eb2eca615f7884b2f14d83b5548d7c0b838c1826814ea8c50fa20c6ed9  tables/monogenic_findings.tsv
 9d30713a7ae4e103a7597fd446830a02d885af797e7af94a65a37d69ea38d437  tables/pgs_candidates.tsv

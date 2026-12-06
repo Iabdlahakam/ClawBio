@@ -30,6 +30,7 @@ for _p in (str(REPO_ROOT), str(SKILL_DIR)):
 
 import dbr_ancestry  # noqa: E402
 import dbr_clinical  # noqa: E402
+import dbr_clinical_synthesis  # noqa: E402
 import dbr_fixtures  # noqa: E402
 import dbr_gate  # noqa: E402
 import dbr_genotype  # noqa: E402
@@ -164,7 +165,8 @@ def _partition(verified, ensembl, parsed, anc) -> tuple[dict, object]:
 
 
 def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical | None = None, self_reported_ancestry: str | None = None,
-        label: str | None = None, repro_args: list | None = None, write_repro: bool = True) -> dict:
+        label: str | None = None, repro_args: list | None = None, write_repro: bool = True,
+        override_monogenic_triage: bool = False) -> dict:
     input_path, out = Path(input_path), Path(output_dir)
     clinical = clinical or dbr_clinical.Clinical()
     _prepare_output(out)
@@ -183,12 +185,27 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
 
     selection = _selection(oram_verified, verified, t1d_model)
     t1d, t1d_ctx = _t1d(verified, ensembl, gnomad, parsed, anc)
-    mono_full = dbr_monogenic.screen(parsed, verified, ensembl, clinvar)
+    triage = dbr_clinical_synthesis.triage(clinical, t1d, verified, override=override_monogenic_triage)
+    if parsed.kind != "vcf" or triage["screen"]:
+        mono_full = dbr_monogenic.screen(parsed, verified, ensembl, clinvar)
+    else:
+        mono_full = {
+            "status": "NOT_INDICATED", "reason_code": "CLINICAL_TRIAGE", "build": None,
+            "findings": [], "genes": [], "unclassified_sites": 0,
+            "notes": ["Monogenic testing is not indicated on these inputs: " + "; ".join(triage["reasons"]) + "."],
+        }
     part, part_vc = _partition(verified, ensembl, parsed, anc)
     mono = {k: v for k, v in mono_full.items() if k not in ("build", "flipped_strand_sites", "notes")}
     mono["findings"] = [{k: v for k, v in f.items() if k != "strand_flipped"} for f in mono_full["findings"]]
     mono["notes"] = [n for n in mono_full.get("notes", []) if "build" not in n.lower()] if mono_full["status"] == "SCREENED" else mono_full.get("notes", [])
     rec = dbr_clinical.recommend(clinical, mono, {"verdict": t1d["gate"]["verdict"], "lo": (t1d["score"] or {}).get("lo") if t1d["centile"] else None}, verified)
+
+    synthesis = dbr_clinical_synthesis.synthesise(
+        dbr_clinical_synthesis.pattern_for(clinical, triage, mono), dbr_clinical_synthesis.load_evidence(),
+    )
+    synthesis["abstention"] = dbr_clinical_synthesis.next_on_abstention(
+        mono, rec["recommendation"], anc.superpop, t1d, part,
+    ) if synthesis["consistent_with"] is None else None
 
     data = {
         "run_label": label, "synthetic_label": dbr_synthetic.SYNTHETIC_LABEL if label else None,
@@ -196,6 +213,7 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
         "ancestry": {"method": anc.method, "superpop": anc.superpop, "posterior": anc.posterior, "confidence": anc.confidence,
                      "aim_coverage": anc.aim_coverage, "notes": list(anc.notes)},
         "t1d": t1d, "t1d_selection": selection, "monogenic": mono, "partition": part, "recommendation": rec,
+        "monogenic_triage": triage, "clinical_synthesis": synthesis,
         "withheld": verified["withheld"], "unconfirmed": UNCONFIRMED,
         "fixtures": dbr_fixtures.fixture_dates(),
     }
@@ -218,7 +236,8 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
     tables = _write_tables(out, data)
     if write_repro:
         _write_repro(out, [out / "report.md", out / "report.html", out / "result.json", out / "input_qc.json", *tables],
-                     repro_args if repro_args is not None else _args_for(input_path, out, clinical, self_reported_ancestry))
+                     repro_args if repro_args is not None else _args_for(input_path, out, clinical, self_reported_ancestry,
+                                                   override_monogenic_triage))
     return data
 
 
@@ -248,7 +267,8 @@ def _write_tables(out: Path, data: dict) -> list[Path]:
     return files
 
 
-def _args_for(input_path: Path, out: Path, c: dbr_clinical.Clinical, anc: str | None) -> list:
+def _args_for(input_path: Path, out: Path, c: dbr_clinical.Clinical, anc: str | None,
+              override_monogenic_triage: bool = False) -> list:
     a: list = ["--input", ReproPath(input_path, "auto"), "--output", ReproPath(out, "output_dir")]
     for flag, val in (("--age-at-diagnosis", c.age_at_diagnosis), ("--bmi", c.bmi), ("--diabetes-duration-years", c.diabetes_duration_years),
                       ("--self-reported-ancestry", anc)):
@@ -257,6 +277,10 @@ def _args_for(input_path: Path, out: Path, c: dbr_clinical.Clinical, anc: str | 
     for flag, val in (("--autoantibodies", c.autoantibodies), ("--c-peptide", c.c_peptide), ("--family-history", c.family_history)):
         if val != "unknown":
             a += [flag, val]
+    if c.insulin_resistance_pattern:
+        a.append("--insulin-resistance-pattern")
+    if override_monogenic_triage:
+        a.append("--override-monogenic-triage")
     return a
 
 
@@ -322,6 +346,10 @@ def _build_parser() -> argparse.ArgumentParser:
                     help="parent_and_relatives: diabetes in a parent and that parent's first-degree relatives")
     ap.add_argument("--diabetes-duration-years", type=float)
     ap.add_argument("--self-reported-ancestry", choices=list(dbr_ancestry.VALID_SELF_REPORT), help="used when ancestry cannot be inferred (always for a VCF)")
+    ap.add_argument("--insulin-resistance-pattern", action="store_true",
+                    help="clinician-supplied insulin-resistance phenotype")
+    ap.add_argument("--override-monogenic-triage", action="store_true",
+                    help="run the VCF monogenic screen despite clinical triage and report the override")
     return ap
 
 
@@ -336,8 +364,10 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("--input is required unless --demo is given")
     try:
         clinical = dbr_clinical.Clinical(age_at_diagnosis=args.age_at_diagnosis, bmi=args.bmi, autoantibodies=args.autoantibodies, c_peptide=args.c_peptide,
-                                         family_history=args.family_history, diabetes_duration_years=args.diabetes_duration_years)
-        run(args.input, args.output, clinical=clinical, self_reported_ancestry=args.self_reported_ancestry)
+                                         family_history=args.family_history, diabetes_duration_years=args.diabetes_duration_years,
+                                         insulin_resistance_pattern=args.insulin_resistance_pattern)
+        run(args.input, args.output, clinical=clinical, self_reported_ancestry=args.self_reported_ancestry,
+            override_monogenic_triage=args.override_monogenic_triage)
     except (dbr_genotype.GenotypeFileError, ValueError, FileNotFoundError, FileExistsError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

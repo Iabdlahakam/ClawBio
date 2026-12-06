@@ -40,6 +40,8 @@ class Clinical:
     family_history: str = "unknown"                # parent_and_relatives: diabetes in a parent and that parent's first-degree relatives
     diabetes_duration_years: float | None = None
 
+    insulin_resistance_pattern: bool = False    # clinician-supplied phenotype, not inferred from BMI
+
     def __post_init__(self):
         for name, allowed in (("autoantibodies", AB), ("c_peptide", CP), ("family_history", FH)):
             if getattr(self, name) not in allowed:
@@ -72,6 +74,8 @@ def recommend(c: Clinical, mono: dict, t1d: dict, verified: dict) -> dict:
     rules: dict[str, dict] = {}
 
     def add(rule_id: str, text: str, keys: tuple[str, ...], design: bool = False) -> None:
+        if rule_id == "CONFIRM_MODY_TESTING" and mono.get("status") == "NOT_INDICATED":
+            return
         basis = _basis(verified, *keys)
         if basis and not all(b["verified"] for b in basis):
             notes.append(f"Rule {rule_id} not applied: a source sentence it rests on was withheld (could not be found verbatim).")

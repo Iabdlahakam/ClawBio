@@ -151,6 +151,27 @@ def build_blocks(d: dict) -> list:
         b.append(("p", n))
     for c in d["recommendation"]["context"]:
         b.append(("p", f"Context: \"{c['quote']}\" ({c['source']})"))
+    triage = d["monogenic_triage"]
+    if triage["override"]:
+        b.append(("p", "Monogenic triage override requested. The VCF screen remains subject to assay constraints."))
+        if triage["reasons"]:
+            b.append(("p", "Triage reasons: " + "; ".join(triage["reasons"]) + "."))
+    if triage["neonatal_exception"]:
+        b.append(("p", "The verified neonatal genetic-testing rule takes precedence over the clinical triage signals."))
+    s = d["clinical_synthesis"]
+    b.append(("h", 2, "Conditional clinical synthesis"))
+    b.append(("p", s["statement"]))
+    for evidence in s["basis"]:
+        b.append(("p", f'Clinical context: “{evidence["quote"]}” ({evidence["source_url"]})'))
+    for evidence in s["implications"]:
+        b.append(("p", f'{evidence["topic"].capitalize()}: “{evidence["quote"]}” ({evidence["source_url"]})'))
+    if s["withheld"]:
+        b.append(("p", "No verified source is available in this run for: " + ", ".join(s["withheld"]) + "."))
+    if s["abstention"]:
+        b.append(("h", 3, "What could clarify this abstention"))
+        for text in s["abstention"].values():
+            if text:
+                b.append(("p", text))
     b += _t1d_blocks(d["t1d"]) + _selection_blocks(d["t1d_selection"]) + _mono_blocks(d["monogenic"]) + _part_blocks(d["partition"])
     b.append(("h", 2, "Clinical inputs"))
     b.append(("table", ["Input", "Value"], [[k, str(v)] for k, v in d["recommendation"]["inputs"].items()]))

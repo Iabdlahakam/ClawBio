@@ -6,7 +6,8 @@
     "bmi": 34,
     "autoantibodies": "negative",
     "c_peptide": "detectable",
-    "family_history": "unknown"
+    "family_history": "unknown",
+    "insulin_resistance_pattern": true
   },
   "self_reported_ancestry": "EUR",
   "fixture_assumption": "Synthetic EUR input enables GRS2 reporting. The author did not specify ancestry. Both parents were affected, but there is no stated affected first-degree relative of either parent, so the tool's family-history flag is unknown.",

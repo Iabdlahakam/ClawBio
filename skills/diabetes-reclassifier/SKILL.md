@@ -158,6 +158,14 @@ uv run python clawbio.py run diabetes-reclass --input <file> --output <dir>
 uv run python clawbio.py run diabetes-reclass --demo --output <dir>
 ```
 
+## Conditional clinical synthesis and triage
+
+The report can say findings are consistent with a pattern. It quotes only verified published implications after stating the required clinical or laboratory confirmation. It withholds unsupported topics. The quotes describe published findings and are not individual treatment instructions.
+
+Before a VCF variant screen, the clinical triage checks islet autoantibodies, C-peptide, calibrated high GRS2, and a reported insulin-resistance phenotype with negative antibodies and detectable C-peptide. The neonatal testing rule takes precedence. Use `--insulin-resistance-pattern` to record that phenotype and `--override-monogenic-triage` to request the VCF screen despite the triage; the report records the override. Array screening remains unavailable.
+
+When a monogenic candidate remains unresolved, the report can identify accredited molecular testing and explain how family segregation can add evidence. With an unmatched candidate and Middle Eastern ancestry, it states the limits of the local regional frequency evidence.
+
 ## Demo
 
 ```bash

@@ -1,0 +1,4 @@
+# source: https://www.niddk.nih.gov/health-information/diabetes/overview/tests-diagnosis
+# licence: NIH public information
+# retrieved: 2026-12-06
+If autoantibodies for diabetes are found in your blood, you may have type 1 diabetes.

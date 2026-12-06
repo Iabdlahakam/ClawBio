@@ -12,18 +12,20 @@ Run from the ClawBio root.
 uv run pytest skills/diabetes-reclassifier/tests/test_dbr_clinical_validation.py -q -rx
 ```
 
-The observed mismatches are reported as expected failures with field-level
-details. Each test first checks that the differences are exactly the ones
-documented. Any additional, changed, or resolved mismatch fails the test for
-review. The tool was evaluated as shipped.
+At initial validation all cases had documented mismatches. After conditional
+synthesis and triage were added, all five matched the author's benchmark using
+conditional patterns and published context. These results do not establish
+diagnostic performance or clinical utility. The test harness still records any
+explicitly documented remaining mismatch as an expected failure. It fails if the
+observed mismatch differs from that record.
 
-| Synthetic case | What matched | What differed from the author's expectation |
-|---|---|---|
-| GCK-MODY | Returned the pathogenic GCK expert-panel record and recommended accredited-lab confirmation. The report contained no treatment intensification. | No GCK-MODY diagnosis, prognosis, pregnancy-specific management statement, or cascade-testing offer. |
-| HNF1A-MODY | Returned the pathogenic HNF1A expert-panel record and recommended accredited-lab confirmation. | No HNF1A-MODY diagnosis, sulfonylurea-sensitivity statement, supervised transition advice, or microvascular surveillance. |
-| Type 1 | Reported high GRS2, no monogenic match, and no prioritised follow-up test. | No type 1 diagnosis or explicit statement that monogenic testing was unindicated. It ran the VCF monogenic screen. |
-| Type 2 | Reported low GRS2, no monogenic match, and no prioritised follow-up test. | No type 2 diagnosis or explicit statement that monogenic testing was unindicated. It ran the VCF monogenic screen. |
-| Qatari, ambiguous | Both polygenic gates abstained. The HNF1A site remained unclassified, with no diabetes diagnosis or treatment change. The tool suggested confirmatory molecular testing for MODY. | No accredited-lab referral, family segregation study, or explicit statement that regional frequency evidence was insufficient. |
+| Synthetic case | Result after the change |
+|---|---|
+| GCK-MODY | Pathogenic GCK finding and accredited-lab confirmation. Conditional pattern and verified treatment, prognosis, pregnancy, and cascade-testing context. |
+| HNF1A-MODY | Pathogenic HNF1A finding and accredited-lab confirmation. Conditional pattern and verified context on sulfonylurea sensitivity, specialist-supported transition and microvascular surveillance. No individual treatment direction. |
+| Type 1 | Conditional type 1 pattern, high calibrated GRS2, and no monogenic screening by default. |
+| Type 2 | Conditional type 2 pattern, low calibrated GRS2, and no monogenic screening by default. The original insulin-resistance findings are represented by the new clinical input flag. |
+| Qatari, ambiguous | Both score gates abstain and the HNF1A finding stays unclassified. The report names accredited-lab confirmation, explains what family segregation can contribute, and explicitly flags insufficient regional frequency evidence. |
 
 The common-diabetes fixtures use synthetic EUR ancestry because the author
 did not specify ancestry and the high/low GRS2 verdicts require calibration.
