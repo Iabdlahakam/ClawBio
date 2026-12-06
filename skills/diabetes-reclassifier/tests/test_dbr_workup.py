@@ -96,6 +96,8 @@ def test_interpretation_is_conditional_and_ranks_three_diagnoses(demo):
 def test_mody_probability_is_never_invented(demo):
     md = text(demo, "gck_mody")
     assert "not computed" in md.lower()
+    assert "could not be verified" in md.lower() and "mody_calculator_search.md" in md
+    assert "no open-access source exists" not in md.lower()
     assert not re.search(r"MODY probability[^.\n]*\d+(\.\d+)?\s*%", md)
 
 
@@ -127,3 +129,8 @@ def workup_mod(workup):
     workup.Clinical = workup.dbr_clinical.Clinical
     workup.VERIFIED = workup.dbr_sources.load_verified()
     return workup
+
+
+def test_every_case_carries_the_mody_probability_line_once(demo):
+    for case in ("gck_mody", "hnf1a_mody", "type_1", "type_2", "qatari_ambiguous"):
+        assert text(demo, case).lower().count("mody probability: not computed") == 1

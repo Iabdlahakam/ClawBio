@@ -16,6 +16,8 @@ from clawbio.common.report import DISCLAIMER
 ISPAD = "ISPAD 2022 (Greeley et al., doi:10.1111/pedi.13426)"
 MDEP = "ClinGen Monogenic Diabetes Variant Curation Expert Panel"
 PANEL_GENES = "GCK, HNF1A and HNF4A"
+MODY_PROBABILITY_LINE = ("MODY probability: not computed. The coefficients of the published calculator (Shields et al. 2012) could not be verified from a source read in this skill: "
+                         "two searches on 2026-12-06 found the open-access paper, but its page was blocked from automated reading, so no coefficient was checked and none is used (search record: clinical_cases/mody_calculator_search.md).")
 FAMILY = {"parent_and_relatives": "diabetes in a parent and that parent's first-degree relatives", "none": "none reported", "unknown": "not supplied"}
 AB = {"positive": "positive", "negative": "negative", "unknown": "not supplied"}
 CP = {"detectable": "detectable", "undetectable": "undetectable", "unknown": "not supplied"}
@@ -63,7 +65,7 @@ def _entered(case: dict, c: dbr_clinical.Clinical, genetic: str) -> list:
 def _assessment(c: dbr_clinical.Clinical, verified: dict) -> list:
     rows = criteria_rows(c, verified)
     return [("h", 2, "2. Clinical assessment"),
-            ("p", "MODY probability: not computed. The published MODY probability calculator is not curated in this skill, so no probability is shown rather than an invented one."),
+            ("p", MODY_PROBABILITY_LINE),
             ("p", "Published criteria for considering a monogenic cause, each against the information supplied:"),
             ("table", ["Criterion", "Result", "Source"], rows)]
 
