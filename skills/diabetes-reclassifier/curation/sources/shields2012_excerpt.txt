@@ -1,0 +1,38 @@
+# source: Shields BM et al. Diabetologia 2012;55:1265-1272, doi:10.1007/s00125-011-2418-8; open-access copy https://eprints.whiterose.ac.uk/id/eprint/101354/2/MODY.pdf
+# licence: Creative Commons Attribution Noncommercial (stated in the article); excerpt only, for noncommercial research use with attribution
+# retrieved: 2026-12-06
+# extraction: pdftotext -layout (table rows) and -raw (sentences) on the downloaded PDF. Whitespace is normalised and end-of-line hyphenation in the two-column text is rejoined (e.g. 'per- formance' to 'performance'); nothing else is edited. The PDF text layer renders '=' as '0' in places (e.g. 'male01, female02' means 'male=1, female=2'); kept as extracted.
+# not printed in the paper: an intercept or constant (0 matches for 'intercept' and 'constant' in the extracted text). The ESM supplement was not read.
+Table 1 Clinical discriminators in a) type 2 diabetes (T2D) vs MODY and b) type 1 diabetes (T1D) vs MODY logistic regression models
+Model Log OR (β) SE (β) z p value OR (exp[β]) 95% CI OR
+T2D vs MODY model
+Age at diagnosis (years) −0.32 0.03 −9.27 <0.0001 0.73 0.68, 0.78
+BMI (kg/m2) −0.23 0.03 −7.29 <0.0001 0.79 0.74, 0.84
+HbA1c (%)a −0.63 0.13 −4.89 <0.0001 0.53 0.41, 0.68
+Parent diabetic 1.74 0.42 4.21 <0.0001 5.74 2.61, 13.37
+Age (years) −0.04 0.01 −2.64 0.008 0.97 0.94, 0.99
+Insulin or OHA treated −1.0 0.44 −2.26 0.024 0.37 0.15, 0.87
+Sex (male01, female02) 0.69 0.34 2.05 0.04 2.00 1.03, 3.93
+T1D vs MODY model
+Parent diabetic 3.14 0.34 9.12 <0.0001 23.11 12.10, 46.91
+Age (years) −0.08 0.01 −6.86 <0.0001 0.92 0.90, 0.94
+HbA1c (%)b −0.66 0.10 −6.31 <0.0001 0.52 0.42, 0.63
+Age at diagnosis (years) 0.10 0.02 4.25 <0.0001 1.11 1.06, 1.16
+Sex (male01, female02) 1.31 0.35 3.71 0.0002 3.72 1.89, 7.61
+Table 2 Sensitivity, specificity, likelihood ratio and post-test probability for MODY for different cut-offs obtained in a) type 2 diabetes (T2D) vs MODY and b) type 1 diabetes (T1D) vs MODY
+10 20 30 40 50 60 70 80 90
+Sensitivity/ 99/73 97/82 97/86 96/91 94/92 92/95 90/97 86/98 80/99
+specificity (%)
+LR+ for MODYa 3.7 (3.1, 4.4) 5.5 (4.4, 7.0) 6.7 (5.1, 8.8) 10.2 (7.2, 14.3) 11.6 (8.0, 16.7) 17.3 (10.9, 27.5) 28.6 (15.5, 52.7) 34.4 (17.4, 68.3) 63.9 (24.1, 169.4)
+PPV for MODYb (%) 15.1 21.0 24.4 32.9 35.8 45.5 58.0 62.4 75.5
+Sensitivity/ 96/65 94/76 91/85 87/88 83/91 80/93 73/94 66/97 50/99.6
+LR+ for MODYa 2.8 (2.4, 3.3) 3.8 (3.1, 4.7) 5.9 (4.5, 7.8) 7.3 (5.3, 10.2) 9.6 (6.5, 14.2) 11.1 (7.2, 17.0) 12.7 (7.8, 20.6) 20.4 (10.6, 39.2) 138.2 (19.4, 983.3)
+PPV for MODYb (%) 1.9 2.6 4.0 4.9 6.4 7.2 8.2 12.6 49.4
+Positive predictive value (PPV; post-test probability) for MODY0(sensitivity×prevalence)/[(sensitivity×prevalence)+([1–specificity]×[1−prevalence])], assuming prevalences for MODY of 4.6% for the T2D vs MODY and 0.7% for T1D vs MODY models, respectively
+In patients who are not treated with insulin within 6 months of diagnosis, post-test probabilities of >25% would be appropriate to trigger genetic testing. In patients who are treated with insulin within 6 months of diagnosis, a lower post-test probability of >10% could be considered appropriate
+The model should be validated in different settings and populations, particularly as our dataset comprised solely white Europeans. The performance of the model in other populations could vary considerably
+The equations obtained from both logistic regression models were used to produce a web-based version of the models now available at www.diabetesgenes.org.
+For patients who are treated with insulin within 6 months of diagnosis, the type 1 diabetes vs MODYequation will be applied to their clinical features, otherwise the type 2 diabetes vs MODY equation will be applied
+The clinical features of a particular patient diagnosed ≤35 years can be entered into this online form.
+This article is distributed under the terms of the Creative Commons Attribution Noncommercial License which permits any noncommercial use, distribution, and reproduction in any medium, provided the original author(s) and source are credited.
+0.7% and 4.6% for the type 1 diabetes vs MODY and type 2 diabetes vs MODY models, respectively
