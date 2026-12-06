@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC CLINICAL VALIDATION FIXTURE (hnf1a_mody)",
+  "clinical": {
+    "age_at_diagnosis": 17,
+    "bmi": 23,
+    "autoantibodies": "negative",
+    "c_peptide": "detectable",
+    "family_history": "parent_and_relatives",
+    "diabetes_duration_years": 2
+  },
+  "self_reported_ancestry": null,
+  "author_context": "19M, BMI 23. Presented with glycosuria and osmotic symptoms at 17. Fasting glucose initially near-normal, with a marked postprandial rise. Diabetes in father (diagnosed at 22), paternal aunt and paternal grandfather. Autoantibodies negative. C-peptide 0.8 nmol/L two years after diagnosis. On basal-bolus insulin. Low hsCRP.",
+  "variant": {
+    "gene": "HNF1A",
+    "author_description": "Pathogenic",
+    "fixture_allele": "NM_000545.8(HNF1A):c.815G>A (p.Arg272His)",
+    "source": "https://www.ncbi.nlm.nih.gov/clinvar/variation/14931/"
+  }
+}

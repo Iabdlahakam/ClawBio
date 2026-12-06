@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC CLINICAL VALIDATION FIXTURE (type_2)",
+  "clinical": {
+    "age_at_diagnosis": 52,
+    "bmi": 34,
+    "autoantibodies": "negative",
+    "c_peptide": "detectable",
+    "family_history": "unknown"
+  },
+  "self_reported_ancestry": "EUR",
+  "fixture_assumption": "Synthetic EUR input enables GRS2 reporting. The author did not specify ancestry. Both parents were affected, but there is no stated affected first-degree relative of either parent, so the tool's family-history flag is unknown.",
+  "author_context": "52M, BMI 34, waist 112 cm, acanthosis nigricans, hypertension and dyslipidaemia. HbA1c 8.2% (66 mmol/mol) at diagnosis. Autoantibodies negative. C-peptide 1.6 nmol/L (elevated). Both parents developed diabetes in their fifties.",
+  "variant": null
+}

@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC CLINICAL VALIDATION FIXTURE (gck_mody)",
+  "clinical": {
+    "bmi": 22,
+    "autoantibodies": "negative",
+    "c_peptide": "detectable",
+    "family_history": "parent_and_relatives"
+  },
+  "self_reported_ancestry": null,
+  "author_context": "24F, BMI 22. Fasting glucose 6.4 mmol/L on pre-employment screening and HbA1c 6.3% (45 mmol/mol). Prior readings over four years were 5.9–6.7 mmol/L, with no progression. Father and paternal grandmother have mild diabetes without treatment or complications. Autoantibodies negative. C-peptide 0.7 nmol/L (normal). Not pregnant.",
+  "variant": {
+    "gene": "GCK",
+    "author_description": "Pathogenic missense",
+    "fixture_allele": "NM_000162.5(GCK):c.683C>T (p.Thr228Met)",
+    "source": "https://www.ncbi.nlm.nih.gov/clinvar/variation/16134/"
+  }
+}

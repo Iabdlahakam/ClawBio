@@ -1,0 +1,19 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC CLINICAL VALIDATION FIXTURE (qatari_ambiguous)",
+  "clinical": {
+    "age_at_diagnosis": 26,
+    "bmi": 29,
+    "autoantibodies": "negative",
+    "c_peptide": "detectable",
+    "family_history": "parent_and_relatives"
+  },
+  "self_reported_ancestry": "MID",
+  "author_context": "28F, BMI 29, Qatari. Gestational diabetes at 26 persisted postpartum. Mother and maternal grandmother diagnosed in their thirties and managed on oral agents. Parents are first cousins. Autoantibodies negative. C-peptide 0.55 nmol/L (low-normal). On metformin, HbA1c 7.4% (57 mmol/mol).",
+  "variant": {
+    "gene": "HNF1A",
+    "author_description": "Missense VUS with no Middle Eastern gnomAD observation, ClinVar entry or regional report in the scenario.",
+    "fixture_allele": "Synthetic alternate at the HNF1A c.815 coding site, distinct from the pathogenic allele in the HNF1A-MODY case.",
+    "fixture_assumption": "The alternate has no match in the pinned expert-panel fixture. The missing external evidence is an author-supplied scenario condition, not a database absence claim for this allele."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "label": "SYNTHETIC CLINICAL VALIDATION FIXTURE (type_1)",
+  "clinical": {
+    "age_at_diagnosis": 14,
+    "bmi": 19,
+    "autoantibodies": "positive",
+    "c_peptide": "undetectable",
+    "family_history": "none"
+  },
+  "self_reported_ancestry": "EUR",
+  "fixture_assumption": "Synthetic EUR input enables GRS2 reporting. The author did not specify ancestry.",
+  "author_context": "14F, BMI 19. Three weeks of polyuria and polydipsia with 6 kg weight loss, presenting in DKA. GAD and IA-2 positive. C-peptide undetectable. No family history of diabetes.",
+  "variant": null
+}
