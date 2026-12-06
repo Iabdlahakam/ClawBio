@@ -31,6 +31,8 @@ for _p in (str(REPO_ROOT), str(SKILL_DIR)):
 import dbr_ancestry  # noqa: E402
 import dbr_clinical  # noqa: E402
 import dbr_clinical_synthesis  # noqa: E402
+import dbr_reference  # noqa: E402
+import dbr_workup  # noqa: E402
 import dbr_fixtures  # noqa: E402
 import dbr_gate  # noqa: E402
 import dbr_genotype  # noqa: E402
@@ -333,6 +335,40 @@ def run_demo(out: Path) -> dict:
     return results
 
 
+CLINICAL_CASES = SKILL_DIR / "clinical_cases"
+
+
+def run_clinical_demo(out: Path) -> dict:
+    """The five synthetic clinical cases, each written as a clinical workup (report.md) beside the technical report."""
+    out = Path(out)
+    _prepare_output(out)
+    cases = json.loads((CLINICAL_CASES / "cases.json").read_text(encoding="utf-8"))["cases"]
+    reference = dbr_reference.load_reference()
+    results = {}
+    for case in cases:
+        sub, vcf = out / case["name"], CLINICAL_CASES / case["file"]
+        data = run(vcf, sub, clinical=dbr_clinical.Clinical(**case["clinical"]), self_reported_ancestry=case["ancestry"], label=f"SYNTHETIC clinical case {case['name']}", write_repro=False)
+        for ext in ("md", "html"):
+            (sub / f"report.{ext}").replace(sub / f"technical_report.{ext}")
+        blocks = dbr_workup.build_workup_blocks(data, case, reference)
+        write_text_lf_atomic(sub / "report.md", dbr_report.render_markdown(blocks))
+        write_text_lf_atomic(sub / "report.html", dbr_report.render_html(blocks))
+        results[case["name"]] = data
+    index = [[c["entered"]["title"], f"[report]({c['name']}/report.md)"] for c in cases]
+    blocks = [("h", 1, "Diabetes clinical workup: demo"), ("banner", dbr_synthetic.SYNTHETIC_LABEL),
+              ("p", "Five synthetic clinical cases, each written as a workup: data entered, clinical assessment, gate decision, genetics, interpretation. technical_report.md in each folder holds the module-by-module output."),
+              ("table", ["Case", "Workup"], index), ("h", 2, "Disclaimer"), ("p", DISCLAIMER)]
+    write_text_lf_atomic(out / "report.md", dbr_report.render_markdown(blocks))
+    write_text_lf_atomic(out / "report.html", dbr_report.render_html(blocks))
+    envelope = {"skill": SKILL, "version": skill_version(__file__), "summary": {"scenarios": sorted(results)}, "data": {"runs": sorted(results)}, "disclaimer": DISCLAIMER}
+    write_text_lf_atomic(out / "result.json", json.dumps(envelope, indent=2, sort_keys=True) + "\n")
+    files = [out / "report.md", out / "report.html", out / "result.json"]
+    for n in results:
+        files += [out / n / f for f in ("report.md", "report.html", "technical_report.md", "technical_report.html", "result.json", "input_qc.json")]
+    _write_repro(out, files, ["--demo", "--output", ReproPath(out, "output_dir")])
+    return results
+
+
 def _build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--input", type=Path, help="a VCF (.vcf or .vcf.gz) or 23andMe / AncestryDNA raw data (.txt or .gz; reduced function: no monogenic screen)")
@@ -357,7 +393,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = _build_parser()
     args = ap.parse_args(argv)
     if args.demo:
-        run_demo(args.output)
+        run_clinical_demo(args.output)
         print(f"Demo written to {args.output}")
         return 0
     if not args.input:

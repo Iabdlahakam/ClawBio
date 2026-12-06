@@ -172,7 +172,7 @@ When a monogenic candidate remains unresolved, the report can identify accredite
 uv run python clawbio.py run diabetes-reclass --demo --output /tmp/dbr_demo
 ```
 
-Expected output: five synthetic genomes, each in its own folder (high type 1 risk, low type 1 risk, one expert-panel GCK variant, a DTC array, and a non-European ancestry that abstains), plus an index report. All demo genomes are written by `dbr_make_examples.py` from the skill's own panels and say SYNTHETIC in their header; a test checks the committed files equal what the generator writes.
+Expected output: five synthetic clinical cases (GCK-MODY, HNF1A-MODY, type 1, type 2, an ambiguous Qatari case), each in its own folder with `report.md` written as a clinical workup (data entered, clinical assessment, gate decision, genetic data or variant analysis, interpretation) and `technical_report.md` holding the module-by-module output, plus an index report. The cases and their VCFs are in `clinical_cases/` and say SYNTHETIC; the four technical genomes in `examples/` remain what `dbr_make_examples.py` writes and `run_demo()` runs. The MODY probability from the published calculator is not curated here, so the workup says it is not computed.
 
 ## Algorithm / Methodology
 
