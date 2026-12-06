@@ -123,12 +123,43 @@ def test_a_genome_with_none_of_the_panel_variants_gets_no_score_not_a_reference_
     assert d["t1d"]["score"] is None and "NO_PANEL_RECORDS" in d["t1d"]["withheld_reason"]
 
 
-def test_a_missing_dr_dq_tag_gives_no_score(ctx, synth, pipeline, clinical, tmp_path):
-    f = genome(ctx, synth, tmp_path, synth.profile_t1d_high(ctx["tm"]), fmt="23andme", build=37)
-    lines = [ln for ln in f.read_text().splitlines() if not ln.startswith(synth.DR3)]
-    f.write_text("\n".join(lines) + "\n")
+def test_an_unusable_dr_dq_tag_gives_no_score(ctx, synth, pipeline, clinical, tmp_path):
+    """A VCF site that is absent is assumed reference by design, so the tag is made unusable by giving its record alleles that are not the panel's."""
+    f = genome(ctx, synth, tmp_path, synth.profile_t1d_high(ctx["tm"]))
+    rows = []
+    for ln in f.read_text().splitlines():
+        c = ln.split("\t")
+        if len(c) > 4 and c[2] == synth.DR3:
+            c[3], c[4] = "A", "C"
+        rows.append("\t".join(c))
+    f.write_text("\n".join(rows) + "\n")
     d = run(pipeline, clinical, f, tmp_path / "o")
     assert d["t1d"]["score"] is None and "MISSING_DRDQ" in d["t1d"]["withheld_reason"]
+
+
+@pytest.mark.parametrize("profile", ["profile_t1d_high", "profile_t1d_low", "profile_neutral"])
+def test_the_array_path_is_unsupported_for_the_type_1_score_with_the_reason_whatever_the_genotype(ctx, synth, pipeline, clinical, tmp_path, profile):
+    f = genome(ctx, synth, tmp_path, getattr(synth, profile)(ctx["tm"]), fmt="23andme", build=37)
+    d = run(pipeline, clinical, f, tmp_path / "o")
+    t = d["t1d"]
+    assert t["score"] is None and t["centile"] is None
+    assert t["input"]["verdict"] == "UNSUPPORTED" and t["input"]["reason_code"] == "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE"
+    assert t["input"]["strand_ambiguous_tags"] == ["rs12527228", "rs17843689", "rs1794265", "rs9275490"]
+    assert set(t["input"]["tag_status"]) == {h.marker for h in ctx["tm"].haps if h.marker}
+    assert t["withheld_reason"].startswith("UNSUPPORTED_INPUT")
+    md = (tmp_path / "o" / "report.md").read_text()
+    assert "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE" in md and "rs17843689" in md and "not scored from an array" in md.lower()
+
+
+def test_the_array_path_still_runs_ancestry_and_the_partitioned_score(ctx, synth, pipeline, clinical, tmp_path):
+    f = genome(ctx, synth, tmp_path, synth.profile_t1d_high(ctx["tm"]), fmt="23andme", build=37)
+    d = run(pipeline, clinical, f, tmp_path / "o")
+    assert d["ancestry"]["superpop"] == "EUR" and d["partition"]["gate"]["verdict"] == "REPORT" and d["partition"]["clusters"]
+
+
+def test_a_vcf_is_supported_for_the_type_1_score(ctx, synth, pipeline, clinical, tmp_path):
+    d = run(pipeline, clinical, genome(ctx, synth, tmp_path, synth.profile_t1d_high(ctx["tm"])), tmp_path / "o")
+    assert d["t1d"]["input"]["verdict"] == "SUPPORTED" and d["t1d"]["score"] is not None
 
 
 def test_every_output_carries_the_disclaimer_and_no_absolute_input_path(ctx, synth, pipeline, clinical, tmp_path):

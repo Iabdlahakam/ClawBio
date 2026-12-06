@@ -55,10 +55,10 @@ UNCONFIRMED = [
     "Indels are matched on a trimmed representation, not left- or right-aligned against the genome: a differently spelled repeat indel can be missed. A miss is not a negative.",
     "Variants with no expert-panel record are only counted. No generic ACMG classification is attempted.",
     "The high-T1D-score threshold, the recommendation order and the dominant-process rule are design choices of this skill, not published rules.",
-    "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score comes from the PGS Catalog instead; whether the papers validated it in non-European cohorts was not checked.",
-    "The choice among catalogue scores, the MHC rule inside it and the 90% coverage threshold are design choices of this skill, not published rules. With 7 variants the threshold means every one must be found.",
-    "Whether an exome VCF contains the chosen score's variants was not measured (no exome target file was available): they are non-coding tag variants, so a sparse file is likely to be refused. A site absent from a VCF is counted missing, never assumed reference.",
-    "A homozygous array call at a palindromic variant (rs689) cannot be placed on a strand, so it counts as missing and an array genome is often refused; a VCF carries REF and resolves it.",
+    "Oram 2016 / Patel 2016 are not open access: only their PubMed abstracts were quoted, so the Oram weights are not curated. The type 1 score is GRS2 (Sharp 2019, PGS000024), chosen by the rules in the report; whether its papers validated it in every ancestry the catalogue lists was not checked beyond the catalogue's own records.",
+    "The selection rules, the ranking by evaluation sample size, the MHC rule and the 0.005 weight tolerance of the catalogue cross-check are design choices of this skill, not published rules. The rules were revised after the first run: see the selection history in the report.",
+    "The type 1 score is not reported from an array (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE): four DR-DQ tag SNPs can read two ways on opposite strands without a REF base. Whether a given consumer array carries all 14 tag probes was not checked.",
+    "Whether an exome VCF contains the 14 DR-DQ tag SNPs and the other score variants was not measured (no exome target file was available). A missing DR-DQ tag withholds the score.",
     "ADA 2025 Standards full text could not be used; the recommendation rules quote ISPAD 2022 (paediatric) guidance.",
 ]
 
@@ -93,9 +93,14 @@ def _t1d(verified, ensembl, gnomad, parsed, anc) -> tuple[dict, dict]:
     model = dbr_t1d.build_model(verified, ensembl, gnomad)
     vc = dbr_genotype.call_panel(parsed, model.panel(), assume_reference_if_absent=parsed.kind == "vcf")
     gate = dbr_gate.t1d_verdict(verified, anc)
-    out: dict = {"gate": gate, "score": None, "centile": None, "evidence_grade": None}
+    amb = model.strand_ambiguous_tags()
+    inp = dbr_gate.t1d_input_verdict(parsed.kind, amb)
+    out: dict = {"gate": gate, "input": {**inp, "strand_ambiguous_tags": amb}, "score": None, "centile": None, "evidence_grade": None}
     observed = sum(1 for c in vc.calls.values() if c.status == "ok")
-    if gate["verdict"] == "ABSTAIN":
+    if inp["verdict"] == "UNSUPPORTED":
+        out["input"]["tag_status"] = {h.marker: vc.calls[h.marker].status for h in model.haps if h.marker in vc.calls}
+        out["withheld_reason"] = f"UNSUPPORTED_INPUT {inp['reason_code']}: {dbr_gate.REASONS[inp['reason_code']]}"
+    elif gate["verdict"] == "ABSTAIN":
         out["withheld_reason"] = "Abstained: no score is computed or shown."
     elif observed == 0:
         out["withheld_reason"] = "No panel variant was observed in this file (NO_PANEL_RECORDS): a score from nothing would be an invented one."
@@ -113,53 +118,33 @@ def _t1d(verified, ensembl, gnomad, parsed, anc) -> tuple[dict, dict]:
     return out, {"calls": vc, "model": model}
 
 
-def _pgs(oram_verified, anc, parsed) -> tuple[dict, object | None]:
-    """Module 1: a type 1 diabetes score taken from the PGS Catalog harmonised file (dbr_pgs). Weights are the catalogue's, not curated from a paper."""
+def _selection(oram_verified, verified, t1d_model) -> dict:
+    """Provenance for the choice of the type 1 score: the catalogue comparison, the rules and their history, the gate by ancestry, the catalogue's own
+    evaluations of the chosen score and a cross-check of the curated weights against the catalogue file. Nothing here is scored."""
     cands = dbr_pgs.load_candidates()
     sel = dbr_pgs.select_candidate(cands["candidates"])
-    gate = dbr_gate.oram_verdict(oram_verified, anc)
-    oram_model = dbr_oram.build_model(oram_verified, {})
-    by = {c["id"]: c for c in cands["candidates"]}
+    chosen = sel["chosen"]
     compact = [{"pgs_id": c["id"], "name": c["name"], "variants": c["variants_number"], "hla_rows": c["hla_rows"], "scoreable_rows": c["scoreable_rows"],
-                "mhc_snps": c["mhc_snps"], "dev_ancestry": c["dev_ancestry"], "dev_cohorts": c["dev_cohorts"], "eval_ancestry": c["eval_ancestry"],
-                "eval_cohorts": c["eval_cohorts"], "publication": f"{c['publication']['firstauthor']} {(c['publication']['date_publication'] or '')[:4]} doi:{c['publication']['doi']}",
-                "inspected": c["inspected"], "passes": t["passes"], "failed": t["failed"]} for c, t in zip(sorted(cands["candidates"], key=lambda x: x["id"]), sel["table"])]
-    out: dict = {"selection": {"chosen": sel["chosen"], "reason": sel["reason"], "rules": sel["rules"], "table": sel["table"], "retrieved": cands["retrieved"],
-                               "source": cands["source"], "trait": cands["trait"], "n_scores": len(cands["candidates"])},
-                 "candidates": compact, "license": cands["candidates"][0]["license"], "gate": gate,
-                 "published": dbr_oram.published(oram_verified),
-                 "cutoffs": {"t1d": dbr_oram._val(oram_verified["cutoffs"]["t1d"]), "t2d": dbr_oram._val(oram_verified["cutoffs"]["t2d"]), "applied": False,
-                             "quote": oram_verified["cutoffs"]["t1d"].get("quote"), "quote_t2d": oram_verified["cutoffs"]["t2d"].get("quote")},
-                 "oram_paper_weights": {"status": oram_model.withheld_reason, "explanation": dbr_oram.withheld_explanation(oram_verified, oram_model)},
-                 "sources": {k: {f: m[f] for f in ("citation", "pmid", "url", "licence", "retrieved")} for k, m in oram_verified["sources"].items()},
-                 "withheld": oram_verified["withheld"]}
-    if sel["chosen"] is None:
-        out.update(score_meta=None, percentile={"available": False, "reason": "No catalogue score passed the selection rules."},
-                   score={"status": "NO_SCORE", "reason": "NO_CANDIDATE_PASSES", "known": None, "lo": None, "hi": None, "coverage": None, "n_observed": 0, "n_expected": None,
-                          "min_coverage": dbr_oram.MIN_COVERAGE, "missing": [], "missing_reasons": {}})
-        out["cutoffs"]["reason"] = "No score was computed."
-        return out, None
-    sc = dbr_pgs.load_score(sel["chosen"])
-    c = by[sel["chosen"]]
-    vc = dbr_genotype.call_panel(parsed, sc.model.panel(), assume_reference_if_absent=parsed.kind == "vcf")
-    r = dbr_pgs.score_from_calls(sc, vc)
-    score = {"status": r.status, "reason": r.reason, "known": None, "lo": None, "hi": None, "coverage": round(r.coverage, 6), "n_observed": r.n_observed,
-             "n_expected": r.n_expected, "found": r.observed, "min_coverage": dbr_oram.MIN_COVERAGE, "missing": r.missing,
-             "missing_reasons": {k: r.detail["call_status"].get(k, "not_found") for k in r.missing}}
-    if r.status == "SCORED":
-        if gate["verdict"] == "ABSTAIN":
-            score["status"], score["reason"] = "ABSTAIN", gate["reason_code"]
-        else:
-            score.update(known=round(r.known, 6), lo=round(r.lo, 6), hi=round(r.hi, 6))
-    out["score"] = score
-    out["score_meta"] = {"pgs_id": c["id"], "name": c["name"], "variants_number": c["variants_number"], "publication": c["publication"], "weight_type": c["weight_type"],
-                         "dev_n": c["dev_n"], "dev_cohorts": c["dev_cohorts"], "dev_ancestry": c["dev_ancestry"], "eval_ancestry": c["eval_ancestry"],
-                         "eval_cohorts": c["eval_cohorts"], "auroc": c["performance"]["auroc"], "files": {b: {"sha256": f["sha256"], "url": f["url"]} for b, f in c["files"].items()},
-                         "scoring_file_retrieved": cands["retrieved"]}
-    out["percentile"] = dbr_pgs.reference_distribution(cands, c["id"])
-    out["cutoffs"]["reason"] = (f"The cut-offs 0.280 and 0.234 are published for the Oram 2016 30-variant score on that paper's own scale. This is {c['id']} ({c['name']}), a different score "
-                                f"on the catalogue's own weight scale (weight type: {c['weight_type'] or 'not reported'}), so they are shown as published context and not applied.")
-    return out, vc
+                "mhc_snps": c["mhc_snps"], "dev_n": c["dev_n"], "dev_ancestry": c["dev_ancestry"], "dev_cohorts": c["dev_cohorts"], "eval_ancestry": c["eval_ancestry"],
+                "eval_cohorts": c["eval_cohorts"], "evidence_n": t["evidence_n"], "best_auroc": t["best_auroc"],
+                "publication": f"{c['publication']['firstauthor']} {(c['publication']['date_publication'] or '')[:4]} doi:{c['publication']['doi']}",
+                "inspected": c["inspected"], "passes": t["passes"], "failed": t["failed"]}
+               for c, t in zip(sorted(cands["candidates"], key=lambda x: x["id"]), sel["table"])]
+    oram_model = dbr_oram.build_model(oram_verified, {})
+    out: dict = {"selection": {"chosen": chosen, "reason": sel["reason"], "rules": sel["rules"], "ranking": sel["ranking"], "history": sel["history"], "table": sel["table"],
+                               "retrieved": cands["retrieved"], "source": cands["source"], "trait": cands["trait"], "n_scores": len(cands["candidates"])},
+                 "candidates": compact, "license": cands["candidates"][0]["license"], "implemented_by": dbr_pgs.IMPLEMENTED.get(chosen),
+                 "gate_table": dbr_gate.gate_table(verified),
+                 "evaluations_by_ancestry": dbr_pgs.evaluations_by_ancestry(cands, chosen) if chosen else {},
+                 "crosscheck": dbr_pgs.crosscheck_grs2(t1d_model, dbr_pgs.read_fixture_scoring(chosen, "GRCh37")) if chosen == "PGS000024" else None,
+                 "percentile_note": ("The PGS Catalog provides no reference distribution for the chosen score or for any of the " f"{len(cands['candidates'])} type 1 diabetes scores "
+                                     f"({cands['performance_scan']['n_records']} performance records, retrieved {cands['retrieved']}); the centile bracket reported with the score comes from "
+                                     "Table 1 of Sharp 2019 (UK Biobank European population), not from the catalogue."),
+                 "oram_context": {"published": dbr_oram.published(oram_verified), "weights_status": oram_model.withheld_reason,
+                                  "explanation": dbr_oram.withheld_explanation(oram_verified, oram_model),
+                                  "sources": {k: {f: m[f] for f in ("citation", "pmid", "url", "licence", "retrieved")} for k, m in oram_verified["sources"].items()},
+                                  "note": "Published context from the PubMed abstracts, not applied: the Oram 2016 weights are not curated and the cut-offs belong to that score on its own scale."}}
+    return out
 
 
 def _partition(verified, ensembl, parsed, anc) -> tuple[dict, object]:
@@ -189,17 +174,14 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
 
     t1d_model = dbr_t1d.build_model(verified, ensembl, gnomad)
     part_model = dbr_partition.build_model(verified, ensembl)
-    pgs_cands = dbr_pgs.load_candidates()
-    chosen = dbr_pgs.select_candidate(pgs_cands["candidates"])["chosen"]
-    pgs_panel = dbr_pgs.load_score(chosen).model.panel() if chosen else {}
-    panel_pos = {(v["chrom"], v[b]) for pnl in (t1d_model.panel(), part_model.panel(), pgs_panel) for v in pnl.values() for b in ("GRCh37", "GRCh38") if v.get(b)}
+    panel_pos = {(v["chrom"], v[b]) for pnl in (t1d_model.panel(), part_model.panel()) for v in pnl.values() for b in ("GRCh37", "GRCh38") if v.get(b)}
     keep = dbr_monogenic.keep_predicate(ensembl, ("GCK", "HNF1A", "HNF4A", "BLK", "KLF11", "PAX4", "APPL1"), extra=lambda c, p: (c, p) in panel_pos, clinvar=clinvar)
     parsed = dbr_genotype.parse_genotype_file(input_path, keep=keep)
 
     panel = dbr_ancestry.bundled_panel()
     anc = dbr_ancestry.call_ancestry(dbr_genotype.resolve_panel(parsed, panel), self_reported_ancestry, panel)
 
-    pgs, pgs_vc = _pgs(oram_verified, anc, parsed)
+    selection = _selection(oram_verified, verified, t1d_model)
     t1d, t1d_ctx = _t1d(verified, ensembl, gnomad, parsed, anc)
     mono_full = dbr_monogenic.screen(parsed, verified, ensembl, clinvar)
     part, part_vc = _partition(verified, ensembl, parsed, anc)
@@ -213,11 +195,11 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
         "assay": dbr_gate.assay_verdict(parsed.kind),
         "ancestry": {"method": anc.method, "superpop": anc.superpop, "posterior": anc.posterior, "confidence": anc.confidence,
                      "aim_coverage": anc.aim_coverage, "notes": list(anc.notes)},
-        "t1d": t1d, "t1d_pgs": pgs, "monogenic": mono, "partition": part, "recommendation": rec,
+        "t1d": t1d, "t1d_selection": selection, "monogenic": mono, "partition": part, "recommendation": rec,
         "withheld": verified["withheld"], "unconfirmed": UNCONFIRMED,
         "fixtures": dbr_fixtures.fixture_dates(),
     }
-    summary = {"t1d_verdict": t1d["gate"]["verdict"], "pgs_score": pgs["score"]["status"], "monogenic_status": mono["status"], "partition_verdict": part["gate"]["verdict"],
+    summary = {"t1d_verdict": t1d["gate"]["verdict"], "monogenic_status": mono["status"], "partition_verdict": part["gate"]["verdict"],
                "recommendation": rec["recommendation"]["id"], "ancestry": anc.superpop, "synthetic": bool(label)}
     envelope = {"skill": SKILL, "version": skill_version(__file__), "summary": summary, "data": data, "disclaimer": DISCLAIMER}
     write_text_lf_atomic(out / "result.json", json.dumps(envelope, indent=2, sort_keys=True, default=str) + "\n")
@@ -230,7 +212,6 @@ def run(input_path: Path, output_dir: Path, *, clinical: dbr_clinical.Clinical |
           "monogenic_build": mono_full.get("build"), "monogenic_notes": mono_full.get("notes", []), "flipped_strand_sites": mono_full.get("flipped_strand_sites", 0),
           "n_calls_read": len(parsed.calls), "n_vcf_records_kept": len(parsed.records), "n_no_call": parsed.n_no_call,
           "t1d_call_status": {s: sum(1 for c in vc_t.calls.values() if c.status == s) for s in sorted({c.status for c in vc_t.calls.values()})},
-          "pgs_call_status": {st: sum(1 for c in pgs_vc.calls.values() if c.status == st) for st in sorted({c.status for c in pgs_vc.calls.values()})} if pgs_vc else {},
           "partition_call_status": {s: sum(1 for c in part_vc.calls.values() if c.status == s) for s in sorted({c.status for c in part_vc.calls.values()})},
           "strand_flipped_t1d": sorted(r for r, c in vc_t.calls.items() if c.strand == "flipped")}
     write_text_lf_atomic(out / "input_qc.json", json.dumps(qc, indent=2, sort_keys=True) + "\n")
@@ -250,11 +231,11 @@ def _write_tables(out: Path, data: dict) -> list[Path]:
     write_text_lf_atomic(p, "\n".join(lines) + "\n")
     files.append(p)
     p = out / "tables" / "pgs_candidates.tsv"
-    lines = ["pgs_id\tname\tvariants\thla_rows\tscoreable_rows\tmhc_snps\tdev_ancestry\tdev_cohorts\teval_ancestry\teval_cohorts\tpublication\tpasses_rules\tfailed_rules"]
-    for c in data["t1d_pgs"]["candidates"]:
+    lines = ["pgs_id\tname\tvariants\thla_rows\tscoreable_rows\tmhc_snps\tdev_ancestry\tdev_cohorts\teval_ancestry\teval_cohorts\tlargest_auroc_sample\tbest_auroc_in_it\tpublication\tpasses_rules\tfailed_rules"]
+    for c in data["t1d_selection"]["candidates"]:
         j = lambda v: "not inspected" if v is None else str(v)
         lines.append("\t".join([c["pgs_id"], c["name"], str(c["variants"]), j(c["hla_rows"]), j(c["scoreable_rows"]), j(c["mhc_snps"]), json.dumps(c["dev_ancestry"]),
-                                ",".join(c["dev_cohorts"]) or "not reported", json.dumps(c["eval_ancestry"]), ",".join(c["eval_cohorts"]) or "not reported", c["publication"],
+                                ",".join(c["dev_cohorts"]) or "not reported", json.dumps(c["eval_ancestry"]), ",".join(c["eval_cohorts"]) or "not reported", j(c["evidence_n"]), j(c["best_auroc"]), c["publication"],
                                 str(c["passes"]), ",".join(c["failed"])]))
     write_text_lf_atomic(p, "\n".join(lines) + "\n")
     files.append(p)

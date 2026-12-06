@@ -13,7 +13,7 @@ from hypothesis import given, strategies as st
 SKILL = Path(__file__).resolve().parent.parent
 REQUIRED_RULES = {"strand_guessing", "source_quote_not_checked", "african_ancestry_reported", "array_screened", "refuted_genes_not_listed",
                   "classification_rederived", "partition_dominance_without_separation", "medicine_advice_added", "abstain_still_scores",
-                  "protective_allele_read_literally", "disclaimer_dropped", "vus_is_a_finding"}
+                  "protective_allele_read_literally", "disclaimer_dropped", "vus_is_a_finding", "array_scored_for_type1", "hla_row_counted_as_coverable"}
 
 
 @pytest.fixture(scope="module")

@@ -613,7 +613,7 @@ SKILLS = {
     "diabetes-reclass": {
         "script": SKILLS_DIR / "diabetes-reclassifier" / "diabetes_reclassifier.py",
         "demo_args": ["--demo"],
-        "description": "Diabetes reclassifier: type 1 genetic risk score (GRS2) with interval and published centile bracket, ClinGen MDEP monogenic diabetes screen (VCF only, expert-panel classifications returned unchanged), partitioned polygenic scores, and one prioritised confirm-next recommendation; abstains where the ancestry is unsupported; never advises on medicines",
+        "description": "Diabetes reclassifier: type 1 genetic risk score (GRS2, VCF only; array input is unsupported for it) with interval and published centile bracket, ClinGen MDEP monogenic diabetes screen (VCF only, expert-panel classifications returned unchanged), partitioned polygenic scores, and one prioritised confirm-next recommendation; abstains where the ancestry is unsupported; never advises on medicines",
         "allowed_extra_flags": {
             "--age-at-diagnosis", "--bmi", "--autoantibodies", "--c-peptide", "--family-history", "--diabetes-duration-years", "--self-reported-ancestry",
         },

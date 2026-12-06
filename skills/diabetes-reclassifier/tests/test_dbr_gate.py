@@ -70,3 +70,16 @@ def test_unknown_self_report_value_is_refused(ancestry):
 def test_no_self_report_and_no_inference_is_unknown(ancestry):
     call = ancestry.call_ancestry({}, None)
     assert (call.method, call.superpop) == ("unknown", None)
+
+
+def test_the_type_1_score_is_unsupported_for_array_input_with_the_reason(gate):
+    v = gate.t1d_input_verdict("array", ["rs12527228", "rs1794265", "rs17843689", "rs9275490"])
+    assert (v["verdict"], v["reason_code"]) == ("UNSUPPORTED", "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE")
+    text = " ".join(v["trace"])
+    assert "rs17843689" in text and "rs12527228" in text and "rs1794265" in text and "rs9275490" in text and "REF" in text
+
+
+def test_the_type_1_score_is_supported_for_a_vcf(gate):
+    v = gate.t1d_input_verdict("vcf", ["rs17843689"])
+    assert (v["verdict"], v["reason_code"]) == ("SUPPORTED", "VCF_CARRIES_REF")
+

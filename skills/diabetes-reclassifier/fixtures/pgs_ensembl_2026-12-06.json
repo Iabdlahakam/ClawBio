@@ -16,6 +16,20 @@
     "strand": 1
    }
   },
+  "rs10492166": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 9885999,
+    "allele_string": "G/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 9733403,
+    "allele_string": "G/A/C",
+    "strand": 1
+   }
+  },
   "rs10509540": {
    "GRCh37": {
     "chrom": "10",
@@ -41,6 +55,20 @@
     "chrom": "2",
     "pos": 143902768,
     "allele_string": "T/C/G",
+    "strand": 1
+   }
+  },
+  "rs11170466": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 53585859,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 53192075,
+    "allele_string": "C/T",
     "strand": 1
    }
   },
@@ -114,6 +142,20 @@
     "strand": 1
    }
   },
+  "rs116522341": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32367697,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32399920,
+    "allele_string": "C/G/T",
+    "strand": 1
+   }
+  },
   "rs116763857": {
    "GRCh37": {
     "chrom": "6",
@@ -170,6 +212,34 @@
     "strand": 1
    }
   },
+  "rs12153924": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29914089,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29946312,
+    "allele_string": "G/A",
+    "strand": 1
+   }
+  },
+  "rs12189871": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31251924,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31284147,
+    "allele_string": "C/T",
+    "strand": 1
+   }
+  },
   "rs12708716": {
    "GRCh37": {
     "chrom": "16",
@@ -195,6 +265,48 @@
     "chrom": "10",
     "pos": 6055320,
     "allele_string": "T/C",
+    "strand": 1
+   }
+  },
+  "rs1281934": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32584382,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32616605,
+    "allele_string": "A/G",
+    "strand": 1
+   }
+  },
+  "rs144309607": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 10492274,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 10381598,
+    "allele_string": "C/G/T",
+    "strand": 1
+   }
+  },
+  "rs144530872": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29863887,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29896110,
+    "allele_string": "G/A/T",
     "strand": 1
    }
   },
@@ -226,6 +338,48 @@
     "strand": 1
    }
   },
+  "rs149663102": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31344183,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31376406,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   }
+  },
+  "rs1615504": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 67526644,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 69859408,
+    "allele_string": "T/C",
+    "strand": 1
+   }
+  },
+  "rs16899379": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31343267,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31375490,
+    "allele_string": "G/A",
+    "strand": 1
+   }
+  },
   "rs16962198": {
    "GRCh37": {
     "chrom": "16",
@@ -240,6 +394,20 @@
     "strand": 1
    }
   },
+  "rs17214657": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33047173,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33079396,
+    "allele_string": "T/C",
+    "strand": 1
+   }
+  },
   "rs1734406": {
    "GRCh37": {
     "chrom": "2",
@@ -251,6 +419,34 @@
     "chrom": "2",
     "pos": 10826324,
     "allele_string": "A/G/T",
+    "strand": 1
+   }
+  },
+  "rs1738074": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 159465977,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 159044945,
+    "allele_string": "T/C",
+    "strand": 1
+   }
+  },
+  "rs17388568": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 123329362,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 122408207,
+    "allele_string": "G/A",
     "strand": 1
    }
   },
@@ -324,6 +520,20 @@
     "strand": 1
    }
   },
+  "rs2111485": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 163110536,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 162254026,
+    "allele_string": "A/G",
+    "strand": 1
+   }
+  },
   "rs2187668": {
    "GRCh37": {
     "chrom": "6",
@@ -349,6 +559,20 @@
     "chrom": "20",
     "pos": 1629905,
     "allele_string": "T/A/C/G",
+    "strand": 1
+   }
+  },
+  "rs2289702": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 79237293,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 78944951,
+    "allele_string": "C/T",
     "strand": 1
    }
   },
@@ -380,6 +604,20 @@
     "strand": 1
    }
   },
+  "rs229541": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 37591318,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 37195278,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   }
+  },
   "rs2471980": {
    "GRCh37": {
     "chrom": "6",
@@ -408,6 +646,20 @@
     "strand": 1
    }
   },
+  "rs2524277": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31407579,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31439802,
+    "allele_string": "G/A",
+    "strand": 1
+   }
+  },
   "rs2540917": {
    "GRCh37": {
     "chrom": "2",
@@ -419,6 +671,20 @@
     "chrom": "2",
     "pos": 60381624,
     "allele_string": "T/C",
+    "strand": 1
+   }
+  },
+  "rs2567287": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33049185,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33081408,
+    "allele_string": "G/A",
     "strand": 1
    }
   },
@@ -562,6 +828,20 @@
     "strand": 1
    }
   },
+  "rs371250843": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31324737,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31356960,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   }
+  },
   "rs3788013": {
    "GRCh37": {
     "chrom": "21",
@@ -618,6 +898,20 @@
     "strand": 1
    }
   },
+  "rs3842753": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2181060,
+    "allele_string": "T/A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2159830,
+    "allele_string": "T/A/G",
+    "strand": 1
+   }
+  },
   "rs3892710": {
    "GRCh37": {
     "chrom": "6",
@@ -628,6 +922,20 @@
    "GRCh38": {
     "chrom": "6",
     "pos": 32715085,
+    "allele_string": "C/T",
+    "strand": 1
+   }
+  },
+  "rs41295121": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 6129643,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 6087680,
     "allele_string": "C/T",
     "strand": 1
    }
@@ -674,6 +982,20 @@
     "strand": 1
    }
   },
+  "rs4759229": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 56474480,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 56080696,
+    "allele_string": "A/G/T",
+    "strand": 1
+   }
+  },
   "rs4788084": {
    "GRCh37": {
     "chrom": "16",
@@ -716,6 +1038,20 @@
     "strand": 1
    }
   },
+  "rs56994090": {
+   "GRCh37": {
+    "chrom": "14",
+    "pos": 101306447,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "14",
+    "pos": 100840110,
+    "allele_string": "T/A/C",
+    "strand": 1
+   }
+  },
   "rs5753037": {
    "GRCh37": {
     "chrom": "22",
@@ -730,6 +1066,20 @@
     "strand": 1
    }
   },
+  "rs5763779": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 30504652,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 30108663,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   }
+  },
   "rs60153055": {
    "GRCh37": {
     "chrom": "1",
@@ -741,6 +1091,34 @@
     "chrom": "1",
     "pos": 147107586,
     "allele_string": "C/A/G/T",
+    "strand": 1
+   }
+  },
+  "rs60888743": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 90051317,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 88291560,
+    "allele_string": "A/G",
+    "strand": 1
+   }
+  },
+  "rs61839660": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 6094697,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 6052734,
+    "allele_string": "C/T",
     "strand": 1
    }
   },
@@ -769,6 +1147,34 @@
     "chrom": "4",
     "pos": 57136724,
     "allele_string": "G/A",
+    "strand": 1
+   }
+  },
+  "rs6476839": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 4290823,
+    "allele_string": "A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 4290823,
+    "allele_string": "A/C/T",
+    "strand": 1
+   }
+  },
+  "rs653178": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 112007756,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 111569952,
+    "allele_string": "C/G/T",
     "strand": 1
    }
   },
@@ -828,6 +1234,20 @@
     "strand": 1
    }
   },
+  "rs6934289": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33044956,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33077179,
+    "allele_string": "T/C",
+    "strand": 1
+   }
+  },
   "rs707929": {
    "GRCh37": {
     "chrom": "6",
@@ -870,6 +1290,48 @@
     "strand": 1
    }
   },
+  "rs72727394": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 38847022,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 38554821,
+    "allele_string": "C/T",
+    "strand": 1
+   }
+  },
+  "rs72848653": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29836602,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29868825,
+    "allele_string": "C/T",
+    "strand": 1
+   }
+  },
+  "rs72928038": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 90976768,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 90267049,
+    "allele_string": "G/A",
+    "strand": 1
+   }
+  },
   "rs74067884": {
    "GRCh37": {
     "chrom": "12",
@@ -909,6 +1371,20 @@
     "chrom": "12",
     "pos": 30138046,
     "allele_string": "C/T",
+    "strand": 1
+   }
+  },
+  "rs75658393": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32395517,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32427740,
+    "allele_string": "T/C",
     "strand": 1
    }
   },
@@ -996,6 +1472,20 @@
     "strand": 1
    }
   },
+  "rs9259118": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29850909,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29883132,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   }
+  },
   "rs9267798": {
    "GRCh37": {
     "chrom": "6",
@@ -1035,6 +1525,34 @@
     "chrom": "6",
     "pos": 32438696,
     "allele_string": "A/G/T",
+    "strand": 1
+   }
+  },
+  "rs9269173": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32447188,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32479411,
+    "allele_string": "T/A",
+    "strand": 1
+   }
+  },
+  "rs9271346": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32583468,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32615691,
+    "allele_string": "C/A/G/T",
     "strand": 1
    }
   },
@@ -1094,6 +1612,20 @@
     "strand": 1
    }
   },
+  "rs9378176": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33049309,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33081532,
+    "allele_string": "A/G",
+    "strand": 1
+   }
+  },
   "rs9388489": {
    "GRCh37": {
     "chrom": "6",
@@ -1105,6 +1637,62 @@
     "chrom": "6",
     "pos": 126377573,
     "allele_string": "A/C/G/T",
+    "strand": 1
+   }
+  },
+  "rs9500974": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29728253,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29760476,
+    "allele_string": "G/T",
+    "strand": 1
+   }
+  },
+  "rs9585056": {
+   "GRCh37": {
+    "chrom": "13",
+    "pos": 100081766,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "13",
+    "pos": 99429512,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   }
+  },
+  "rs9924471": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 28591530,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 28580209,
+    "allele_string": "G/A",
+    "strand": 1
+   }
+  },
+  "rs9981624": {
+   "GRCh37": {
+    "chrom": "21",
+    "pos": 43825722,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "21",
+    "pos": 42405613,
+    "allele_string": "G/A/C/T",
     "strand": 1
    }
   }

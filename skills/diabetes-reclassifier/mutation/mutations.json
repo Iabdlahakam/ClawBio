@@ -245,8 +245,8 @@
    "id": "M31",
    "rule": "abstain_still_scores",
    "file": "diabetes_reclassifier.py",
-   "old": "    if gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
-   "new": "    if False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "old": "    elif gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "new": "    elif False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
    "description": "The type 1 score is computed and shown after an ABSTAIN."
   },
   {
@@ -288,6 +288,22 @@
    "old": "b.append((\"p\", DISCLAIMER))",
    "new": "b.append((\"p\", \"\"))",
    "description": "The report omits the ClawBio disclaimer."
+  },
+  {
+   "id": "M37",
+   "rule": "array_scored_for_type1",
+   "file": "diabetes_reclassifier.py",
+   "old": "    if inp[\"verdict\"] == \"UNSUPPORTED\":",
+   "new": "    if False:",
+   "description": "The type 1 score is attempted from a genotyping array although four DR-DQ tag SNPs cannot always be placed on a strand."
+  },
+  {
+   "id": "M38",
+   "rule": "hla_row_counted_as_coverable",
+   "file": "dbr_pgs.py",
+   "old": "            if c[\"scoreable_rows\"] != c[\"variants_number\"] and c[\"id\"] not in implemented:",
+   "new": "            if False:",
+   "description": "A catalogue score with HLA rows that nothing in this skill can score is treated as fully coverable."
   }
  ]
 }

@@ -4,22 +4,24 @@ Offline at run time. Everything read here is a dated fixture saved by dbr_fetch_
 harmonised scoring files with pinned SHA-256, Ensembl alleles). The catalogue client of the gwas-prs skill does the downloading; the
 arithmetic and the strand/build handling are this skill's (dbr_genotype.call_panel), because gwas-prs matches by rsID string only.
 
-Choosing a score (select_candidate). Five rules, applied to every catalogue score for the trait; the passing score with the fewest
-variants is chosen (fewer variants are more likely to be present in a sparse file):
+Choosing a score (select_candidate). Four rules applied to every catalogue score for the trait; the passing score with the largest evaluation sample that
+reports an AUROC is chosen (ties: the higher AUROC, then the lower PGS ID). The ranking measures how much evidence there is, not performance on its own,
+and it is a design choice of this skill.
   NOT_INSPECTED    the scoring file was not read (more than 1,000 variants): the other rules cannot be checked
-  ALL_SCOREABLE    every row is a single-nucleotide variant with an rsID and a harmonised position. An imputed HLA row (an HLA allele name
-                   as the effect allele) cannot be scored from a genotype file, so such a score can never reach full coverage
-  TAGS_HLA_REGION  at least one variant lies in the MHC (chr6:25-34 Mb, GRCh37), where the main type 1 diabetes risk sits; a score with
-                   none is a different, non-HLA score. This rule is a design choice of this skill
+  COVERABLE        every row is a single-nucleotide variant with an rsID and a harmonised position, or the score is one this skill implements (IMPLEMENTED:
+                   its imputed HLA haplotype rows are handled by tag SNPs from a verified source). An HLA row nothing here can score makes full coverage
+                   impossible
+  TAGS_HLA_REGION  at least one variant lies in the MHC (chr6:25-34 Mb, GRCh37), where the main type 1 diabetes risk sits; a score with none is a
+                   different, non-HLA score (design choice)
   HAS_AUROC        the catalogue holds at least one AUROC for it
-  DEVELOPED_IN_EUROPEAN  the catalogue reports at least 50% European development ancestry. The ancestry gate admits only European ancestry, so the
-                   score must have been built in the population it is applied to (a design choice; "not reported" fails it, because
-                   the score then cannot be shown to match the gate)
-Coverage is the share of ALL catalogue rows found as an explicit call in the file: an imputed HLA row counts as missing, and so does a
-VCF site that is absent (a variants-only VCF cannot tell 'reference' from 'not sequenced').
+Development ancestry is NOT a criterion: ancestry breadth is documented by the gate table and the catalogue's evaluations by ancestry, not used to
+filter scores. The rules were revised after the first run; SELECTION_HISTORY says how.
+Coverage in the catalogue-file scorer (load_score, score_from_calls) is the share of ALL catalogue rows found as an explicit call; a VCF site that is
+absent counts as missing. That scorer is tested machinery and is not on the reported path: the reported T1D score is the implementation named in IMPLEMENTED.
 
-Public surface: load_candidates, select_candidate, parse_scoring_text, summarise_scoring, summarise_performance, build_candidate,
-                load_score, score_from_calls, reference_distribution, PgsScore, ScoringFileIntegrityError
+Public surface: load_candidates, select_candidate, parse_scoring_text, summarise_scoring, summarise_performance, build_candidate, load_score,
+                score_from_calls, reference_distribution, crosscheck_grs2, evaluations_by_ancestry, read_fixture_scoring, IMPLEMENTED, SELECTION_HISTORY,
+                PgsScore, ScoringFileIntegrityError
 """
 
 from __future__ import annotations
@@ -40,11 +42,20 @@ MAX_INSPECT_VARIANTS = 1000
 DISTRIBUTION_RE = re.compile(r"\b(mean|sd|s\.d\.|standard deviation|percentiles?|centiles?|quantiles?|distribution)\b", re.I)
 RULES = [
     {"id": "NOT_INSPECTED", "text": f"The scoring file was read (at most {MAX_INSPECT_VARIANTS:,} variants).", "design_choice": False},
-    {"id": "ALL_SCOREABLE", "text": "Every row is a single-nucleotide variant with an rsID and a harmonised position (no imputed HLA rows).", "design_choice": False},
+    {"id": "COVERABLE", "text": "Every row is a single-nucleotide variant with an rsID and a harmonised position, or the score is implemented in this skill (HLA rows handled by verified tag SNPs).", "design_choice": False},
     {"id": "TAGS_HLA_REGION", "text": "At least one variant lies in the MHC (chr6:25-34 Mb, GRCh37).", "design_choice": True},
     {"id": "HAS_AUROC", "text": "The catalogue reports at least one AUROC for the score.", "design_choice": False},
-    {"id": "DEVELOPED_IN_EUROPEAN", "text": "The catalogue reports at least 50% European development ancestry (the gate admits only European ancestry).", "design_choice": True},
 ]
+RANKING = "Among the scores that pass, the largest evaluation sample with an AUROC (ties: higher AUROC, then lower PGS ID). A design choice: it ranks evidence volume."
+IMPLEMENTED = {"PGS000024": "dbr_t1d: Sharp 2019 supplement Tables S1 and S3-S5 (14 DR-DQ tag SNPs and 18 interaction rows replace the 32 imputed HLA rows; the 2 non-SNV rows widen the interval)"}
+SELECTION_HISTORY = [
+    "2026-12-06, first selection: five rules (the four above, with COVERABLE meaning every row scoreable, plus European development ancestry of at least 50%), ranked by fewest variants. It chose PGS004174 (t1d_4, 49 variants; AUROC 0.71 in 45,334 UK Biobank Europeans).",
+    "2026-12-06, revision: the catalogue comparison showed PGS000024 (GRS2) with AUROC 0.921 in 374,000 UK Biobank Europeans and evaluations in African American and Hispanic samples. Ancestry breadth is now documented (gate table, evaluations by ancestry) instead of used to filter, so the development-ancestry rule was dropped; COVERABLE accepts a score this skill implements; ranking changed from fewest variants to evidence volume. PGS000024 is chosen. The first result is kept here, not erased.",
+]
+ANCESTRY_GROUP = {"European": "EUR", "African American or Afro-Caribbean": "AFR", "African unspecified": "AFR", "Hispanic or Latin American": "AMR",
+                  "South Asian": "SAS", "East Asian": "EAS", "Middle Eastern": "MID"}
+MIXED = "mixed or not reported"
+TOLERANCE = 0.005   # half of the last printed digit of the supplement's two-decimal betas
 
 
 class ScoringFileIntegrityError(RuntimeError):
@@ -164,29 +175,39 @@ def build_candidate(meta: dict, perf_results: list[dict], scoring: dict | None, 
     return c
 
 
-def select_candidate(candidates: list[dict]) -> dict:
+def _evidence(c: dict) -> tuple[int, float]:
+    recs = (c.get("performance") or {}).get("auroc") or []
+    if not recs:
+        return 0, 0.0
+    n = max(a.get("n") or 0 for a in recs)
+    return n, max(a["estimate"] for a in recs if (a.get("n") or 0) == n)
+
+
+def select_candidate(candidates: list[dict], implemented: dict | None = None) -> dict:
+    implemented = IMPLEMENTED if implemented is None else implemented
     table = []
     for c in candidates:
+        n, best = _evidence(c)
         if not c.get("inspected"):
             failed = ["NOT_INSPECTED"]
         else:
             failed = []
-            if c["scoreable_rows"] != c["variants_number"]:
-                failed.append("ALL_SCOREABLE")
+            if c["scoreable_rows"] != c["variants_number"] and c["id"] not in implemented:
+                failed.append("COVERABLE")
             if not c["mhc_snps"]:
                 failed.append("TAGS_HLA_REGION")
             if not (c.get("performance") or {}).get("auroc"):
                 failed.append("HAS_AUROC")
-            if ((c.get("dev_ancestry") or {}).get("EUR") or 0) < 50:
-                failed.append("DEVELOPED_IN_EUROPEAN")
-        table.append({"id": c["id"], "name": c.get("name"), "variants_number": c["variants_number"], "passes": not failed, "failed": failed})
-    passing = sorted((t for t in table if t["passes"]), key=lambda t: (t["variants_number"], t["id"]))
+        table.append({"id": c["id"], "name": c.get("name"), "variants_number": c["variants_number"], "passes": not failed, "failed": failed,
+                      "evidence_n": n or None, "best_auroc": best or None})
+    passing = sorted((t for t in table if t["passes"]), key=lambda t: (-t["evidence_n"], -t["best_auroc"], t["id"]))
     table.sort(key=lambda t: t["id"])
     if not passing:
-        return {"chosen": None, "table": table, "rules": RULES, "reason": "No catalogue score passes all five rules."}
+        return {"chosen": None, "table": table, "rules": RULES, "ranking": RANKING, "history": SELECTION_HISTORY, "reason": "No catalogue score passes all four rules."}
     ch = passing[0]
-    return {"chosen": ch["id"], "table": table, "rules": RULES,
-            "reason": f"{ch['id']} ({ch.get('name')}, {ch['variants_number']} variants) has the fewest variants of the {len(passing)} scores that pass all five rules."}
+    return {"chosen": ch["id"], "table": table, "rules": RULES, "ranking": RANKING, "history": SELECTION_HISTORY,
+            "reason": (f"{ch['id']} ({ch.get('name')}, {ch['variants_number']} variants) has the largest evaluation sample with an AUROC ({ch['evidence_n']:,} samples, "
+                       f"AUROC {ch['best_auroc']:g}) of the {len(passing)} scores that pass all four rules.")}
 
 
 def load_candidates(directory: Path | None = None) -> dict:
@@ -203,6 +224,51 @@ def reference_distribution(cands: dict, pgs_id: str) -> dict:
             "reason": (f"The PGS Catalog holds no score distribution for {pgs_id}: its {c['performance']['n_records']} performance records report only "
                        f"{', '.join(c['performance']['metric_names']) or 'no metric'}. The same holds for all {s['n_scores']} type 1 diabetes scores "
                        f"({s['n_records']} records, retrieved {cands['retrieved']}). No percentile is computed, because a percentile needs a reference distribution.")}
+
+
+def read_fixture_scoring(pgs_id: str, build: str = "GRCh37", directory: Path | None = None) -> str:
+    """The text of a saved harmonised scoring file, after its SHA-256 check."""
+    d = Path(directory or dbr_fixtures.FIXTURES_DIR)
+    meta = next(c for c in load_candidates(d)["candidates"] if c["id"] == pgs_id)
+    return _read_pinned(d, meta["files"][build])
+
+
+def crosscheck_grs2(model, scoring_text: str) -> dict:
+    """Compare the GRS2 betas curated from the Sharp 2019 supplement with the catalogue's PGS000024 file, row by row on rsID. The catalogue file is an
+    independent source: agreement supports the curation, disagreement is reported and nothing is changed."""
+    cat = {r.rsid: r for r in parse_scoring_text(scoring_text).rows if r.unscoreable_reason is None}
+    out = {"tolerance": TOLERANCE, "catalogue_scoreable": len(cat), "compared": 0, "same_allele": 0, "within_rounding": 0, "beyond_rounding": [],
+           "allele_differs": [], "max_abs_diff": 0.0, "curated_not_in_catalogue_scoreable": [], "catalogue_not_in_curated": []}
+    seen = set()
+    for t in model.terms:
+        seen.add(t.rsid)
+        r = cat.get(t.rsid)
+        if r is None:
+            out["curated_not_in_catalogue_scoreable"].append(t.rsid)
+            continue
+        out["compared"] += 1
+        if r.effect_allele != t.listed:
+            out["allele_differs"].append({"rsid": t.rsid, "curated": t.listed, "catalogue": r.effect_allele})
+            continue
+        out["same_allele"] += 1
+        diff = abs(r.weight - t.beta)
+        out["max_abs_diff"] = max(out["max_abs_diff"], diff)
+        if diff <= TOLERANCE:
+            out["within_rounding"] += 1
+        else:
+            out["beyond_rounding"].append({"rsid": t.rsid, "curated": t.beta, "catalogue": r.weight, "diff": round(diff, 5)})
+    out["catalogue_not_in_curated"] = sorted(set(cat) - seen)
+    return out
+
+
+def evaluations_by_ancestry(cands: dict, pgs_id: str) -> dict:
+    """The catalogue's AUROC records for one score, grouped by the ancestry of the evaluation sample; mixed or unlabelled sets are kept apart."""
+    c = next(x for x in cands["candidates"] if x["id"] == pgs_id)
+    groups: dict[str, list] = {}
+    for a in c["performance"]["auroc"]:
+        groups.setdefault(ANCESTRY_GROUP.get(a["ancestry"], MIXED), []).append(a)
+    order = [*dict.fromkeys(ANCESTRY_GROUP.values()), MIXED]
+    return {k: groups[k] for k in order if k in groups}
 
 
 @dataclass

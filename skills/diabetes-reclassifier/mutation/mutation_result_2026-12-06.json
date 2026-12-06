@@ -2,25 +2,26 @@
  "tool": "dbr_mutation.py",
  "date": "2026-12-06",
  "skill": "diabetes-reclassifier",
- "git_commit": "1f73c6bc",
+ "git_commit": "931a98b2",
  "python": "3.12.2",
  "test_command": "pytest skills/diabetes-reclassifier/tests -x -q --tb=no -p no:cacheprovider --deselect=skills/diabetes-reclassifier/tests/test_dbr_mutation.py",
  "description": "Mutations applied to a copy of the diabetes-reclassifier skill, one at a time. Each replaces `old` (which must occur exactly once in `file`) with `new`. A mutation is killed when the skill's own test suite then fails.",
  "source_sha256_before_mutation": {
   "dbr_clinical.py": "9a5e68e3ea405071bd267a9d2e642b511ca6abcdf624dccb613855b2690b4d88",
-  "dbr_gate.py": "4cb19cf5416c56f47c945445c31e9099d67fe3cd37d0d8d3be6a32801b5255e1",
+  "dbr_gate.py": "70c6c94eeea1a8afab2bfa3630bb1075b2d5a25be5132a5d93314d7c4aae52c5",
   "dbr_genotype.py": "22033a1ed8429821ad214c4ceb0043153f0a68ceb099efa3094c3353e6d29abb",
   "dbr_monogenic.py": "4ef9e28c16baf29c8753e8b7eac09f926113c008c427f12315e544e9ae11cf25",
   "dbr_partition.py": "995f5207fa89d4af4a1fac9a051b1c3a1b355f868319b6f32e5b1c8c9e1c83a6",
-  "dbr_report.py": "e0ee31b451621e13b60ea3d3ca247730fd27a62a7bb02c90a404b61e3d76eeba",
+  "dbr_pgs.py": "5bebc4b23b298fa6c947c56843f47398bd3f3c93b61379844de28e4d5a38ab73",
+  "dbr_report.py": "f6f22ec546eaef79464486013bfc663056ad79d1e394eecd990911400118cd4a",
   "dbr_sources.py": "c3e32045146d7e85940f5739845e1a598137386d9145772f8cc9f63bc2723de3",
-  "dbr_t1d.py": "4dd84c8b1b4b8afaf5a09e1234f1c248c9d323df63801a23438558443cf9722f",
-  "diabetes_reclassifier.py": "0c4d1d086f7dae0372a5a2b7cabd9fa13e80f362a0695c5d3bd9b3086765dc00"
+  "dbr_t1d.py": "9bdd5faaa2d05c86b6aa9724df8d187cb2a37580c7dedbb291aa56df879c9f04",
+  "diabetes_reclassifier.py": "9a4595001f2419264b4f06ac3ccacf5a1e1e5fefc1d06f16169a900ffb0efbb8"
  },
  "baseline_passed": true,
  "summary": {
-  "total": 36,
-  "killed": 36,
+  "total": 38,
+  "killed": 38,
   "survived": 0,
   "error": 0,
   "kill_score": 1.0,
@@ -39,7 +40,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_palindromic_homozygote_on_an_array_is_refused_but_heterozygote_is_not"
    ],
-   "seconds": 1.1
+   "seconds": 1.3
   },
   {
    "id": "M02",
@@ -53,7 +54,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_same_person_same_dosage_on_either_build_and_strand[True-37]"
    ],
-   "seconds": 1.1
+   "seconds": 1.4
   },
   {
    "id": "M03",
@@ -67,7 +68,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_a_vcf_genotype_with_an_allele_outside_the_panel_pair_is_a_mismatch_not_a_dosage"
    ],
-   "seconds": 1.4
+   "seconds": 1.5
   },
   {
    "id": "M04",
@@ -81,7 +82,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_missing_variant_is_not_on_array_and_wgs_mode_assumes_reference_only_for_vcf"
    ],
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "M05",
@@ -95,7 +96,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_inferred_ancestry_below_the_posterior_floor_abstains"
    ],
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "id": "M06",
@@ -109,7 +110,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_t1d_verdict_by_ancestry[AFR-ABSTAIN-FAR_FROM_DISCOVERY]"
    ],
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "id": "M07",
@@ -137,7 +138,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_partition_is_reported_for_european_only"
    ],
-   "seconds": 1.0
+   "seconds": 1.2
   },
   {
    "id": "M09",
@@ -151,7 +152,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_monogenic_screen_is_refused_for_array_data_and_allowed_for_sequence_data"
    ],
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "M10",
@@ -165,7 +166,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_a_variant_in_a_gene_clingen_refuted_is_not_reported_and_the_gene_is_named_as_excluded"
    ],
-   "seconds": 2.0
+   "seconds": 2.2
   },
   {
    "id": "M11",
@@ -179,7 +180,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_known_expert_panel_variant_returns_the_published_assertion_unchanged"
    ],
-   "seconds": 1.3
+   "seconds": 1.4
   },
   {
    "id": "M12",
@@ -193,7 +194,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_same_variant_on_grch37_or_with_flipped_strand_gives_the_same_classification"
    ],
-   "seconds": 1.3
+   "seconds": 1.4
   },
   {
    "id": "M13",
@@ -207,7 +208,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_declared_build_that_contradicts_the_gene_positions_is_refused"
    ],
-   "seconds": 2.1
+   "seconds": 2.2
   },
   {
    "id": "M14",
@@ -221,7 +222,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_every_expert_panel_record_round_trips_with_its_own_classification[GRCh38]"
    ],
-   "seconds": 1.7
+   "seconds": 1.8
   },
   {
    "id": "M15",
@@ -235,7 +236,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
    ],
-   "seconds": 3.1
+   "seconds": 4.4
   },
   {
    "id": "M16",
@@ -249,7 +250,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
    ],
-   "seconds": 3.3
+   "seconds": 4.3
   },
   {
    "id": "M17",
@@ -263,7 +264,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
    ],
-   "seconds": 3.4
+   "seconds": 4.4
   },
   {
    "id": "M18",
@@ -275,9 +276,9 @@
    "status": "killed",
    "pytest_exit_code": 1,
    "first_failing_tests": [
-    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_results[23andme]"
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_an_unusable_dr_dq_tag_gives_no_score"
    ],
-   "seconds": 2.6
+   "seconds": 3.6
   },
   {
    "id": "M19",
@@ -291,7 +292,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_centile_bracket_never_interpolates_between_published_points[14.6-14.6-96.8-99.1]"
    ],
-   "seconds": 3.2
+   "seconds": 4.0
   },
   {
    "id": "M20",
@@ -305,7 +306,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_partition.py::test_dominant_process_toy_cases"
    ],
-   "seconds": 2.1
+   "seconds": 2.5
   },
   {
    "id": "M21",
@@ -319,7 +320,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_partition.py::test_known_answer_dosage_times_weight_for_weights_at_or_above_the_cutoff"
    ],
-   "seconds": 2.1
+   "seconds": 2.4
   },
   {
    "id": "M22",
@@ -333,7 +334,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_quote_not_in_source_is_withheld"
    ],
-   "seconds": 3.1
+   "seconds": 4.0
   },
   {
    "id": "M23",
@@ -347,7 +348,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_a_tampered_excerpt_is_refused"
    ],
-   "seconds": 3.2
+   "seconds": 4.2
   },
   {
    "id": "M24",
@@ -361,7 +362,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_row_claim_negative_beta_and_wrong_allele"
    ],
-   "seconds": 3.2
+   "seconds": 4.0
   },
   {
    "id": "M25",
@@ -375,7 +376,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_the_neonatal_rule_is_strictly_under_six_months[0.5-NO_PRIORITY_TEST]"
    ],
-   "seconds": 1.1
+   "seconds": 1.2
   },
   {
    "id": "M26",
@@ -389,7 +390,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_obesity_never_removes_a_monogenic_recommendation"
    ],
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "id": "M27",
@@ -403,7 +404,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_exactly_one_recommendation_and_the_other_applicable_rules_are_only_listed_by_id"
    ],
-   "seconds": 1.0
+   "seconds": 1.1
   },
   {
    "id": "M28",
@@ -431,7 +432,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_priority_order[kw8-mono8-t1d8-NO_PRIORITY_TEST]"
    ],
-   "seconds": 0.9
+   "seconds": 1.0
   },
   {
    "id": "M30",
@@ -445,21 +446,21 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_no_recommendation_ever_mentions_a_medicine_or_a_dosing_action"
    ],
-   "seconds": 1.2
+   "seconds": 1.3
   },
   {
    "id": "M31",
    "rule": "abstain_still_scores",
    "file": "diabetes_reclassifier.py",
    "description": "The type 1 score is computed and shown after an ABSTAIN.",
-   "old": "    if gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
-   "new": "    if False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "old": "    elif gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "new": "    elif False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
    "status": "killed",
    "pytest_exit_code": 1,
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_unknown_ancestry_abstains_and_shows_no_score_for_any_array"
    ],
-   "seconds": 2.7
+   "seconds": 3.3
   },
   {
    "id": "M32",
@@ -473,7 +474,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_a_non_european_ancestry_never_gets_a_calibrated_centile[AMR-RAW_ONLY]"
    ],
-   "seconds": 2.8
+   "seconds": 3.4
   },
   {
    "id": "M33",
@@ -487,7 +488,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_a_genome_with_none_of_the_panel_variants_gets_no_score_not_a_reference_genome_score"
    ],
-   "seconds": 2.8
+   "seconds": 3.4
   },
   {
    "id": "M34",
@@ -501,7 +502,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_every_output_carries_the_disclaimer_and_no_absolute_input_path"
    ],
-   "seconds": 2.8
+   "seconds": 3.7
   },
   {
    "id": "M35",
@@ -515,7 +516,7 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_results[vcf]"
    ],
-   "seconds": 2.6
+   "seconds": 3.2
   },
   {
    "id": "M36",
@@ -529,7 +530,35 @@
    "first_failing_tests": [
     "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_every_output_carries_the_disclaimer_and_no_absolute_input_path"
    ],
-   "seconds": 2.8
+   "seconds": 3.6
+  },
+  {
+   "id": "M37",
+   "rule": "array_scored_for_type1",
+   "file": "diabetes_reclassifier.py",
+   "description": "The type 1 score is attempted from a genotyping array although four DR-DQ tag SNPs cannot always be placed on a strand.",
+   "old": "    if inp[\"verdict\"] == \"UNSUPPORTED\":",
+   "new": "    if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_results[23andme]"
+   ],
+   "seconds": 3.3
+  },
+  {
+   "id": "M38",
+   "rule": "hla_row_counted_as_coverable",
+   "file": "dbr_pgs.py",
+   "description": "A catalogue score with HLA rows that nothing in this skill can score is treated as fully coverable.",
+   "old": "            if c[\"scoreable_rows\"] != c[\"variants_number\"] and c[\"id\"] not in implemented:",
+   "new": "            if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pgs.py::test_selection_picks_grs2_pgs000024_and_says_why"
+   ],
+   "seconds": 2.7
   }
  ],
  "scope_note": "The demo-snapshot test calls the repo's unmutated clawbio entry point and so does not observe a mutation; tests/test_dbr_mutation.py is deselected from each run. The score covers only this mutation list."

@@ -158,3 +158,10 @@ def test_scale_check_reproduces_the_published_centile_grid_from_published_freque
 def test_ensembl_fixture_spot_check_against_an_independently_read_coordinate(fixtures_mod):
     ens = fixtures_mod.load_ensembl()["variants"]
     assert (ens["rs2476601"]["GRCh38"]["chrom"], ens["rs2476601"]["GRCh38"]["pos"]) == ("1", 113834946)   # Ensembl REST read on 2026-12-06
+
+
+def test_four_dr_dq_tag_snps_cannot_be_strand_resolved_from_an_array_call(t1d_model):
+    """Ensembl alleles in the saved fixture (2026-12-06): rs17843689 T/A/C/G, rs12527228 C/A/G/T, rs1794265 C/A/G/T and rs9275490 C/G/T. For each, the allele
+    set overlaps its own complement, so a homozygous call is valid on both strands with different dosages (rs9275490: GG is dosage 2 forward, 0 flipped).
+    The other ten tags are biallelic with a complement disjoint from their alleles and always resolve. A VCF REF base settles all of them."""
+    assert t1d_model.strand_ambiguous_tags() == ["rs12527228", "rs17843689", "rs1794265", "rs9275490"]

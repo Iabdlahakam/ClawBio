@@ -586,7 +586,19 @@
    "inspected": true,
    "hla_rows": 32,
    "scoreable_rows": 51,
-   "mhc_snps": 19
+   "mhc_snps": 19,
+   "files": {
+    "GRCh37": {
+     "file": "pgs_scoring_PGS000024_hmPOS_GRCh37_2026-12-06.txt.gz",
+     "sha256": "f20cd2d657566838052ba14a36d65c4787dd4b84a553b0d285b3ed8caf925371",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000024/ScoringFiles/Harmonized/PGS000024_hmPOS_GRCh37.txt.gz"
+    },
+    "GRCh38": {
+     "file": "pgs_scoring_PGS000024_hmPOS_GRCh38_2026-12-06.txt.gz",
+     "sha256": "b8711b00a41068bf11126c2fcbeae4fa8c488b798877fe1400b8b142392282cc",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000024/ScoringFiles/Harmonized/PGS000024_hmPOS_GRCh38.txt.gz"
+    }
+   }
   },
   {
    "id": "PGS000833",

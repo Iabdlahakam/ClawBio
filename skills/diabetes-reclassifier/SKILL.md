@@ -1,6 +1,6 @@
 ---
 name: diabetes-reclassifier
-description: "From a VCF (full function) or a 23andMe/AncestryDNA array (reduced function: no monogenic screen), plus age at diagnosis, BMI, autoantibody status, C-peptide and family history, report a type 1 genetic risk score with interval and published centile bracket, a ClinGen MDEP monogenic diabetes screen that returns expert-panel classifications unchanged, partitioned polygenic scores naming a dominant process only when intervals separate, and ONE prioritised \"confirm next\" recommendation. Abstains where the ancestry is unsupported. Research use only."
+description: "From a VCF (full function) or a 23andMe/AncestryDNA array (reduced function: no monogenic screen and no type 1 genetic risk score; ancestry and the partitioned scores still run), plus age at diagnosis, BMI, autoantibody status, C-peptide and family history, report a type 1 genetic risk score with interval and published centile bracket, a ClinGen MDEP monogenic diabetes screen that returns expert-panel classifications unchanged, partitioned polygenic scores naming a dominant process only when intervals separate, and ONE prioritised \"confirm next\" recommendation. Abstains where the ancestry is unsupported. Research use only."
 license: MIT
 compatibility: "Ordinary runs and --demo are fully offline. The maintainer tools (dbr_fetch.py, dbr_curate.py) need network access to europepmc.org, www.ncbi.nlm.nih.gov, search.clinicalgenome.org, cspec.genome.network, rest.ensembl.org, grch37.rest.ensembl.org and gnomad.broadinstitute.org, plus `uv run --with openpyxl` and `pdftotext`."
 metadata:
@@ -23,7 +23,7 @@ metadata:
         - vcf
         - txt
         - gz
-      description: A VCF (GRCh37 or GRCh38, either strand) or 23andMe / AncestryDNA raw data. Array input is refused for the monogenic screen. Not needed with --demo.
+      description: A VCF (GRCh37 or GRCh38, either strand) or 23andMe / AncestryDNA raw data. Array input is refused for the monogenic screen and is unsupported for the type 1 score (ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE, below). Not needed with --demo.
       required: true
     - name: clinical
       type: flags
@@ -58,7 +58,7 @@ metadata:
     - path: examples/synthetic_gck_variant.vcf
       description: SYNTHETIC genome carrying one ClinGen expert-panel Pathogenic GCK variant
     - path: examples/synthetic_dtc_array.txt
-      description: SYNTHETIC 23andMe-format array (monogenic screen is refused for arrays)
+      description: SYNTHETIC 23andMe-format array (monogenic screen refused and type 1 score unsupported for arrays)
   endpoints:
     cli: python skills/diabetes-reclassifier/diabetes_reclassifier.py --input {genotype} --output {output_dir}
   openclaw:
@@ -129,7 +129,7 @@ You are **Diabetes Reclassifier**, a specialised ClawBio agent for diabetes geno
 1. **Verify sources**: load `curation/curation.json`, check each excerpt's pinned SHA-256, and require every quote verbatim in its saved excerpt. A claim that fails is withheld with a reason code, never repaired. (Prescriptive.)
 2. **Read the genotype**: vote the build from panel positions, settle strand from a VCF REF base (an array needs both strands to agree or the call is `ambiguous_strand`). A VCF site that is absent is assumed homozygous reference and counted. (Prescriptive.)
 3. **Call ancestry**: infer from the array's ancestry-informative SNPs (30 high-Fst markers needed), else use `--self-reported-ancestry`, else unknown. (Prescriptive.)
-4. **Gate**: type 1 and partitioned scores run through the REPORT / RAW_ONLY / ABSTAIN verdict; the monogenic screen is refused for array input. (Prescriptive.)
+4. **Gate**: type 1 and partitioned scores run through the REPORT / RAW_ONLY / ABSTAIN verdict; the monogenic screen is refused and the type 1 score unsupported for array input. (Prescriptive.)
 5. **Score and screen**: GRS2 with interval and centile bracket; partitioned clusters with intervals; monogenic matches against the expert-panel fixture. (Prescriptive.)
 6. **Recommend**: apply the priority list (below) to the clinical inputs and findings; emit one recommendation, list other rules by id. (Prescriptive.)
 7. **Write**: `result.json`, `report.md`, `report.html`, `input_qc.json`, `tables/`, then the reproducibility bundle last. (Prescriptive; wording of the narrative is flexible.)
@@ -203,17 +203,42 @@ Status: SCREENED.
 *ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.*
 ```
 
-## Module 1b: type 1 diabetes score from the PGS Catalog
+## Type 1 score: choice, array limit and provenance
 
-`dbr_pgs.py` scores a type 1 diabetes polygenic score taken from the PGS Catalog harmonised scoring file. It sits beside the GRS2 above and replaces the earlier attempt to curate the Oram 2016 weights from the paper (both papers are not open access: only their PubMed abstracts can be quoted, and they print no weight).
+The type 1 score is **GRS2 (Sharp 2019, PGS Catalog PGS000024)**, implemented by `dbr_t1d.py` from the open-access supplement. This section records how it was chosen and what it does not support. Nothing from the comparison was removed: the candidate table, the rules, the history and the catalogue fixtures are part of the method and are reproduced in every report and in `tables/pgs_candidates.tsv`.
 
-- **Candidates**: all 34 catalogue scores for MONDO_0005147 (retrieved 2026-12-06), listed in every report and in `tables/pgs_candidates.tsv` with PGS ID, variant count, HLA rows, development and evaluation cohorts and ancestry, publication and the catalogue's licence statement.
-- **Choice** (`select_candidate`, five rules, then fewest variants): the scoring file was read; every row is a single-nucleotide variant with an rsID and position (an imputed HLA row cannot be scored from a genotype file); at least one variant in the MHC; the catalogue reports an AUROC; at least 50% European development ancestry (design choice: the gate admits only Europeans). Result: **PGS004174** (t1d_4, 49 variants, Raben 2023, European development and evaluation). The catalogue's own Oram score, PGS000021, is not chosen: 8 of its 33 rows are imputed HLA rows, so coverage can never exceed 76%. PGS000023 (AA_GRS, 7 variants) is not chosen: it is an African-ancestry score with no reported development ancestry.
-- **Scoring**: sum of catalogue `effect_weight` x allele count, with strand and build resolved by `dbr_genotype.call_panel` (the gwas-prs skill matches by rsID string only and mis-scores opposite-strand files; the test suite uses it as an oracle on forward-strand files). Weights are LASSO betas on the catalogue's scale, so the score has no units of its own.
-- **Coverage**: variants found as an explicit call, over all catalogue rows; minimum 90% (a design choice). Missing variants are named with a reason (`ambiguous_strand`, `not_on_array`, `assumed_reference`) and widen an interval; none is imputed. A site absent from a VCF counts as missing.
-- **Percentile**: none. The catalogue's performance records (175 for the 34 scores) hold only AUROC, OR, HR, R-squared and similar, no score distribution, so the report says none is available.
-- **Kept from before**: the verified Oram/Patel abstract quotes (AUC 0.88 T1D vs T2D, AUC 0.87 MODY vs T1D, cut-offs 0.280 and 0.234) are shown as published context, not applied (a different score on a different scale); the European-only ancestry gate is unchanged.
-- **Refresh**: `uv run python skills/diabetes-reclassifier/dbr_fetch_pgs.py --work DIR --date YYYY-MM-DD` (network; uses the gwas-prs `PGSCatalogClient`), then re-run the tests.
+### Selection history
+
+- 2026-12-06, first selection: the Oram 2016 weights could not be curated (both papers are not open access; the PubMed abstracts print no weight). The PGS Catalog was searched instead. Five rules (the four below, with COVERABLE meaning every row scoreable, plus at least 50% European development ancestry), ranked by fewest variants, chose **PGS004174** (t1d_4, 49 variants; AUROC 0.71 in 45,334 UK Biobank Europeans).
+- 2026-12-06, revision: the side-by-side comparison showed **PGS000024 (GRS2)** with AUROC 0.921 in 374,000 UK Biobank Europeans, plus evaluations in African American (0.851, n=366) and Hispanic (0.935, n=412) samples. Ancestry breadth is documented (gate table, evaluations by ancestry) and not used to filter, so the development-ancestry rule was dropped. COVERABLE now accepts a score this skill implements; the ranking changed from fewest variants to evidence volume. The first result stays on record.
+
+### Rules (`dbr_pgs.select_candidate`, over all 34 catalogue scores for MONDO_0005147, retrieved 2026-12-06)
+
+1. **NOT_INSPECTED**: the scoring file must have been read (at most 1,000 variants).
+2. **COVERABLE**: every row is a single-nucleotide variant with an rsID and a harmonised position, or the score is implemented here. GRS2's 32 imputed HLA rows are replaced by 14 tag SNPs and 18 interaction rows from the supplement; its 2 non-SNV rows widen the interval. PGS000021 (the catalogue's Oram score, 8 imputed HLA rows nothing here can score) fails. A score with positions but no rsID (PGS000833) also fails this rule: that is a limit of this pipeline's allele lookup, not a defect of the score.
+3. **TAGS_HLA_REGION** (design choice): at least one variant in chr6:25-34 Mb (GRCh37).
+4. **HAS_AUROC**: the catalogue reports an AUROC.
+5. **Ranking** (design choice): the largest evaluation sample with an AUROC, then the higher AUROC, then the lower PGS ID. It ranks evidence volume, not performance on its own; the cohorts and case definitions differ, so the figures are not strictly comparable.
+
+### Cross-check and percentile
+
+The catalogue file for PGS000024 is an independent source for the betas curated from the supplement: all 51 scoreable rows have the same effect allele; 46 betas agree within 0.005 (the supplement prints two decimals) and 5 HLA-locus betas differ by 0.006 to 0.009 (not explained by rounding, not investigated). Nothing was changed on that basis. The PGS Catalog provides no reference distribution for any of the 34 scores (175 performance records: AUROC, OR, HR, R-squared and similar), so the centile bracket comes from Table 1 of Sharp 2019 (UK Biobank European population), not from the catalogue.
+
+### Gate by ancestry
+
+The gate is unchanged: EUR reports, AMR gives the raw score only, AFR, SAS, EAS and MID abstain. Every report prints the gate table next to the catalogue's own evaluations by ancestry, so an abstention reads as a documented caution and not as a finding that the score fails. The catalogue evaluations do not relax the gate.
+
+### Array input: unsupported for the type 1 score
+
+An array (23andMe, AncestryDNA) is accepted, but **no type 1 score is reported from it** (`UNSUPPORTED`, reason `ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE`). The reason: the DR-DQ term needs all 14 HLA tag SNPs read, an array has no REF base, and four of the tags have allele sets that overlap their own complement (`rs17843689` T/A/C/G, `rs12527228` C/A/G/T, `rs1794265` C/A/G/T, `rs9275490` C/G/T), so a homozygous call can read two ways on opposite strands and is counted ambiguous. A missing tag makes the DR-DQ term unscoreable (`MISSING_DRDQ`). In the demo array two of the four were ambiguous. The refusal applies even when the tags happen to resolve, because that depends on the person's genotype. The report lists each tag's call status. A VCF carries REF and has no such limit. Arrays still get ancestry inference and the partitioned score. Whether a given array carries all 14 tag probes was not checked.
+
+### Catalogue-file scorer (not on the reported path)
+
+`dbr_pgs.load_score` and `score_from_calls` score any catalogue file with this skill's strand/build handling (the gwas-prs skill matches rsID strings only and mis-scores opposite-strand files; the tests use it as an oracle on forward-strand files). It is tested machinery for scores without HLA rows (for example PGS004174, PGS000023) and is not used for the reported score. Refresh the fixtures with `uv run python skills/diabetes-reclassifier/dbr_fetch_pgs.py --work DIR --date YYYY-MM-DD` (network; uses the gwas-prs `PGSCatalogClient`).
+
+### Oram 2016 and Patel 2016
+
+Only their PubMed abstracts are quoted (AUC 0.88 T1D vs T2D, AUC 0.87 MODY vs T1D, cut-offs 0.280 and 0.234). The Oram weights are not curated, and the cut-offs are published context for that score on its own scale, so they are not applied. `dbr_oram.py` and `dbr_gate.oram_verdict` are kept as provenance and are not on the reported path.
 
 ## Output Structure
 
@@ -225,7 +250,7 @@ output_directory/
 ├── input_qc.json          # File name, SHA-256, build, strand, call statuses
 ├── tables/
 │   ├── monogenic_findings.tsv
-│   ├── pgs_candidates.tsv       # all catalogue candidates with their rule results
+│   ├── pgs_candidates.tsv       # all 34 catalogue candidates with their rule results and evidence
 │   └── partitioned_scores.tsv   # (optional) only when the partitioned score is reported
 └── reproducibility/
     ├── commands.sh         # Replays the run and verifies every checksum
@@ -246,7 +271,8 @@ With `--demo` the same tree is written once per scenario folder, plus an index `
 - **Do not read the supplement's "beta x listed allele" literally for non-HLA SNPs.** A negative beta means the listed allele is protective, so the term is |beta| x (2 - copies). The literal reading is off by about 5 score units at every Table 1 centile; the scale-check test pins the reading that matches within 0.5.
 - **Do not fill in the Oram 2016 weights.** The model will want to recall the 30 weights from memory. Do not: they are not verifiable from open-access text. The score comes from the PGS Catalog file instead, and a remembered weight is an invented one.
 - **Do not score a catalogue file with the gwas-prs skill.** It matches rsIDs without strand, build or VCF handling and gives a wrong number on an opposite-strand file. Use `dbr_pgs.score_from_calls`.
-- **Do not assume reference for a missing site or read a score from a different population.** An absent VCF site is missing, and the chosen score must have been developed in European samples because the gate admits only Europeans.
+- **Do not quietly drop the array path or quietly score it.** The model will want to either delete array support or report a GRS2 when the tags happen to resolve. Do neither: the array verdict is UNSUPPORTED with its reason, shown in the report with each tag's status.
+- **Do not hide the first selection.** The model will want to rewrite the history to say GRS2 was always the choice. It was not: PGS004174 came first and the rules were then revised. Keep both in the record.
 - **Do not interpolate a centile.** Table 1 covers the 70th to 99.9th only; the report gives a bracket between published points, or "below the 70.2th".
 - **Do not classify a variant that has no expert-panel record.** The model will want to apply ACMG criteria; a gene-specific specification overrides them and this skill implements none. Unmatched variants are counted only.
 - **Do not read "no finding" as "negative".** A refused screen (array), a gene with no records, and a VCF with no records in the genes are NOT_ASSESSABLE or REFUSED, never clear.

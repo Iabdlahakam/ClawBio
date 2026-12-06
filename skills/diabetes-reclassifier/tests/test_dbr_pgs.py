@@ -121,42 +121,160 @@ def test_the_catalogue_holds_no_score_distribution(cands):
     assert s["n_scores"] == 34 and s["n_records"] == 175 and s["distribution_metrics_found"] == []
 
 
-def test_selection_picks_pgs004174_and_says_why(pgs, cands):
+def test_selection_picks_grs2_pgs000024_and_says_why(pgs, cands):
     sel = pgs.select_candidate(cands["candidates"])
-    assert sel["chosen"] == "PGS004174"
+    assert sel["chosen"] == "PGS000024"
     by = {r["id"]: r for r in sel["table"]}
-    assert by["PGS000021"]["passes"] is False and "ALL_SCOREABLE" in by["PGS000021"]["failed"]
-    assert by["PGS000023"]["failed"] == ["DEVELOPED_IN_EUROPEAN"]            # the African-ancestry score is not applied to the European-only gate
-    assert "NOT_INSPECTED" in by["PGS005398"]["failed"]
-    assert by["PGS000833"]["passes"] is False and "TAGS_HLA_REGION" in by["PGS000833"]["failed"]
-    assert len(sel["table"]) == 34 and sel["rules"] and sel["reason"]
+    assert by["PGS000021"]["failed"] == ["COVERABLE", "TAGS_HLA_REGION"]               # imputed HLA rows nothing in this skill can score
+    assert by["PGS000023"]["passes"] is True and by["PGS004174"]["passes"] is True       # development ancestry no longer excludes a score
+    assert "NOT_INSPECTED" in by["PGS005398"]["failed"] and "TAGS_HLA_REGION" in by["PGS000833"]["failed"]
+    assert len(sel["table"]) == 34 and sel["rules"] and "374,000" in sel["reason"] and "0.921" in sel["reason"]
+    assert by["PGS000024"]["evidence_n"] == 374000 and by["PGS000024"]["best_auroc"] == 0.921
 
 
-def _c(i, n, hla_rows=0, scoreable=None, mhc=1, auroc=(0.8,), inspected=True, dev=None):
+def test_the_rules_were_revised_and_the_history_says_so(pgs):
+    h = " ".join(pgs.SELECTION_HISTORY)
+    assert "PGS004174" in h and "PGS000024" in h and "0.71" in h and "ancestry" in h.lower()
+
+
+def _c(i, n, hla_rows=0, scoreable=None, mhc=1, auroc=((0.8, 1000),), inspected=True, dev=None):
     return {"id": f"PGS{i:06d}", "variants_number": n, "inspected": inspected, "hla_rows": hla_rows, "scoreable_rows": n - hla_rows if scoreable is None else scoreable,
-            "mhc_snps": mhc, "performance": {"auroc": [{"estimate": a} for a in auroc]}, "dev_ancestry": {"EUR": 100} if dev is None else dev}
+            "mhc_snps": mhc, "performance": {"auroc": [{"estimate": a, "n": m} for a, m in auroc]}, "dev_ancestry": {"EUR": 100} if dev is None else dev}
 
 
 def test_each_rule_excludes_what_it_names(pgs):
-    cs = [_c(1, 10), _c(2, 5, inspected=False), _c(3, 4, hla_rows=1), _c(4, 3, mhc=0), _c(5, 2, auroc=()), _c(6, 1, dev={"AFR": 100}), _c(7, 1, dev={}), _c(8, 1, dev={"EUR": 49.9, "AFR": 50.1})]
-    sel = pgs.select_candidate(cs)
+    cs = [_c(1, 10), _c(2, 5, inspected=False), _c(3, 4, hla_rows=1), _c(4, 3, mhc=0), _c(5, 2, auroc=())]
+    sel = pgs.select_candidate(cs, implemented={})
     assert sel["chosen"] == "PGS000001"
     failed = {r["id"]: r["failed"] for r in sel["table"]}
-    assert failed["PGS000002"] == ["NOT_INSPECTED"] and failed["PGS000003"] == ["ALL_SCOREABLE"]
+    assert failed["PGS000002"] == ["NOT_INSPECTED"] and failed["PGS000003"] == ["COVERABLE"]
     assert failed["PGS000004"] == ["TAGS_HLA_REGION"] and failed["PGS000005"] == ["HAS_AUROC"]
-    assert failed["PGS000006"] == failed["PGS000007"] == failed["PGS000008"] == ["DEVELOPED_IN_EUROPEAN"]
-    assert pgs.select_candidate([_c(9, 3, dev={"EUR": 50})])["chosen"] == "PGS000009"
+
+
+def test_a_score_with_hla_rows_passes_only_where_this_skill_implements_it(pgs):
+    cs = [_c(3, 4, hla_rows=1)]
+    assert pgs.select_candidate(cs, implemented={})["chosen"] is None
+    assert pgs.select_candidate(cs, implemented={"PGS000003": "dbr_t1d"})["chosen"] == "PGS000003"
+
+
+def test_development_ancestry_is_not_a_selection_criterion(pgs):
+    for dev in ({"AFR": 100}, {}, None):
+        assert pgs.select_candidate([_c(1, 5, dev=dev)])["chosen"] == "PGS000001"
+
+
+def test_ranking_prefers_the_largest_evaluation_then_the_higher_auroc_and_not_fewer_variants(pgs):
+    cs = [_c(1, 3, auroc=((0.99, 500),)), _c(2, 90, auroc=((0.70, 9000),)), _c(3, 80, auroc=((0.75, 9000),))]
+    sel = pgs.select_candidate(cs)
+    assert sel["chosen"] == "PGS000003"
+    assert pgs.select_candidate([cs[0], cs[1]])["chosen"] == "PGS000002"
 
 
 def test_no_passing_candidate_chooses_nothing(pgs):
-    assert pgs.select_candidate([_c(1, 4, hla_rows=2)])["chosen"] is None
+    assert pgs.select_candidate([_c(1, 4, hla_rows=2)], implemented={})["chosen"] is None
 
 
 @settings(deadline=None, max_examples=60)
 @given(st.permutations(list(range(8))))
 def test_property_the_choice_does_not_depend_on_candidate_order(pgs, order):
-    base = [_c(i, 5 + (i * 3) % 7, hla_rows=i % 2) for i in range(8)]
-    assert pgs.select_candidate([base[i] for i in order])["chosen"] == pgs.select_candidate(base)["chosen"]
+    base = [_c(i, 5 + (i * 3) % 7, hla_rows=i % 2, auroc=((0.6 + i / 100, 100 * (i % 4 + 1)),)) for i in range(8)]
+    assert pgs.select_candidate([base[i] for i in order], implemented={})["chosen"] == pgs.select_candidate(base, implemented={})["chosen"]
+
+
+# --- the catalogue file as an independent check on the curated GRS2 weights -----------------------------------------------
+
+@pytest.fixture(scope="session")
+def grs2_check(pgs, t1d_model):
+    return pgs.crosscheck_grs2(t1d_model, pgs.read_fixture_scoring("PGS000024", "GRCh37"))
+
+
+def test_the_catalogue_file_for_grs2_has_the_same_effect_allele_everywhere_and_matching_weights_to_rounding(grs2_check):
+    """Observed on the saved PGS000024 file (retrieved 2026-12-06): 51 scoreable catalogue rows, all with the effect allele the Sharp 2019 supplement lists;
+    46 betas within 0.005 of the supplement's two-decimal value, 5 HLA-locus betas 0.006 to 0.009 away (not explained by rounding, not investigated)."""
+    c = grs2_check
+    assert c["catalogue_scoreable"] == 51 and c["compared"] == 51 and c["same_allele"] == 51
+    assert c["within_rounding"] == 46 and len(c["beyond_rounding"]) == 5 and c["max_abs_diff"] == pytest.approx(0.00902, abs=1e-4)
+    assert len(c["curated_not_in_catalogue_scoreable"]) == 2 and c["tolerance"] == 0.005
+
+
+def test_known_rows_of_the_crosscheck(grs2_check):
+    """rs9271346: supplement 1.69, catalogue 1.69193913394584 (within rounding). rs16899379: supplement -0.83, catalogue -0.821 (0.009 apart)."""
+    beyond = {r["rsid"]: r for r in grs2_check["beyond_rounding"]}
+    assert beyond["rs16899379"]["curated"] == -0.83 and beyond["rs16899379"]["catalogue"] == pytest.approx(-0.821, abs=1e-3)
+    assert "rs9271346" not in beyond
+
+
+def _tamper(text, rsid, col, fn):
+    out, cols = [], None
+    for ln in text.splitlines():
+        if ln.startswith("#") or not ln.strip():
+            out.append(ln)
+            continue
+        f = ln.split("\t")
+        if cols is None:
+            cols = f
+        elif f[cols.index("rsID")] == rsid:
+            f[cols.index(col)] = fn(f[cols.index(col)])
+        out.append("\t".join(f))
+    return "\n".join(out)
+
+
+def test_a_changed_allele_or_a_large_weight_difference_is_reported_not_hidden(pgs, t1d_model):
+    text = pgs.read_fixture_scoring("PGS000024", "GRCh37")
+    flip = lambda a: {"A": "C", "C": "A", "G": "T", "T": "G"}[a]
+    c = pgs.crosscheck_grs2(t1d_model, _tamper(text, "rs9271346", "effect_allele", flip))
+    assert c["same_allele"] == 50 and [r["rsid"] for r in c["allele_differs"]] == ["rs9271346"]
+    c = pgs.crosscheck_grs2(t1d_model, _tamper(text, "rs9271346", "effect_weight", lambda w: str(float(w) + 0.5)))
+    assert "rs9271346" in [r["rsid"] for r in c["beyond_rounding"]] and c["same_allele"] == 51
+
+
+# --- documenting the gate: every ancestry with its verdict and the catalogue's evaluations ----------------------------------
+
+def test_gate_table_has_one_row_per_ancestry_with_the_published_reason(gate, verified):
+    rows = {r["ancestry"]: r for r in gate.gate_table(verified)}
+    assert {k: (v["verdict"], v["reason_code"]) for k, v in rows.items()} == {
+        "EUR": ("REPORT", "DISCOVERY_MATCH"), "AMR": ("RAW_ONLY", "DIRECTIONAL_ONLY"), "AFR": ("ABSTAIN", "FAR_FROM_DISCOVERY"),
+        "SAS": ("ABSTAIN", "EVIDENCE_UNPUBLISHED"), "EAS": ("ABSTAIN", "FAR_FROM_DISCOVERY"), "MID": ("ABSTAIN", "FAR_FROM_DISCOVERY")}
+
+
+def test_catalogue_evaluations_are_grouped_by_ancestry_and_mixed_sets_are_kept_apart(pgs, cands):
+    g = pgs.evaluations_by_ancestry(cands, "PGS000024")
+    assert [(a["estimate"], a["n"]) for a in g["EUR"]][0] == (0.921, 374000)
+    assert {(a["estimate"], a["n"]) for a in g["AFR"]} == {(0.851, 366)} and {(a["estimate"], a["n"]) for a in g["AMR"]} == {(0.935, 412)}
+    assert all("; " in a["ancestry"] or a["ancestry"] in ("NR", "Not reported") for a in g["mixed or not reported"])
+    assert "SAS" not in g and "EAS" not in g
+
+
+# --- inside the pipeline ---------------------------------------------------------------------------------------------
+
+def _run(pipeline, clinical, tmp_path, name="synthetic_t1d_high.vcf", anc="EUR"):
+    from dbr_testkit import SKILL_DIR
+    return pipeline.run(SKILL_DIR / "examples" / name, tmp_path / "o", clinical=clinical.Clinical(), self_reported_ancestry=anc, label="x")
+
+
+def test_pipeline_reports_grs2_as_the_score_and_the_catalogue_comparison_as_provenance(pipeline, clinical, tmp_path):
+    d = _run(pipeline, clinical, tmp_path)
+    p = d["t1d_selection"]
+    assert p["selection"]["chosen"] == "PGS000024" and p["selection"]["n_scores"] == 34 and "score" not in p
+    assert p["implemented_by"].startswith("dbr_t1d") and p["crosscheck"]["same_allele"] == 51
+    assert d["t1d"]["gate"]["verdict"] == "REPORT" and d["t1d"]["score"] is not None and d["t1d"]["input"]["verdict"] == "SUPPORTED"
+    assert [r["ancestry"] for r in p["gate_table"]] == ["EUR", "AMR", "AFR", "SAS", "EAS", "MID"]
+    assert p["percentile_note"].startswith("The PGS Catalog provides no reference distribution")
+
+
+def test_report_lists_candidates_choice_history_gate_licence_and_the_crosscheck(pipeline, clinical, tmp_path):
+    _run(pipeline, clinical, tmp_path)
+    md = (tmp_path / "o" / "report.md").read_text()
+    for needle in ("PGS000024", "GRS2", "PGS000021", "GRS1", "PGS004174", "AA_GRS", "COVERABLE", "Selection history", "should be cited appropriately", "MONDO_0005147",
+                   "374000", "no reference distribution", "51 of 51", "Gate by ancestry", "African American or Afro-Caribbean"):
+        assert needle in md, needle
+    tsv = (tmp_path / "o" / "tables" / "pgs_candidates.tsv").read_text().splitlines()
+    assert len(tsv) == 35 and tsv[0].startswith("pgs_id\tname\tvariants")
+    assert "tables/pgs_candidates.tsv" in (tmp_path / "o" / "reproducibility" / "checksums.sha256").read_text()
+
+
+def test_the_catalogue_scoring_path_is_not_on_the_reported_path(pipeline, clinical, tmp_path):
+    d = _run(pipeline, clinical, tmp_path)
+    assert "t1d_pgs" not in d and "pgs_call_status" not in json.loads((tmp_path / "o" / "input_qc.json").read_text())
 
 
 # --- the score from the harmonised file ------------------------------------------------------------------------------
@@ -291,42 +409,11 @@ def test_a_distribution_metric_in_the_catalogue_is_surfaced_not_ignored(pgs, can
     assert d["available"] is True and d["metrics"] == ["PGS mean (controls)"]
 
 
-# --- inside the pipeline ---------------------------------------------------------------------------------------------
-
-def _run(pipeline, clinical, tmp_path, name="synthetic_t1d_high.vcf", anc="EUR"):
-    from dbr_testkit import SKILL_DIR
-    return pipeline.run(SKILL_DIR / "examples" / name, tmp_path / "o", clinical=clinical.Clinical(), self_reported_ancestry=anc, label="x")
-
-
-def test_pipeline_scores_the_chosen_catalogue_score_for_a_european_demo_genome(pipeline, clinical, tmp_path):
-    d = _run(pipeline, clinical, tmp_path)["t1d_pgs"]
-    assert d["selection"]["chosen"] == "PGS004174" and d["score_meta"]["pgs_id"] == "PGS004174"
-    s = d["score"]
-    assert s["status"] == "SCORED" and (s["n_observed"], s["n_expected"]) == (49, 49) and s["known"] is not None
-    assert d["percentile"]["available"] is False
-    assert d["cutoffs"]["applied"] is False and d["cutoffs"]["t1d"] == 0.28 and d["cutoffs"]["t2d"] == 0.234
-    assert d["gate"]["verdict"] == "REPORT"
-
-
-def test_pipeline_abstains_for_a_non_european_person_and_shows_no_number(pipeline, clinical, tmp_path):
-    d = _run(pipeline, clinical, tmp_path, anc="AFR")["t1d_pgs"]
-    assert d["gate"]["verdict"] == "ABSTAIN" and d["score"]["status"] == "ABSTAIN" and d["score"]["known"] is None
-    assert "validated" in (tmp_path / "o" / "report.md").read_text().lower()
-
-
-def test_pipeline_refuses_an_array_that_lacks_the_variants(pipeline, clinical, tmp_path, genotype):
-    f = tmp_path / "bare.txt"
-    f.write_text("# We are using reference human assembly build 37.\n# rsid\tchromosome\tposition\tgenotype\nrs1\t1\t5\tAA\n")
-    d = pipeline.run(f, tmp_path / "o", clinical=clinical.Clinical(), self_reported_ancestry="EUR")["t1d_pgs"]
-    assert d["score"]["status"] == "REFUSED_COVERAGE" and d["score"]["n_observed"] == 0 and len(d["score"]["missing"]) == 49
-
-
-def test_report_lists_candidates_choice_coverage_licence_and_the_missing_percentile(pipeline, clinical, tmp_path):
-    _run(pipeline, clinical, tmp_path)
-    md = (tmp_path / "o" / "report.md").read_text()
-    for needle in ("PGS004174", "PGS000023", "PGS000021", "t1d_4", "AA_GRS", "GRS1", "49 of 49", "DEVELOPED_IN_EUROPEAN", "no reference distribution", "should be cited appropriately", "MONDO_0005147"):
-        assert needle in md, needle
-    tsv = (tmp_path / "o" / "tables" / "pgs_candidates.tsv").read_text().splitlines()
-    assert len(tsv) == 35 and tsv[0].startswith("pgs_id\tname\tvariants")
-    assert "tables/pgs_candidates.tsv" in (tmp_path / "o" / "reproducibility" / "checksums.sha256").read_text()
-    assert json.loads((tmp_path / "o" / "result.json").read_text())["data"]["t1d_pgs"]["selection"]["chosen"] == "PGS004174"
+def test_skill_md_documents_the_array_limit_with_its_reason_and_the_selection_history():
+    text = (Path(__file__).resolve().parent.parent / "SKILL.md").read_text()
+    description = text.split("---", 2)[1].split("description:")[1].split("\nlicense:")[0]
+    assert "no monogenic screen and no type 1 genetic risk score" in description
+    assert "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE" in text
+    for rs in ("rs17843689", "rs12527228", "rs1794265", "rs9275490"):
+        assert rs in text
+    assert "Selection history" in text and "PGS004174" in text and "PGS000024" in text

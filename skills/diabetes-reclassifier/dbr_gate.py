@@ -10,7 +10,7 @@ trace. Nothing is estimated and no score is blended here.
 
 A rule that rests on a source sentence needs that sentence to have been verified; a withheld sentence abstains.
 
-Public surface: t1d_verdict, oram_verdict, partition_verdict, assay_verdict, worst, REASONS, POSTERIOR_FLOOR
+Public surface: t1d_verdict, t1d_input_verdict, gate_table, oram_verdict, partition_verdict, assay_verdict, worst, REASONS, POSTERIOR_FLOOR
 """
 
 from __future__ import annotations
@@ -28,6 +28,8 @@ REASONS = {
     "SOURCE_VALUE_WITHHELD": "A source sentence this rule rests on could not be found verbatim in the saved excerpt and was withheld.",
     "VALIDATION_MATCH": "The ancestry used (inferred or self-reported: see Ancestry) is the one the verified source text describes (white European samples).",
     "FAR_FROM_VALIDATION": "No verified source statement covers this ancestry: these scores were validated in European cohorts.",
+    "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE": "The DR-DQ term needs all 14 HLA tag SNPs read; four of them cannot always be placed on a strand from an array call, so no type 1 score is reported from an array.",
+    "VCF_CARRIES_REF": "A VCF carries the REF base, which settles the strand of every tag SNP.",
     "ARRAY_CANNOT_COVER_CODING_REGIONS": "A genotyping array covers a small fraction of coding variants: a monogenic diabetes screen from it would report 'nothing found' without having looked.",
     "VARIANT_LEVEL_EVIDENCE": "Variant classifications are not calibrated to an ancestry; they rest on a ClinGen expert-panel assertion.",
 }
@@ -99,6 +101,26 @@ def oram_verdict(verified: dict, ancestry) -> dict:
     return {"verdict": "ABSTAIN", "reason_code": "FAR_FROM_VALIDATION",
             "trace": trace + [f"these scores were validated in European cohorts; {said}",
                               f"no verified statement supports use in {sp}; the full texts, which could describe other cohorts, are not open access"]}
+
+
+def t1d_input_verdict(kind: str, strand_ambiguous_tags: list[str]) -> dict:
+    """Whether the input format can support the type 1 score (GRS2). kind: 'array' or 'vcf'."""
+    if kind != "array":
+        return {"verdict": "SUPPORTED", "reason_code": "VCF_CARRIES_REF", "trace": ["input is a VCF: the REF base settles the strand of every tag SNP"]}
+    return {"verdict": "UNSUPPORTED", "reason_code": "ARRAY_DRDQ_TAGS_NOT_STRAND_RESOLVABLE",
+            "trace": ["input is genotyping-array text, which has no REF base",
+                      "DR-DQ tag SNPs whose alleles overlap their own complement, so a homozygous call can read two ways: " + ", ".join(strand_ambiguous_tags),
+                      "a missing or ambiguous DR-DQ tag makes the DR-DQ term unscoreable, so the score is not reported from an array even when the tags happen to resolve"]}
+
+
+def gate_table(verified: dict) -> list[dict]:
+    """The T1D gate for every ancestry, with its reason code and trace, so the abstentions are documented."""
+    from types import SimpleNamespace
+    rows = []
+    for sp in ("EUR", "AMR", "AFR", "SAS", "EAS", "MID"):
+        v = t1d_verdict(verified, SimpleNamespace(method="self_report", superpop=sp, posterior=None, confidence=None))
+        rows.append({"ancestry": sp, "verdict": v["verdict"], "reason_code": v["reason_code"], "trace": v["trace"]})
+    return rows
 
 
 def partition_verdict(verified: dict, ancestry) -> dict:

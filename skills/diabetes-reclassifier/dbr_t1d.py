@@ -19,7 +19,7 @@ HLA tag allele. The supplement does not print which letter is the minor allele. 
 frequency fixture: the one allele whose frequency is within a factor of 3 of the haplotype frequency Table S1 prints for that tag
 (and at most 0.5). Zero or two candidates withhold the tag.
 
-Public surface: build_model, score, centile_bracket, simulate_quantiles, resolve_tag_allele, Grs2Model, Hap, Term, Result
+Public surface: build_model, strand_ambiguous, score, centile_bracket, simulate_quantiles, resolve_tag_allele, Grs2Model, Hap, Term, Result
 """
 
 from __future__ import annotations
@@ -93,6 +93,16 @@ class Grs2Model:
             if t.usable:
                 out[t.rsid] = {"chrom": t.chrom, "GRCh37": t.GRCh37, "GRCh38": t.GRCh38, "ref": t.ref, "alts": t.alts, "effect": t.listed}
         return out
+
+    def strand_ambiguous_tags(self) -> list[str]:
+        """DR-DQ tag SNPs whose alleles overlap their own complement, sorted: an array call at one of them cannot always be placed on a strand."""
+        return sorted(h.marker for h in self.haps if h.ref and strand_ambiguous(h.ref, h.alts))
+
+
+def strand_ambiguous(ref: str | None, alts: list) -> bool:
+    """True if the allele set overlaps its own complement: a homozygous array call can then read two ways on opposite strands."""
+    alleles = {a for a in [ref, *alts] if a}
+    return bool(alleles & {COMP[a] for a in alleles if a in COMP})
 
 
 @dataclass

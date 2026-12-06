@@ -19,13 +19,6 @@ VERDICT_TEXT = {
 }
 
 
-ORAM_VERDICT_TEXT = {
-    "REPORT": "Ancestry check passed: the ancestry used matches the white European samples the verified source text describes. This is not a calibration claim.",
-    "RAW_ONLY": VERDICT_TEXT["RAW_ONLY"],
-    "ABSTAIN": "Abstained: no score is shown.",
-}
-
-
 def _f(x, nd=2):
     return "n/a" if x is None else f"{x:.{nd}f}"
 
@@ -34,6 +27,10 @@ def _t1d_blocks(t: dict) -> list:
     b: list = [("h", 2, "Type 1 diabetes genetic risk score (GRS2)")]
     g = t["gate"]
     b.append(("p", f"{VERDICT_TEXT[g['verdict']]} Reason: {g['reason_code']}. " + "; ".join(g["trace"])))
+    inp = t.get("input")
+    if inp and inp["verdict"] == "UNSUPPORTED":
+        b.append(("p", f"The type 1 genetic risk score is not scored from an array. Input verdict: {inp['verdict']}, reason {inp['reason_code']}. " + "; ".join(inp["trace"]) + "."))
+        b.append(("table", ["DR-DQ tag SNP", "Call status in this file"], [[k, v] for k, v in sorted(inp["tag_status"].items())]))
     if t.get("score") is None:
         b.append(("p", t.get("withheld_reason") or "No score was produced."))
         return b
@@ -55,55 +52,47 @@ def _anc(d: dict | None) -> str:
     return "not reported" if not d else ", ".join(f"{k} {v:g}%" for k, v in d.items())
 
 
-def _pgs_blocks(o: dict) -> list:
-    sel, sc, g, m = o["selection"], o["score"], o["gate"], o["score_meta"]
-    b: list = [("h", 2, "Type 1 diabetes genetic risk score (PGS Catalog)")]
-    b.append(("p", f"{ORAM_VERDICT_TEXT[g['verdict']]} Reason: {g['reason_code']}. " + "; ".join(g["trace"])))
-    b.append(("h", 3, "Score chosen"))
-    if m is None:
-        b.append(("p", sel["reason"]))
-    else:
-        pub = m["publication"]
-        b.append(("table", ["Item", "Value"], [
-            ["PGS Catalog score", f"{m['pgs_id']} ({m['name']}), {m['variants_number']} variants, weights from the catalogue's harmonised scoring file"],
-            ["Publication", f"{pub['firstauthor']} {(pub['date_publication'] or '')[:4]}, {pub['journal']}, doi:{pub['doi']} ({pub['id']})"],
-            ["Development sample", f"{_anc(m['dev_ancestry'])}; cohorts: {', '.join(m['dev_cohorts']) or 'not reported'}"],
-            ["Evaluation samples", f"{_anc(m['eval_ancestry'])}; cohorts: {', '.join(m['eval_cohorts']) or 'not reported'}"],
-            ["Scoring file", f"GRCh37 sha256 {m['files']['GRCh37']['sha256'][:16]}..., retrieved {m['scoring_file_retrieved']}: {m['files']['GRCh37']['url']}"]]))
-        b.append(("p", "Why this one: " + sel["reason"]))
-        b.append(("ul", [f"{r['id']}: {r['text']}" + (" (design choice of this skill)" if r["design_choice"] else "") for r in sel["rules"]]))
-    b.append(("p", f"Licence statement from the catalogue: \"{o['license']}\" Trait: {sel['trait']['label']} ({sel['trait']['id']}). Source: {sel['source']} (retrieved {sel['retrieved']})."))
-    b.append(("h", 3, "Score and coverage"))
-    rows = [["Status", sc["status"]]]
-    if sc["n_expected"]:
-        rows.append(["Variants found of expected", f"{sc['n_observed']} of {sc['n_expected']} (minimum {sc['min_coverage']:.0%}; coverage {_f(sc['coverage'], 3)})"])
-    if sc["known"] is not None:
-        rows += [["Score (sum of catalogue weight x allele count)", _f(sc["known"], 3)], ["Interval (missing variants bounded)", f"{_f(sc['lo'], 3)} to {_f(sc['hi'], 3)}"]]
-    if sc["missing"]:
-        rows.append(["Missing, with reason", "; ".join(f"{k} ({sc['missing_reasons'][k]})" for k in sc["missing"])])
-    if sc["status"] == "REFUSED_COVERAGE":
-        rows.append(["Refused because", "fewer variants found than the stated minimum; a score from the rest would not be the published score"])
-    b.append(("table", ["Item", "Value"], rows))
-    pc = o["percentile"]
-    b.append(("p", ("Percentile: " + (f"the catalogue names {', '.join(pc['metrics'])}; not used. " if pc["available"] else "none. The PGS Catalog provides no reference distribution for this score, so no percentile is reported. ") + pc["reason"])))
-    cu = o["cutoffs"]
-    b.append(("p", f"Published cut-offs (Oram 2016, PubMed abstract): {_f(cu['t1d'], 3)} (50th T1D centile, indicates T1D) and {_f(cu['t2d'], 3)} (5th T1D centile, indicates T2D). {cu['reason']}"))
-    if m is not None and m["auroc"]:
-        b.append(("table", ["Catalogue evaluation (AUROC)", "Ancestry of the sample set", "Samples", "Cohorts"],
-                  [[f"{a['estimate']:g} ({a['ppm']})", a["ancestry"], str(a["n"]), ", ".join(a["cohorts"])] for a in m["auroc"]]))
-        b.append(("p", "The gate above is unchanged: only European ancestry passes. Catalogue evaluations that include other ancestries are shown for information and do not relax it."))
+def _selection_blocks(o: dict) -> list:
+    sel = o["selection"]
+    b: list = [("h", 2, "Choice of the type 1 score: PGS Catalog comparison (provenance)")]
+    b.append(("p", f"Chosen: {sel['chosen']}. {sel['reason']} Implemented here by {o['implemented_by']}."))
+    b.append(("p", f"{sel['n_scores']} type 1 diabetes scores are in the catalogue for {sel['trait']['label']} ({sel['trait']['id']}), retrieved {sel['retrieved']}. Source: {sel['source']}. "
+                   f"Licence statement from the catalogue: \"{o['license']}\""))
+    b.append(("h", 3, "Selection rules"))
+    b.append(("ul", [f"{r['id']}: {r['text']}" + (" (design choice of this skill)" if r["design_choice"] else "") for r in sel["rules"]] + [f"Ranking: {sel['ranking']}"]))
+    b.append(("h", 3, "Selection history"))
+    b.append(("ul", sel["history"]))
     b.append(("h", 3, "Candidates"))
-    b.append(("p", f"{sel['n_scores']} type 1 diabetes scores are in the catalogue. Those with at most 1,000 variants were read; the others are listed in tables/pgs_candidates.tsv. "
-                   f"HLA rows are imputed HLA alleles that a genotype file cannot score."))
-    b.append(("table", ["PGS ID", "Name", "Variants", "HLA rows", "MHC variants", "Development", "Evaluation", "Passes rules"],
-              [[c["pgs_id"], c["name"], str(c["variants"]), str(c["hla_rows"]), str(c["mhc_snps"]), _anc(c["dev_ancestry"]), _anc(c["eval_ancestry"]),
-                "yes" if c["passes"] else "no: " + ", ".join(c["failed"])] for c in o["candidates"] if c["inspected"]]))
+    b.append(("p", "Scores with at most 1,000 variants were read; the others are listed in tables/pgs_candidates.tsv. HLA rows are imputed HLA alleles that a genotype file "
+                   "cannot score. Sample sizes and AUROCs are the catalogue's own records and come from different cohorts and case definitions, so they are not strictly comparable."))
+    b.append(("table", ["PGS ID", "Name", "Variants", "HLA rows", "MHC variants", "Largest AUROC sample", "AUROC in it", "Development", "Evaluation ancestry", "Passes"],
+              [[c["pgs_id"], c["name"], str(c["variants"]), str(c["hla_rows"]), str(c["mhc_snps"]), str(c["evidence_n"] or "none"), "n/a" if c["best_auroc"] is None else f"{c['best_auroc']:g}",
+                (f"n={c['dev_n']}, " if c["dev_n"] else "") + _anc(c["dev_ancestry"]), _anc(c["eval_ancestry"]), "yes" if c["passes"] else "no: " + ", ".join(c["failed"])]
+               for c in o["candidates"] if c["inspected"]]))
+    b.append(("h", 3, "Gate by ancestry"))
+    b.append(("p", "The gate is unchanged and its abstentions are documented here, not hidden. The catalogue's evaluations of the chosen score by ancestry are shown for information; "
+                   "they do not relax the gate."))
+    ev = o["evaluations_by_ancestry"]
+    b.append(("table", ["Ancestry", "Gate verdict", "Reason", "Catalogue AUROC records (AUROC, n, cohort)"],
+              [[g["ancestry"], g["verdict"], g["reason_code"], "; ".join(f"{a['estimate']:g}, {a['n']}, {', '.join(a['cohorts']) or 'no cohort named'}" for a in ev.get(g["ancestry"], [])) or "none"]
+               for g in o["gate_table"]]))
+    if ev.get("mixed or not reported"):
+        b.append(("p", "Evaluations in mixed-ancestry or unlabelled sample sets: " + "; ".join(f"{a['estimate']:g} (n={a['n']}, {a['ancestry']}, {', '.join(a['cohorts']) or 'no cohort named'})" for a in ev["mixed or not reported"]) + "."))
+    cc = o["crosscheck"]
+    if cc:
+        b.append(("h", 3, "Cross-check of the curated GRS2 weights against the catalogue file"))
+        b.append(("p", f"The catalogue file is an independent source for the betas curated from the Sharp 2019 supplement. {cc['same_allele']} of {cc['compared']} compared rows have the same effect allele; "
+                       f"{cc['within_rounding']} betas agree within {cc['tolerance']} (the supplement prints two decimals); {len(cc['beyond_rounding'])} differ by more "
+                       f"(largest difference {cc['max_abs_diff']:.5f}): " + (", ".join(f"{r['rsid']} supplement {r['curated']:g} vs catalogue {r['catalogue']:.4f}" for r in cc["beyond_rounding"]) or "none") +
+                       f". Curated terms with no scoreable catalogue row: {', '.join(cc['curated_not_in_catalogue_scoreable']) or 'none'}. Nothing was changed on the basis of this check."))
+    b.append(("p", o["percentile_note"]))
+    oc = o["oram_context"]
+    pub = oc["published"]
     b.append(("h", 3, "Oram 2016 and Patel 2016 (published context)"))
-    pub = o["published"]
-    b.append(("p", f"The Oram weights are not curated from the paper: {o['oram_paper_weights']['explanation']}"))
-    b.append(("p", f"Published discrimination (PubMed abstracts, quoted): MODY vs T1D AUC {_f(pub['auc_mody_vs_t1d'])} in {pub['n_mody']} MODY and "
-                   f"{pub['n_t1d']} T1D (Patel 2016); T1D vs T2D AUC {_f(pub['auc_t1d_vs_t2d'])} (Oram 2016, {pub['n_variants']} variants)."))
-    b.append(("p", "Sources: " + "; ".join(f"{x['citation']} {x['url']} (retrieved {x['retrieved']})" for x in o["sources"].values())))
+    b.append(("p", f"{oc['note']} {oc['explanation']}"))
+    b.append(("p", f"Published (PubMed abstracts, quoted): MODY vs T1D AUC {_f(pub['auc_mody_vs_t1d'])} in {pub['n_mody']} MODY and {pub['n_t1d']} T1D (Patel 2016); T1D vs T2D AUC "
+                   f"{_f(pub['auc_t1d_vs_t2d'])} (Oram 2016, {pub['n_variants']} variants); cut-offs {_f(pub['cutoff_t1d'], 3)} (50th T1D centile) and {_f(pub['cutoff_t2d'], 3)} (5th)."))
+    b.append(("p", "Sources: " + "; ".join(f"{x['citation']} {x['url']} (retrieved {x['retrieved']})" for x in oc["sources"].values())))
     return b
 
 
@@ -162,7 +151,7 @@ def build_blocks(d: dict) -> list:
         b.append(("p", n))
     for c in d["recommendation"]["context"]:
         b.append(("p", f"Context: \"{c['quote']}\" ({c['source']})"))
-    b += _t1d_blocks(d["t1d"]) + _pgs_blocks(d["t1d_pgs"]) + _mono_blocks(d["monogenic"]) + _part_blocks(d["partition"])
+    b += _t1d_blocks(d["t1d"]) + _selection_blocks(d["t1d_selection"]) + _mono_blocks(d["monogenic"]) + _part_blocks(d["partition"])
     b.append(("h", 2, "Clinical inputs"))
     b.append(("table", ["Input", "Value"], [[k, str(v)] for k, v in d["recommendation"]["inputs"].items()]))
     if d["withheld"]:

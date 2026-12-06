@@ -2,7 +2,7 @@
 
 NETWORK (www.pgscatalog.org, ftp.ebi.ac.uk, rest.ensembl.org, grch37.rest.ensembl.org). Not part of a skill run:
 
-    uv run python skills/diabetes-reclassifier/dbr_fetch_pgs.py --work DIR --date YYYY-MM-DD [--keep PGS000023 PGS000021]
+    uv run python skills/diabetes-reclassifier/dbr_fetch_pgs.py --work DIR --date YYYY-MM-DD [--keep PGS000024 PGS000023 ...]
 
 The search, the score metadata and the harmonised-file download use the PGSCatalogClient of the gwas-prs skill. Every score with at most
 1,000 variants has its GRCh37 file read (HLA rows, scoreable rows, MHC variants); larger ones are listed but not read. Performance records of
@@ -111,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--work", required=True, type=Path, help="scratch directory for downloads (empty or new)")
     ap.add_argument("--date", required=True)
-    ap.add_argument("--keep", nargs="*", default=["PGS000023", "PGS000021"])
+    ap.add_argument("--keep", nargs="*", default=["PGS000024", "PGS000023", "PGS000021", "PGS004174"])
     ap.add_argument("--fixtures", type=Path, default=dbr_fixtures.FIXTURES_DIR)
     a = ap.parse_args(argv)
     fx = fetch(a.work, a.date, a.keep, a.fixtures)
