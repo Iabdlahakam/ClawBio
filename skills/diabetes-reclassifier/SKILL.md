@@ -2,7 +2,7 @@
 name: diabetes-reclassifier
 description: "From a VCF (full function) or a 23andMe/AncestryDNA array (reduced function: no monogenic screen and no type 1 genetic risk score; ancestry and the partitioned scores still run), plus age at diagnosis, BMI, autoantibody status, C-peptide and family history, report a type 1 genetic risk score with interval and published centile bracket, a ClinGen MDEP monogenic diabetes screen that returns expert-panel classifications unchanged, partitioned polygenic scores naming a dominant process only when intervals separate, and ONE prioritised \"confirm next\" recommendation. Abstains where the ancestry is unsupported. Research use only."
 license: MIT
-compatibility: "Ordinary runs and --demo are fully offline. The maintainer tools (dbr_fetch.py, dbr_curate.py) need network access to europepmc.org, www.ncbi.nlm.nih.gov, search.clinicalgenome.org, cspec.genome.network, rest.ensembl.org, grch37.rest.ensembl.org and gnomad.broadinstitute.org, plus `uv run --with openpyxl` and `pdftotext`."
+compatibility: "Ordinary runs, reference exports and --demo are fully offline; maintainer source refreshes need network access. Needs network access to www.ebi.ac.uk, pmc.ncbi.nlm.nih.gov, pubmed.ncbi.nlm.nih.gov, www.ncbi.nlm.nih.gov, eutils.ncbi.nlm.nih.gov, clinicalgenome.org, search.clinicalgenome.org, cspec.genome.network, erepo.clinicalgenome.org, genboree.org, www.pgscatalog.org, ftp.ebi.ac.uk, gnomad.broadinstitute.org, rest.ensembl.org, grch37.rest.ensembl.org, link.springer.com."
 metadata:
   version: "0.1.0"
   author: ClawBio contributors
