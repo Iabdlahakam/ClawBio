@@ -1,0 +1,111 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "name": "gck_mody",
+      "file": "synthetic_gck_mody.vcf",
+      "ancestry": null,
+      "clinical": {
+        "bmi": 22,
+        "autoantibodies": "negative",
+        "c_peptide": "detectable",
+        "family_history": "parent_and_relatives"
+      },
+      "entered": {
+        "title": "Case 1: 24-year-old woman, mild stable fasting hyperglycaemia",
+        "sex": "female",
+        "age_note": "not supplied (24 years old at presentation)",
+        "hba1c": "6.3% (45 mmol/mol)",
+        "treatment": "none stated",
+        "c_peptide_value": "0.7 nmol/L (normal)"
+      },
+      "vignette": "24F, BMI 22. Fasting glucose 6.4 mmol/L on pre-employment screening and HbA1c 6.3% (45 mmol/mol). Prior readings over four years were 5.9–6.7 mmol/L, with no progression. Father and paternal grandmother have mild diabetes without treatment or complications. Autoantibodies negative. C-peptide 0.7 nmol/L (normal). Not pregnant."
+    },
+    {
+      "name": "hnf1a_mody",
+      "file": "synthetic_hnf1a_mody.vcf",
+      "ancestry": null,
+      "clinical": {
+        "age_at_diagnosis": 17,
+        "bmi": 23,
+        "autoantibodies": "negative",
+        "c_peptide": "detectable",
+        "family_history": "parent_and_relatives",
+        "diabetes_duration_years": 2
+      },
+      "entered": {
+        "title": "Case 2: 19-year-old man, diabetes since 17",
+        "sex": "male",
+        "age_note": null,
+        "hba1c": "not supplied",
+        "treatment": "basal-bolus insulin",
+        "c_peptide_value": "0.8 nmol/L two years after diagnosis"
+      },
+      "vignette": "19M, BMI 23. Presented with glycosuria and osmotic symptoms at 17. Fasting glucose initially near-normal, with a marked postprandial rise. Diabetes in father (diagnosed at 22), paternal aunt and paternal grandfather. Autoantibodies negative. C-peptide 0.8 nmol/L two years after diagnosis. On basal-bolus insulin. Low hsCRP."
+    },
+    {
+      "name": "type_1",
+      "file": "synthetic_type_1.vcf",
+      "ancestry": "EUR",
+      "clinical": {
+        "age_at_diagnosis": 14,
+        "bmi": 19,
+        "autoantibodies": "positive",
+        "c_peptide": "undetectable",
+        "family_history": "none"
+      },
+      "entered": {
+        "title": "Case 3: 14-year-old girl presenting in ketoacidosis",
+        "sex": "female",
+        "age_note": null,
+        "hba1c": "not supplied",
+        "treatment": "not supplied",
+        "c_peptide_value": "undetectable"
+      },
+      "vignette": "14F, BMI 19. Three weeks of polyuria and polydipsia with 6 kg weight loss, presenting in DKA. GAD and IA-2 positive. C-peptide undetectable. No family history of diabetes."
+    },
+    {
+      "name": "type_2",
+      "file": "synthetic_type_2.vcf",
+      "ancestry": "EUR",
+      "clinical": {
+        "age_at_diagnosis": 52,
+        "bmi": 34,
+        "autoantibodies": "negative",
+        "c_peptide": "detectable",
+        "family_history": "unknown",
+        "insulin_resistance_pattern": true
+      },
+      "entered": {
+        "title": "Case 4: 52-year-old man with obesity and insulin-resistance features",
+        "sex": "male",
+        "age_note": null,
+        "hba1c": "8.2% (66 mmol/mol) at diagnosis",
+        "treatment": "not supplied",
+        "c_peptide_value": "1.6 nmol/L (elevated)"
+      },
+      "vignette": "52M, BMI 34, waist 112 cm, acanthosis nigricans, hypertension and dyslipidaemia. HbA1c 8.2% (66 mmol/mol) at diagnosis. Autoantibodies negative. C-peptide 1.6 nmol/L (elevated). Both parents developed diabetes in their fifties."
+    },
+    {
+      "name": "qatari_ambiguous",
+      "file": "synthetic_qatari_ambiguous.vcf",
+      "ancestry": "MID",
+      "clinical": {
+        "age_at_diagnosis": 26,
+        "bmi": 29,
+        "autoantibodies": "negative",
+        "c_peptide": "detectable",
+        "family_history": "parent_and_relatives"
+      },
+      "entered": {
+        "title": "Case 5: 28-year-old Qatari woman, gestational diabetes that persisted",
+        "sex": "female",
+        "age_note": null,
+        "hba1c": "7.4% (57 mmol/mol)",
+        "treatment": "metformin",
+        "c_peptide_value": "0.55 nmol/L (low-normal)"
+      },
+      "vignette": "28F, BMI 29, Qatari. Gestational diabetes at 26 persisted postpartum. Mother and maternal grandmother diagnosed in their thirties and managed on oral agents. Parents are first cousins. Autoantibodies negative. C-peptide 0.55 nmol/L (low-normal). On metformin, HbA1c 7.4% (57 mmol/mol)."
+    }
+  ]
+}
