@@ -1,0 +1,160 @@
+{
+ "retrieved": "2026-12-06",
+ "source": "gnomAD v4 GraphQL (gnomad.broadinstitute.org/api), non-Finnish European allele counts, exomes + genomes summed",
+ "variants": {
+  "rs9275490": [
+   {
+    "variant_id": "6-32705608-C-G",
+    "ref": "C",
+    "alt": "G",
+    "nfe_ac": 6830,
+    "nfe_an": 67920
+   }
+  ],
+  "rs17843689": [
+   {
+    "variant_id": "6-32654270-T-C",
+    "ref": "T",
+    "alt": "C",
+    "nfe_ac": 29347,
+    "nfe_an": 36432
+   },
+   {
+    "variant_id": "6-32654270-T-A",
+    "ref": "T",
+    "alt": "A",
+    "nfe_ac": 0,
+    "nfe_an": 37396
+   }
+  ],
+  "rs9273369": [
+   {
+    "variant_id": "6-32658707-T-C",
+    "ref": "T",
+    "alt": "C",
+    "nfe_ac": 8466,
+    "nfe_an": 67966
+   }
+  ],
+  "rs17211699": [
+   {
+    "variant_id": "6-32658260-G-T",
+    "ref": "G",
+    "alt": "T",
+    "nfe_ac": 6075,
+    "nfe_an": 67544
+   }
+  ],
+  "rs9469200": [
+   {
+    "variant_id": "6-32635435-T-C",
+    "ref": "T",
+    "alt": "C",
+    "nfe_ac": 8611,
+    "nfe_an": 67998
+   }
+  ],
+  "rs10947332": [
+   {
+    "variant_id": "6-32709663-G-A",
+    "ref": "G",
+    "alt": "A",
+    "nfe_ac": 7864,
+    "nfe_an": 67974
+   }
+  ],
+  "rs1281935": [
+   {
+    "variant_id": "6-32616043-G-T",
+    "ref": "G",
+    "alt": "T",
+    "nfe_ac": 4482,
+    "nfe_an": 67992
+   }
+  ],
+  "rs62406889": [
+   {
+    "variant_id": "6-32704437-G-T",
+    "ref": "G",
+    "alt": "T",
+    "nfe_ac": 4446,
+    "nfe_an": 64940
+   }
+  ],
+  "rs28746898": [
+   {
+    "variant_id": "6-32680817-A-G",
+    "ref": "A",
+    "alt": "G",
+    "nfe_ac": 2439,
+    "nfe_an": 67762
+   }
+  ],
+  "rs12527228": [
+   {
+    "variant_id": "6-32712215-C-G",
+    "ref": "C",
+    "alt": "G",
+    "nfe_ac": 0,
+    "nfe_an": 67976
+   },
+   {
+    "variant_id": "6-32712215-C-T",
+    "ref": "C",
+    "alt": "T",
+    "nfe_ac": 1892,
+    "nfe_an": 67958
+   }
+  ],
+  "rs1794265": [
+   {
+    "variant_id": "6-32706960-C-A",
+    "ref": "C",
+    "alt": "A",
+    "nfe_ac": 5,
+    "nfe_an": 68030
+   },
+   {
+    "variant_id": "6-32706960-C-T",
+    "ref": "C",
+    "alt": "T",
+    "nfe_ac": 1,
+    "nfe_an": 68030
+   },
+   {
+    "variant_id": "6-32706960-C-G",
+    "ref": "C",
+    "alt": "G",
+    "nfe_ac": 1897,
+    "nfe_an": 68030
+   }
+  ],
+  "rs9405117": [
+   {
+    "variant_id": "6-32634974-C-A",
+    "ref": "C",
+    "alt": "A",
+    "nfe_ac": 712,
+    "nfe_an": 68046
+   }
+  ],
+  "rs16822632": [
+   {
+    "variant_id": "6-32443935-G-A",
+    "ref": "G",
+    "alt": "A",
+    "nfe_ac": 11753,
+    "nfe_an": 1150446
+   }
+  ],
+  "rs117806464": [
+   {
+    "variant_id": "6-32658670-G-A",
+    "ref": "G",
+    "alt": "A",
+    "nfe_ac": 377,
+    "nfe_an": 68016
+   }
+  ]
+ }
+}

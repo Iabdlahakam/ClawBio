@@ -1,0 +1,26 @@
+# source: Sharp SA et al. Development and Standardization of an Improved Type 1 Diabetes Genetic Risk Score for Use in Newborn Screening and Incident Diagnosis. Diabetes Care 2019;42:200-207.
+# doi: 10.2337/dc18-1785  pmcid: PMC6341291  pmid: 
+# retrieved: 2026-12-06
+# licence: http://www.diabetesjournals.org/content/licenseReaders may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered. More information is available at http://www.diabetesjournals.org/content/license.
+# rendering: sentences are verbatim from the PMC JATS full text; GRS2-row lines are the Table 1 cells in order
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+For haplogenotypes with an identified interaction, each person was assigned a single score at the DR-DQ locus.
+For haplogenotypes with no interaction identified, the score was generated from the sum of each allele weighted by its beta.
+The remaining loci were then added to the total score by multiplying the number of risk alleles by the β for each variant.
+Odds ratios and βs were coded to correspond with the minor allele for HLA loci, as this tagged the presence of an allele subtype.
+Positive β-values therefore imply a risk-increasing effect from an allele and negative values imply a risk-decreasing effect.
+The T1DGC data consisted of a collection of white Caucasian case and control subjects (6,670 T1D case and 9,416 control subjects)
+Centile in UK Biobank European population.
+A limitation of T1D GRS2 is its use of genetic information discovered and validated in European Caucasian cohorts.
+Initial data from Perry et al. (17) and others suggest that the T1D GRS2 will be discriminative in Hispanics, but possibly less so in Africans
+although our own unpublished work (R.A.O., M.N.W., and C.S. Yajnik, personal communication) suggests that the score works well in South Asian populations
+The T1D GRS2 was highly discriminative for all T1D (area under the curve [AUC] 0.92; P < 0.0001 vs. older scores)
+replicated our findings in UK Biobank by using the AUC of the ROC
+The T1D GRS2 used 67 single nucleotide polymorphisms (SNPs) and accounted for interactions between 18 HLA DR-DQ haplotype combinations.
+GRS2-row 5 70.2 11.68 69.5 94.8 30.5 0.643 0.9
+GRS2-row 10 79.4 12.36 78.9 89.4 21.1 0.683 1.3
+GRS2-row 25 90.6 13.45 90.4 77.5 9.6 0.679 2.4
+GRS2-row 50 96.8 14.60 96.7 53.7 3.3 0.505 4.7
+GRS2-row 75 99.1 15.65 99.1 30.2 0.9 0.293 9.1
+GRS2-row 90 99.8 16.54 99.8 13.2 0.2 0.130 15.7
+GRS2-row 95 99.9 17.06 99.9 7.2 0.1 0.072 22.8

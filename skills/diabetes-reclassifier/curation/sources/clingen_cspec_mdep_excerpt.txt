@@ -1,0 +1,9 @@
+# source: ClinGen Criteria Specification Registry: Monogenic Diabetes Expert Panel rule sets GN017, GN085, GN086.
+# doi:   pmcid:   pmid: 
+# retrieved: 2026-12-06
+# licence: ClinGen data are released for reuse; terms: https://clinicalgenome.org/docs/terms-of-use/ (licence text not re-verified in this build)
+# rendering: KEY=value pairs from the registry JSON fields (label, version, currentStatus, lastUpdated)
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+SPEC=GN017 GENE=HNF1A VERSION=3.1 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for HNF1A Version 3.1
+SPEC=GN085 GENE=HNF4A VERSION=4.0 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for HNF4A Version 4.0
+SPEC=GN086 GENE=GCK VERSION=3.1 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for GCK Version 3.1

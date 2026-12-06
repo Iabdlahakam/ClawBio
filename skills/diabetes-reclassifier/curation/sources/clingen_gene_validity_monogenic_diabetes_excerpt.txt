@@ -1,0 +1,47 @@
+# source: ClinGen Gene-Disease Validity curations, Monogenic Diabetes Gene Curation Expert Panel rows (search.clinicalgenome.org/kb/gene-validity).
+# doi:   pmcid:   pmid: 
+# retrieved: 2026-12-06
+# licence: ClinGen data are released for reuse; terms: https://clinicalgenome.org/docs/terms-of-use/ (licence text not re-verified in this build)
+# rendering: KEY=value pairs, the CSV cells verbatim (GENE, DISEASE LABEL, MONDO, MOI, CLASSIFICATION, CLASSIFICATION DATE, GCEP)
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+GENE=ABCC8 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=SD CLASSIFICATION=Definitive DATE=2022-07-24 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=AGPAT2 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=AIRE DISEASE=autoimmune polyendocrine syndrome type 1 MONDO=MONDO:0009411 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-07 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=BLK DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2023-01-17 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=BSCL2 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=CEL DISEASE=maturity-onset diabetes of the young type 8 MONDO=MONDO:0012348 MOI=AD CLASSIFICATION=Moderate DATE=2023-09-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=HNF4A DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2019-02-27 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=INS DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AR CLASSIFICATION=Definitive DATE=2020-05-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=INS DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2020-05-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=KCNJ11 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2023-01-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=LMNA DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=SD CLASSIFICATION=Definitive DATE=2024-10-09 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=PAX4 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2022-12-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=PDX1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Moderate DATE=2022-06-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=PDX1 DISEASE=pancreatic agenesis 1 MONDO=MONDO:0024547 MOI=AR CLASSIFICATION=Definitive DATE=2022-06-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=PPARG DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=SD CLASSIFICATION=Definitive DATE=2024-08-14 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=RFX6 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2024-05-10 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=HNF1A DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2018-10-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=HNF1B DISEASE=renal cysts and diabetes syndrome MONDO=MONDO:0007669 MOI=AD CLASSIFICATION=Definitive DATE=2021-01-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=KLF11 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2023-02-08 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=CAVIN1 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2025-01-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=POLD1 DISEASE=mandibular hypoplasia-deafness-progeroid syndrome MONDO=MONDO:0014157 MOI=AD CLASSIFICATION=Definitive DATE=2025-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=SIRT1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Limited DATE=2025-04-18 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=CAV1 DISEASE=congenital generalized lipodystrophy type 3 MONDO=MONDO:0012923 MOI=AR CLASSIFICATION=Definitive DATE=2025-06-11 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=CAV1 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AD CLASSIFICATION=Limited DATE=2025-07-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=MFN2 DISEASE=multiple symmetric lipomatosis with partial lipodystrophy MONDO=MONDO:1060153 MOI=AR CLASSIFICATION=Definitive DATE=2025-09-10 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=LIPE DISEASE=LIPE-related familial partial lipodystrophy MONDO=MONDO:0014431 MOI=AR CLASSIFICATION=Definitive DATE=2025-12-30 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=ABCC8 DISEASE=hyperinsulinism MONDO=MONDO:0002177 MOI=AD CLASSIFICATION=Definitive DATE=2026-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=ABCC8 DISEASE=hyperinsulinemic hypoglycemia, familial, 1 MONDO=MONDO:0009734 MOI=AR CLASSIFICATION=Definitive DATE=2026-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=AKT2 DISEASE=AKT2-related familial partial lipodystrophy MONDO=MONDO:0019192 MOI=AD CLASSIFICATION=Limited DATE=2026-01-21 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=APPL1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2026-02-23 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=NEUROD1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Moderate DATE=2026-02-23 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=KCNJ11 DISEASE=hyperinsulinemic hypoglycemia, familial, 2 MONDO=MONDO:0011153 MOI=AR CLASSIFICATION=Definitive DATE=2026-03-03 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=AKT2 DISEASE=hypoinsulinemic hypoglycemia and body hemihypertrophy MONDO=MONDO:0009416 MOI=AD CLASSIFICATION=Definitive DATE=2026-03-06 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=INSR DISEASE=Donohue syndrome MONDO=MONDO:0009517 MOI=AR CLASSIFICATION=Definitive DATE=2026-04-08 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=GCK DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=SD CLASSIFICATION=Definitive DATE=2026-06-02 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=KCNJ11 DISEASE=hyperinsulinemic hypoglycemia, familial, 2 MONDO=MONDO:0011153 MOI=AD CLASSIFICATION=Limited DATE=2026-06-02 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=GCK DISEASE=hyperinsulinism due to glucokinase deficiency MONDO=MONDO:0011236 MOI=AD CLASSIFICATION=Definitive DATE=2026-06-17 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=INSR DISEASE=insulin-resistance syndrome type A MONDO=MONDO:0012520 MOI=AD CLASSIFICATION=Definitive DATE=2026-06-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=CIDEC DISEASE=CIDEC-related familial partial lipodystrophy MONDO=MONDO:0014098 MOI=AR CLASSIFICATION=Moderate DATE=2026-07-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=NEUROD1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AR CLASSIFICATION=Moderate DATE=2026-10-25 GCEP=Monogenic Diabetes Gene Curation Expert Panel
+GENE=PLIN1 DISEASE=PLIN1-related familial partial lipodystrophy MONDO=MONDO:0013478 MOI=AD CLASSIFICATION=Definitive DATE=2026-12-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel

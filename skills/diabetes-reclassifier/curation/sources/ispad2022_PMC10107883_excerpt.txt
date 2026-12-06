@@ -1,0 +1,12 @@
+# source: Greeley SAW et al. ISPAD Clinical Practice Consensus Guidelines 2022: The diagnosis and management of monogenic diabetes in children and adolescents. Pediatr Diabetes 2022;23:1188-1211.
+# doi: 10.1111/pedi.13426  pmcid: PMC10107883  pmid: 
+# retrieved: 2026-12-06
+# licence: https://creativecommons.org/licenses/by-nc/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by-nc/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited and is not used for commercial purposes.
+# rendering: lines are verbatim from the source, whitespace normalised
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.
+A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D
+Absence of islet autoantibodies, especially if checked at diagnosis.
+Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)
+highlighting the importance of considering a monogenic cause even when obesity may be present.
+Referral to a specialist in monogenic diabetes or an interested clinical genetics unit

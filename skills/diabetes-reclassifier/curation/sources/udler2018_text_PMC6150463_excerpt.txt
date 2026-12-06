@@ -1,0 +1,12 @@
+# source: Udler MS et al. Type 2 diabetes genetic loci informed by multi-trait associations point to disease mechanisms and subtypes: A soft clustering analysis. PLoS Med 2018;15(9):e1002654.
+# doi: 10.1371/journal.pmed.1002654  pmcid: PMC6150463  pmid: 
+# retrieved: 2026-12-06
+# licence: This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.
+# rendering: lines are verbatim from the source, whitespace normalised
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+GRSs were generated for each cluster by multiplying a variant’s genotype dosage by its cluster weight. Only the top-weighted variants falling above the threshold, as defined above, were included in the GRS for each cluster.
+the top set of strongest-weighted variants for each cluster were included in the model using a cutoff weighting of 0.75
+Because DIAGRAMv3 contains study populations of mostly European ancestry
+Two clusters contained variant-trait associations indicative of reduced beta cell function, differing from each other by high versus low proinsulin levels.
+The three other clusters displayed features of insulin resistance: obesity mediated (high body mass index [BMI] and waist circumference [WC]), “lipodystrophy-like” fat distribution
+SNPs were included in genetic risks scores as allele dosages.

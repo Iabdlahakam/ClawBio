@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "generated_by": "scripts/generate_catalog.py",
-  "skill_count": 116,
+  "skill_count": 117,
   "galaxy_tool_count": 8182,
   "skills": [
     {
@@ -1346,6 +1346,51 @@
       ],
       "license": "MIT",
       "model_license": "cc-by-nc-sa-4.0",
+      "data_license": ""
+    },
+    {
+      "name": "diabetes-reclassifier",
+      "cli_alias": "diabetes-reclass",
+      "description": "From a VCF (full function) or a 23andMe/AncestryDNA array (reduced function: no monogenic screen), plus age at diagnosis, BMI, autoantibody status, C-peptide and family history, report a type 1 genetic risk score with interval and published centile bracket, a ClinGen MDEP monogenic diabetes screen that returns expert-panel classifications unchanged, partitioned polygenic scores naming a dominant process only when intervals separate, and ONE prioritised \"confirm next\" recommendation. Abstains where the ancestry is unsupported. Research use only.",
+      "version": "0.1.0",
+      "status": "planned",
+      "maturity_tier": "cli-registered",
+      "maturity_evidence": {
+        "has_skill_md": true,
+        "has_script": true,
+        "has_tests": true,
+        "has_demo": true,
+        "cli_registered": true,
+        "benchmark_validated": false
+      },
+      "has_script": true,
+      "has_tests": true,
+      "has_demo": true,
+      "demo_command": "python clawbio.py run diabetes-reclass --demo",
+      "dependencies": [
+        "python>=3.12"
+      ],
+      "tags": [
+        "diabetes",
+        "type-1-diabetes",
+        "mody",
+        "monogenic-diabetes",
+        "polygenic-risk-score",
+        "clingen",
+        "ancestry",
+        "transferability"
+      ],
+      "trigger_keywords": [
+        "diabetes reclassification",
+        "type 1 or type 2 diabetes genetic risk score",
+        "MODY screen",
+        "monogenic diabetes GCK HNF1A HNF4A",
+        "T1D GRS2",
+        "which diabetes do I have genetically"
+      ],
+      "chaining_partners": [],
+      "license": "MIT",
+      "model_license": "",
       "data_license": ""
     },
     {

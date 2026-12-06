@@ -1,0 +1,68 @@
+# source: Udler MS et al. 2018, S1 Table (list of SNPs; risk allele, alleles, population).
+# doi: 10.1371/journal.pmed.1002654  pmcid: PMC6150463  pmid: 
+# retrieved: 2026-12-06
+# licence: This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.
+# rendering: xlsx row cells in order: locus, variant, position_alleles, risk allele, population; prefixed S1
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+S1 ABO rs505922 9_136149229_T_C C Multi-ethnic; European
+S1 ACSL1 rs1996546 4_185714289_G_T G European
+S1 ADAMTS9 rs6795735 3_64705365_C_T C European
+S1 ADCY5 rs11708067 3_123065778_A_G A European
+S1 ANK1 rs516946 8_41519248_T_C C European
+S1 ANKRD55 rs459193 5_55806751_A_G G European
+S1 ANKRD55 rs3843467 5_55856375_G_T T European
+S1 AP3S2 rs1371135 15_90391270_T_C T South_Asian
+S1 ARAP1 rs1552224 11_72433098_A_C A European
+S1 ARL15 rs702634 5_53271420_G_A A EastAsian+European+Hispanic+SouthAsian
+S1 C17orf58 rs9891146 17_65988049_T_C T European
+S1 C2CD4A rs4502156 15_62383155_T_C T European, East_Asian
+S1 CCND2 rs11063069 12_4374373_A_G G Iceland, Denmark, Iran
+S1 CDC123/CAMK1D rs11257655 10_12307894_C_T T European
+S1 CDKAL1 rs7756992 6_20679709_A_G G European, East_Asian
+S1 CDKN2A rs2184061 9_22061562_C_A A European
+S1 CDKN2A_B rs10811661 9_22134094_T_C T European
+S1 CILP2 rs16996148 19_19658472_G_T T European
+S1 CMIP rs2925979 16_81534790_T_C T European
+S1 CTRB2 rs9921586 16_75245003_G_T G European
+S1 DGKB rs10276674 7_14922007_T_C C European
+S1 DUSP8 rs2334499 11_1696849_C_T T European
+S1 FAF1 rs17106184 1_50909985_G_A G EastAsian+European+Hispanic+SouthAsian
+S1 FTO rs9939609 16_53820527_T_A A European
+S1 GCKR rs780094 2_27741237_T_C C European
+S1 GIP rs15563 17_47005193_A_G G European
+S1 GIPR rs8108269 19_46158513_T_G G European
+S1 GLIS3 rs10758593 9_4292083_G_A A East_Asian
+S1 GLP2R rs17676067 17_9791375_T_C C European
+S1 GRB14 rs13389219 2_165528876_C_T C South Asian
+S1 HHEX rs1111875 10_94462882_C_T C European
+S1 HLA-DQA1 rs9271775 6_32594328_C_T T European
+S1 HNF1A rs7957197 12_121460686_T_A T Hispanic
+S1 HNF1B rs4430796 17_36098040_G_A G East_Asian
+S1 HNF4A rs4812829 20_42989267_G_A A South_Asian
+S1 HSD17B12 rs3736505 11_43876435_A_G G European
+S1 IGF2BP2 rs4402960 3_185511687_G_T T European
+S1 IRS1 rs2943641 2_227093745_T_C C European
+S1 KCNJ11 rs5215 11_17408630_C_T C European
+S1 KCNQ1 rs233449 11_2843803_G_A G European
+S1 KIF9 rs2276853 3_47282303_G_A A European
+S1 KLF14 rs3996352 7_130444934_A_G A European
+S1 LPL rs10503669 8_19847690_C_A C European
+S1 LYPLAL1 rs2820443 1_219753509_T_C T Multi-ethnic
+S1 MACF1 rs2296172 1_39835817_A_G G European
+S1 MC4R rs12970134 18_57884750_G_A A European
+S1 MPHOSPH9 rs1106240 12_123626982_C_T T EastAsian+European+Hispanic+SouthAsian
+S1 MTNR1B rs10830961 11_92694757_A_G G European
+S1 NRXN3 rs10146997 14_79945162_A_G G European
+S1 PNPLA3 rs738409 22_44324727_C_G G European
+S1 POU5F1 rs3132524 6_31136714_T_C C EastAsian+European+Hispanic+SouthAsian
+S1 PPARG rs1801282 3_12393125_C_G,A C European
+S1 PRC1 rs12899811 15_91544076_A_G G European
+S1 RBMS1 rs6742799 2_161317460_A_C A European
+S1 SLC30A8 rs3802177 8_118185025_G_A G East_Asian
+S1 SPRY2 rs1359790 13_80717156_G_A G East Asian
+S1 TCF7L2 rs7903146 10_114758349_C_T T European
+S1 TLE4 rs17791513 9_81905590_A_G A European
+S1 TSPAN8/LGR5 rs7961581 12_71663102_C_T C European
+S1 UBE2E2 rs1496653 3_23454790_A_G A East_Asian
+S1 ZBED3 rs4457053 5_76424949_G_A G European
+S1 ZHX3 rs17265513 20_39832628_T_C C European

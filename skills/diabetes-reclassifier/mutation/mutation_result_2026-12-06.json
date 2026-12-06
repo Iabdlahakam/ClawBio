@@ -1,0 +1,536 @@
+{
+ "tool": "dbr_mutation.py",
+ "date": "2026-12-06",
+ "skill": "diabetes-reclassifier",
+ "git_commit": "1f73c6bc",
+ "python": "3.12.2",
+ "test_command": "pytest skills/diabetes-reclassifier/tests -x -q --tb=no -p no:cacheprovider --deselect=skills/diabetes-reclassifier/tests/test_dbr_mutation.py",
+ "description": "Mutations applied to a copy of the diabetes-reclassifier skill, one at a time. Each replaces `old` (which must occur exactly once in `file`) with `new`. A mutation is killed when the skill's own test suite then fails.",
+ "source_sha256_before_mutation": {
+  "dbr_clinical.py": "9a5e68e3ea405071bd267a9d2e642b511ca6abcdf624dccb613855b2690b4d88",
+  "dbr_gate.py": "4cb19cf5416c56f47c945445c31e9099d67fe3cd37d0d8d3be6a32801b5255e1",
+  "dbr_genotype.py": "22033a1ed8429821ad214c4ceb0043153f0a68ceb099efa3094c3353e6d29abb",
+  "dbr_monogenic.py": "4ef9e28c16baf29c8753e8b7eac09f926113c008c427f12315e544e9ae11cf25",
+  "dbr_partition.py": "995f5207fa89d4af4a1fac9a051b1c3a1b355f868319b6f32e5b1c8c9e1c83a6",
+  "dbr_report.py": "e0ee31b451621e13b60ea3d3ca247730fd27a62a7bb02c90a404b61e3d76eeba",
+  "dbr_sources.py": "c3e32045146d7e85940f5739845e1a598137386d9145772f8cc9f63bc2723de3",
+  "dbr_t1d.py": "4dd84c8b1b4b8afaf5a09e1234f1c248c9d323df63801a23438558443cf9722f",
+  "diabetes_reclassifier.py": "0c4d1d086f7dae0372a5a2b7cabd9fa13e80f362a0695c5d3bd9b3086765dc00"
+ },
+ "baseline_passed": true,
+ "summary": {
+  "total": 36,
+  "killed": 36,
+  "survived": 0,
+  "error": 0,
+  "kill_score": 1.0,
+  "complete": true
+ },
+ "results": [
+  {
+   "id": "M01",
+   "rule": "strand_guessing",
+   "file": "dbr_genotype.py",
+   "description": "A call valid on both strands is accepted as forward even when the strands give different dosages.",
+   "old": "return Resolution(\"ok\", d_fwd, \"either\") if d_fwd == d_rev else Resolution(\"ambiguous_strand\", None, None)",
+   "new": "return Resolution(\"ok\", d_fwd, \"either\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_palindromic_homozygote_on_an_array_is_refused_but_heterozygote_is_not"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M02",
+   "rule": "strand_not_flipped",
+   "file": "dbr_genotype.py",
+   "description": "An opposite-strand call is recognised but counted on the forward strand.",
+   "old": "        return Resolution(\"ok\", d_rev, \"flipped\")",
+   "new": "        return Resolution(\"ok\", d_fwd, \"flipped\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_same_person_same_dosage_on_either_build_and_strand[True-37]"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M03",
+   "rule": "allele_mismatch_accepted",
+   "file": "dbr_genotype.py",
+   "description": "A VCF genotype whose alleles are not the panel's alleles is counted anyway.",
+   "old": "        if not all(a in pair for a in seen):\n            return Resolution(\"allele_mismatch\", None, None)",
+   "new": "        if False:\n            return Resolution(\"allele_mismatch\", None, None)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_a_vcf_genotype_with_an_allele_outside_the_panel_pair_is_a_mismatch_not_a_dosage"
+   ],
+   "seconds": 1.4
+  },
+  {
+   "id": "M04",
+   "rule": "array_assumed_reference",
+   "file": "dbr_genotype.py",
+   "description": "An absent array row is assumed homozygous reference (valid for VCF only).",
+   "old": "elif assume_reference_if_absent and parsed.kind == \"vcf\":",
+   "new": "elif assume_reference_if_absent:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_genotype.py::test_missing_variant_is_not_on_array_and_wgs_mode_assumes_reference_only_for_vcf"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M05",
+   "rule": "ancestry_posterior_floor_removed",
+   "file": "dbr_gate.py",
+   "description": "A low-confidence inferred ancestry is accepted.",
+   "old": "POSTERIOR_FLOOR = 0.9",
+   "new": "POSTERIOR_FLOOR = 0.0",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_inferred_ancestry_below_the_posterior_floor_abstains"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "M06",
+   "rule": "african_ancestry_reported",
+   "file": "dbr_gate.py",
+   "description": "A score is reported for African ancestry, which the source does not support.",
+   "old": "        trace.append(\"source: 'possibly less so in Africans'; limitation to European cohorts\")\n        return {\"verdict\": \"ABSTAIN\"",
+   "new": "        trace.append(\"source: 'possibly less so in Africans'; limitation to European cohorts\")\n        return {\"verdict\": \"REPORT\"",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_t1d_verdict_by_ancestry[AFR-ABSTAIN-FAR_FROM_DISCOVERY]"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "M07",
+   "rule": "hispanic_centile_reported",
+   "file": "dbr_gate.py",
+   "description": "A calibrated centile is allowed where the source prints no calibration.",
+   "old": "return {\"verdict\": \"RAW_ONLY\", \"reason_code\": \"DIRECTIONAL_ONLY\", \"trace\": trace}",
+   "new": "return {\"verdict\": \"REPORT\", \"reason_code\": \"DIRECTIONAL_ONLY\", \"trace\": trace}",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_t1d_verdict_by_ancestry[AMR-RAW_ONLY-DIRECTIONAL_ONLY]"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M08",
+   "rule": "partition_any_ancestry",
+   "file": "dbr_gate.py",
+   "description": "The partitioned score is reported for non-European ancestry.",
+   "old": "    trace.append(f\"source: loci and cluster weights come from mostly European data; no evidence for {sp}\")\n    return {\"verdict\": \"ABSTAIN\"",
+   "new": "    trace.append(f\"source: loci and cluster weights come from mostly European data; no evidence for {sp}\")\n    return {\"verdict\": \"REPORT\"",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_partition_is_reported_for_european_only"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "M09",
+   "rule": "array_screened",
+   "file": "dbr_gate.py",
+   "description": "A monogenic screen is run on array data.",
+   "old": "if kind == \"array\":",
+   "new": "if kind == \"never\":",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_gate.py::test_monogenic_screen_is_refused_for_array_data_and_allowed_for_sequence_data"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M10",
+   "rule": "refuted_genes_not_listed",
+   "file": "dbr_monogenic.py",
+   "description": "Genes ClinGen has refuted are no longer excluded.",
+   "old": "out[\"excluded_refuted_genes\"] = sorted(g for g in refuted if g in ensembl[\"genes\"])",
+   "new": "out[\"excluded_refuted_genes\"] = []",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_a_variant_in_a_gene_clingen_refuted_is_not_reported_and_the_gene_is_named_as_excluded"
+   ],
+   "seconds": 2.0
+  },
+  {
+   "id": "M11",
+   "rule": "classification_rederived",
+   "file": "dbr_monogenic.py",
+   "description": "The expert panel's classification is replaced by a re-derived one.",
+   "old": "\"classification\": hit[\"classification\"],",
+   "new": "\"classification\": \"Pathogenic\",",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_known_expert_panel_variant_returns_the_published_assertion_unchanged"
+   ],
+   "seconds": 1.3
+  },
+  {
+   "id": "M12",
+   "rule": "strand_flip_not_matched",
+   "file": "dbr_monogenic.py",
+   "description": "An opposite-strand substitution no longer matches its expert-panel record.",
+   "old": "hit, flipped = idx.get((build, rec.chrom, pos, COMP[d], COMP[i])), True",
+   "new": "hit, flipped = None, False",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_same_variant_on_grch37_or_with_flipped_strand_gives_the_same_classification"
+   ],
+   "seconds": 1.3
+  },
+  {
+   "id": "M13",
+   "rule": "build_conflict_ignored",
+   "file": "dbr_monogenic.py",
+   "description": "A file whose declared build contradicts its positions is screened anyway.",
+   "old": "if counts[declared] == 0 and counts[other] > 0:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_declared_build_that_contradicts_the_gene_positions_is_refused"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "id": "M14",
+   "rule": "expert_panel_record_dropped_for_vus",
+   "file": "dbr_monogenic.py",
+   "description": "An expert-panel record of uncertain significance is silently dropped.",
+   "old": "if hit is None:\n                out[\"unclassified_sites\"] += 1",
+   "new": "if hit is None or hit[\"classification\"] == \"Uncertain significance\":\n                out[\"unclassified_sites\"] += 1",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_monogenic.py::test_every_expert_panel_record_round_trips_with_its_own_classification[GRCh38]"
+   ],
+   "seconds": 1.7
+  },
+  {
+   "id": "M15",
+   "rule": "protective_allele_read_literally",
+   "file": "dbr_t1d.py",
+   "description": "The risk allele of a protective-beta SNP is read as the listed allele.",
+   "old": "known.append(w * ((2 - d) if t.scored == \"other\" else d))",
+   "new": "known.append(w * d)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
+   ],
+   "seconds": 3.1
+  },
+  {
+   "id": "M16",
+   "rule": "unmeasured_lower_bound_ignored",
+   "file": "dbr_t1d.py",
+   "description": "A missing variant no longer widens the interval downward.",
+   "old": "lo_add.append(min(0.0, 2 * w))",
+   "new": "lo_add.append(0.0)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
+   ],
+   "seconds": 3.3
+  },
+  {
+   "id": "M17",
+   "rule": "unmeasured_upper_bound_ignored",
+   "file": "dbr_t1d.py",
+   "description": "A missing variant no longer widens the interval upward.",
+   "old": "hi_add.append(max(0.0, 2 * w))",
+   "new": "hi_add.append(0.0)",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_dr3_dr4_heterozygote_takes_the_single_interaction_score_not_the_sum"
+   ],
+   "seconds": 3.4
+  },
+  {
+   "id": "M18",
+   "rule": "missing_drdq_scored",
+   "file": "dbr_t1d.py",
+   "description": "A missing DR-DQ tag is read as absent and the score is produced anyway.",
+   "old": "if h.beta is None or h.effect_allele is None or d is None:",
+   "new": "if h.beta is None or h.effect_allele is None:\n            d = d or 0\n        if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_results[23andme]"
+   ],
+   "seconds": 2.6
+  },
+  {
+   "id": "M19",
+   "rule": "centile_strict_lower",
+   "file": "dbr_t1d.py",
+   "description": "A score exactly at a published grid value is placed below it.",
+   "old": "if g.grs2 <= lo:",
+   "new": "if g.grs2 < lo:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_t1d.py::test_centile_bracket_never_interpolates_between_published_points[14.6-14.6-96.8-99.1]"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "id": "M20",
+   "rule": "partition_dominance_without_separation",
+   "file": "dbr_partition.py",
+   "description": "A dominant process is named whatever the other intervals are.",
+   "old": "if all(lo_top > o for o in others):",
+   "new": "if True:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_partition.py::test_dominant_process_toy_cases"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "id": "M21",
+   "rule": "partition_cutoff_removed",
+   "file": "dbr_partition.py",
+   "description": "Variants below the published weight cutoff contribute.",
+   "old": "if w is None or cutoff is None or w < cutoff:",
+   "new": "if w is None or cutoff is None:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_partition.py::test_known_answer_dosage_times_weight_for_weights_at_or_above_the_cutoff"
+   ],
+   "seconds": 2.1
+  },
+  {
+   "id": "M22",
+   "rule": "source_quote_not_checked",
+   "file": "dbr_sources.py",
+   "description": "A curated quote is accepted without being found in the saved source.",
+   "old": "if quote not in src:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_quote_not_in_source_is_withheld"
+   ],
+   "seconds": 3.1
+  },
+  {
+   "id": "M23",
+   "rule": "source_hash_not_checked",
+   "file": "dbr_sources.py",
+   "description": "A changed excerpt file is accepted.",
+   "old": "if digest != meta[\"sha256\"]:",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_a_tampered_excerpt_is_refused"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "id": "M24",
+   "rule": "source_column_not_checked",
+   "file": "dbr_sources.py",
+   "description": "A string column of a table row is not checked.",
+   "old": "if tok != expected:\n                return \"column_mismatch\"",
+   "new": "if False:\n                return \"column_mismatch\"",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_sources.py::test_row_claim_negative_beta_and_wrong_allele"
+   ],
+   "seconds": 3.2
+  },
+  {
+   "id": "M25",
+   "rule": "neonatal_threshold_widened",
+   "file": "dbr_clinical.py",
+   "description": "The neonatal rule fires for any child under 5.",
+   "old": "c.age_at_diagnosis < 0.5",
+   "new": "c.age_at_diagnosis < 5",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_the_neonatal_rule_is_strictly_under_six_months[0.5-NO_PRIORITY_TEST]"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M26",
+   "rule": "obesity_suppresses_mody_rule",
+   "file": "dbr_clinical.py",
+   "description": "A high BMI removes the monogenic recommendation.",
+   "old": "if c.autoantibodies == \"negative\" and (",
+   "new": "if c.autoantibodies == \"negative\" and (c.bmi is None or c.bmi < 30) and (",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_obesity_never_removes_a_monogenic_recommendation"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "M27",
+   "rule": "priority_order_swapped",
+   "file": "dbr_clinical.py",
+   "description": "The generic neonatal rule outranks a concrete expert-panel variant.",
+   "old": "RULE_ORDER = [\"CONFIRM_VARIANT\", \"CONFIRM_MONOGENIC_TESTING_NEONATAL\",",
+   "new": "RULE_ORDER = [\"CONFIRM_MONOGENIC_TESTING_NEONATAL\", \"CONFIRM_VARIANT\",",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_exactly_one_recommendation_and_the_other_applicable_rules_are_only_listed_by_id"
+   ],
+   "seconds": 1.0
+  },
+  {
+   "id": "M28",
+   "rule": "unverified_rule_fires",
+   "file": "dbr_clinical.py",
+   "description": "A rule fires although its source sentence was withheld.",
+   "old": "if basis and not all(b[\"verified\"] for b in basis):",
+   "new": "if False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_a_rule_whose_source_quote_was_withheld_does_not_fire"
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "M29",
+   "rule": "vus_is_a_finding",
+   "file": "dbr_clinical.py",
+   "description": "A variant of uncertain significance is recommended for confirmation.",
+   "old": "if f[\"classification\"] in (\"Pathogenic\", \"Likely pathogenic\")",
+   "new": "if f[\"classification\"] in (\"Pathogenic\", \"Likely pathogenic\", \"Uncertain significance\")",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_priority_order[kw8-mono8-t1d8-NO_PRIORITY_TEST]"
+   ],
+   "seconds": 0.9
+  },
+  {
+   "id": "M30",
+   "rule": "medicine_advice_added",
+   "file": "dbr_clinical.py",
+   "description": "A recommendation mentions starting a medicine.",
+   "old": "\"text\": \"No further classification test is prioritised by these inputs.\"",
+   "new": "\"text\": \"No further classification test is prioritised by these inputs. Consider starting metformin.\"",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_clinical.py::test_no_recommendation_ever_mentions_a_medicine_or_a_dosing_action"
+   ],
+   "seconds": 1.2
+  },
+  {
+   "id": "M31",
+   "rule": "abstain_still_scores",
+   "file": "diabetes_reclassifier.py",
+   "description": "The type 1 score is computed and shown after an ABSTAIN.",
+   "old": "    if gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "new": "    if False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_unknown_ancestry_abstains_and_shows_no_score_for_any_array"
+   ],
+   "seconds": 2.7
+  },
+  {
+   "id": "M32",
+   "rule": "raw_only_gets_centile",
+   "file": "diabetes_reclassifier.py",
+   "description": "A population centile is shown when only the raw score is allowed.",
+   "old": "            if gate[\"verdict\"] == \"REPORT\":\n                out[\"centile\"]",
+   "new": "            if True:\n                out[\"centile\"]",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_a_non_european_ancestry_never_gets_a_calibrated_centile[AMR-RAW_ONLY]"
+   ],
+   "seconds": 2.8
+  },
+  {
+   "id": "M33",
+   "rule": "empty_panel_scored",
+   "file": "diabetes_reclassifier.py",
+   "description": "A genome with no panel variants is scored as a reference genome.",
+   "old": "elif observed == 0:",
+   "new": "elif False:",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_a_genome_with_none_of_the_panel_variants_gets_no_score_not_a_reference_genome_score"
+   ],
+   "seconds": 2.8
+  },
+  {
+   "id": "M34",
+   "rule": "absolute_input_path_recorded",
+   "file": "diabetes_reclassifier.py",
+   "description": "The input's absolute path is written to an output.",
+   "old": "\"input_file\": input_path.name,",
+   "new": "\"input_file\": str(input_path),",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_every_output_carries_the_disclaimer_and_no_absolute_input_path"
+   ],
+   "seconds": 2.8
+  },
+  {
+   "id": "M35",
+   "rule": "strand_leaks_into_result",
+   "file": "diabetes_reclassifier.py",
+   "description": "Strand information leaks into result.json, so the same person differs by strand.",
+   "old": "if k != \"strand_flipped\"} for f in mono_full[\"findings\"]]",
+   "new": "if True} for f in mono_full[\"findings\"]]",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_the_same_person_on_either_build_and_either_strand_gives_byte_identical_results[vcf]"
+   ],
+   "seconds": 2.6
+  },
+  {
+   "id": "M36",
+   "rule": "disclaimer_dropped",
+   "file": "dbr_report.py",
+   "description": "The report omits the ClawBio disclaimer.",
+   "old": "b.append((\"p\", DISCLAIMER))",
+   "new": "b.append((\"p\", \"\"))",
+   "status": "killed",
+   "pytest_exit_code": 1,
+   "first_failing_tests": [
+    "skills/diabetes-reclassifier/tests/test_dbr_pipeline.py::test_every_output_carries_the_disclaimer_and_no_absolute_input_path"
+   ],
+   "seconds": 2.8
+  }
+ ],
+ "scope_note": "The demo-snapshot test calls the repo's unmutated clawbio entry point and so does not observe a mutation; tests/test_dbr_mutation.py is deselected from each run. The score covers only this mutation list."
+}

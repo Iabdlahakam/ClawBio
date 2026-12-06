@@ -1,0 +1,3736 @@
+{
+ "curated": "2026-12-06",
+ "note": "Every value was cut from the source named in 'source' by dbr_curate.py. A claim that cannot be found word for word in its saved excerpt is withheld at run time, never repaired.",
+ "sources": {
+  "sharp_text": {
+   "citation": "Sharp SA et al. Development and Standardization of an Improved Type 1 Diabetes Genetic Risk Score for Use in Newborn Screening and Incident Diagnosis. Diabetes Care 2019;42:200-207.",
+   "doi": "10.2337/dc18-1785",
+   "pmcid": "PMC6341291",
+   "licence": "http://www.diabetesjournals.org/content/licenseReaders may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered. More information is available at http://www.diabetesjournals.org/content/license.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6341291/",
+   "upstream_sha256": "cd6d88969521ab7f8f30497e345ac88c7747f2b4d799c037a58efe0f215ba44a",
+   "tables": {
+    "GRS2_ROW": {
+     "from_left": {
+      "t1d_centile": 1,
+      "pop_centile": 2,
+      "grs2": 3
+     }
+    }
+   },
+   "file": "sharp2019_text_PMC6341291_excerpt.txt",
+   "sha256": "052b5e913c812fc527aeef2be7f1e6f27aaa301ed89eeb57a2e80e02aa65d4b5"
+  },
+  "sharp_supp": {
+   "citation": "Sharp SA et al. 2019, Supplementary Data (Tables S1, S3, S4, S5, S6 and Fig. S2 legend).",
+   "doi": "10.2337/dc18-1785",
+   "pmcid": "PMC6341291",
+   "licence": "http://www.diabetesjournals.org/content/licenseReaders may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered. More information is available at http://www.diabetesjournals.org/content/license.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6341291/",
+   "upstream_sha256": "9ebfec72d57fc12f03e8d507fa7153105f4706a1dfecd189dfcc189d3368ddff",
+   "text_read": "Supplementary PDF, text layer (pdftotext -layout).",
+   "tables": {
+    "S1": {
+     "from_right": {
+      "dqa1": 7,
+      "dqb1": 6,
+      "freq": 5,
+      "marker": 4,
+      "r2": 3,
+      "or": 2,
+      "beta": 1
+     }
+    },
+    "S3": {
+     "from_right": {
+      "hap1_dqa1": 7,
+      "hap1_dqb1": 6,
+      "hap2_dqa1": 5,
+      "hap2_dqb1": 4,
+      "p": 3,
+      "or": 2,
+      "beta": 1
+     }
+    },
+    "S4": {
+     "from_right": {
+      "snp": 5,
+      "or": 4,
+      "beta": 3,
+      "allele": 2,
+      "maf": 1
+     }
+    },
+    "S5": {
+     "from_right": {
+      "snp": 5,
+      "or": 4,
+      "beta": 3,
+      "allele": 2,
+      "source": 1
+     }
+    }
+   },
+   "file": "sharp2019_supplement_PMC6341291_excerpt.txt",
+   "sha256": "5e046e1015c4a00b05175b979815dbfa253717688a4a2656e87b6f29a5a6f78f"
+  },
+  "udler_text": {
+   "citation": "Udler MS et al. Type 2 diabetes genetic loci informed by multi-trait associations point to disease mechanisms and subtypes: A soft clustering analysis. PLoS Med 2018;15(9):e1002654.",
+   "doi": "10.1371/journal.pmed.1002654",
+   "pmcid": "PMC6150463",
+   "licence": "This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150463/",
+   "upstream_sha256": "088d683a592a4e283a4005e0f4273f7c440a5c29bb2376b906b161bdaf540468",
+   "file": "udler2018_text_PMC6150463_excerpt.txt",
+   "sha256": "75b6dd2bc91d12f4482badae88847c81fefd3f50cdbeee38884f1470477b4cbe"
+  },
+  "udler_s1": {
+   "citation": "Udler MS et al. 2018, S1 Table (list of SNPs; risk allele, alleles, population).",
+   "doi": "10.1371/journal.pmed.1002654",
+   "pmcid": "PMC6150463",
+   "licence": "This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150463/",
+   "upstream_sha256": "0655237f7b7f18a075bc6cf2d60693e96c5e2b1e7c87134289574ca1b43b7219",
+   "tables": {
+    "S1": {
+     "from_left": {
+      "locus": 1,
+      "variant": 2,
+      "position_alleles": 3,
+      "risk_allele": 4
+     }
+    }
+   },
+   "file": "udler2018_S1_PMC6150463_excerpt.txt",
+   "sha256": "24fe49e4a0e49be5213df2803f58a8c0d2c4a67ad1800fd7d41f6266ed1922de"
+  },
+  "udler_s3": {
+   "citation": "Udler MS et al. 2018, S3 Table (clustering results: variant weights per cluster).",
+   "doi": "10.1371/journal.pmed.1002654",
+   "pmcid": "PMC6150463",
+   "licence": "This is an open access article distributed under the terms of the Creative Commons Attribution License, which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6150463/",
+   "upstream_sha256": "fe9614c47d80ffbb4a8cef71c1c379066e3b0ad86352b71eb880efad866d112c",
+   "tables": {
+    "S3": {
+     "from_left": {
+      "locus": 1,
+      "snp": 2,
+      "beta_cell": 3,
+      "proinsulin": 4,
+      "obesity": 5,
+      "lipodystrophy": 6,
+      "liver": 7
+     }
+    }
+   },
+   "file": "udler2018_S3_PMC6150463_excerpt.txt",
+   "sha256": "70574d5ea88ad31e202691b3567dad8492f0826d30b01f42138ce5023bbf1942"
+  },
+  "clingen_gv": {
+   "citation": "ClinGen Gene-Disease Validity curations, Monogenic Diabetes Gene Curation Expert Panel rows (search.clinicalgenome.org/kb/gene-validity).",
+   "doi": "",
+   "pmid": "",
+   "licence": "ClinGen data are released for reuse; terms: https://clinicalgenome.org/docs/terms-of-use/ (licence text not re-verified in this build)",
+   "retrieved": "2026-12-06",
+   "url": "https://search.clinicalgenome.org/kb/gene-validity",
+   "upstream_sha256": "112fc995603b15817effef9072b63353d96a5e3e7528f1d90c49966384483fed",
+   "file": "clingen_gene_validity_monogenic_diabetes_excerpt.txt",
+   "sha256": "49779845adc826ccec601d404845ba02ee3619469cbc048a6adf430d92942c76"
+  },
+  "cspec_mdep": {
+   "citation": "ClinGen Criteria Specification Registry: Monogenic Diabetes Expert Panel rule sets GN017, GN085, GN086.",
+   "doi": "",
+   "pmid": "",
+   "licence": "ClinGen data are released for reuse; terms: https://clinicalgenome.org/docs/terms-of-use/ (licence text not re-verified in this build)",
+   "retrieved": "2026-12-06",
+   "url": "https://cspec.genome.network/cspec/ui/svi/",
+   "upstream_sha256": "1eb7b1969110260c4e40906aee22556c54c3430b3419d5ea68029376db2f3029",
+   "file": "clingen_cspec_mdep_excerpt.txt",
+   "sha256": "1536f3c8dfa05ec1a4fb1ab95c9db2200add823dd72bc1a4d4fa098ea09c6c42"
+  },
+  "ispad2022": {
+   "citation": "Greeley SAW et al. ISPAD Clinical Practice Consensus Guidelines 2022: The diagnosis and management of monogenic diabetes in children and adolescents. Pediatr Diabetes 2022;23:1188-1211.",
+   "doi": "10.1111/pedi.13426",
+   "pmcid": "PMC10107883",
+   "licence": "https://creativecommons.org/licenses/by-nc/4.0/This is an open access article under the terms of the http://creativecommons.org/licenses/by-nc/4.0/ License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited and is not used for commercial purposes.",
+   "retrieved": "2026-12-06",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107883/",
+   "upstream_sha256": "34df4f57cf90faa7c420cfb55c6792b0f24e14fe46696d9386170fcd5e10d292",
+   "file": "ispad2022_PMC10107883_excerpt.txt",
+   "sha256": "222ffc517884f310e5e06405066dfda016da777ebab49f5eac9c050276652ff3"
+  }
+ },
+ "t1d": {
+  "score": "T1D GRS2 (Sharp 2019)",
+  "interaction_rule": {
+   "quote": "For haplogenotypes with an identified interaction, each person was assigned a single score at the DR-DQ locus.",
+   "source": "sharp_text"
+  },
+  "no_interaction_rule": {
+   "quote": "For haplogenotypes with no interaction identified, the score was generated from the sum of each allele weighted by its beta.",
+   "source": "sharp_text"
+  },
+  "remaining_loci_rule": {
+   "quote": "The remaining loci were then added to the total score by multiplying the number of risk alleles by the β for each variant.",
+   "source": "sharp_text"
+  },
+  "hla_coding": {
+   "quote": "Odds ratios and βs were coded to correspond with the minor allele for HLA loci, as this tagged the presence of an allele subtype.",
+   "source": "sharp_text"
+  },
+  "sign_meaning": {
+   "quote": "Positive β-values therefore imply a risk-increasing effect from an allele and negative values imply a risk-decreasing effect.",
+   "source": "sharp_text"
+  },
+  "european_discovery": {
+   "quote": "The T1DGC data consisted of a collection of white Caucasian case and control subjects (6,670 T1D case and 9,416 control subjects)",
+   "source": "sharp_text"
+  },
+  "ukb_european_centile": {
+   "quote": "Centile in UK Biobank European population.",
+   "source": "sharp_text"
+  },
+  "limitation": {
+   "quote": "A limitation of T1D GRS2 is its use of genetic information discovered and validated in European Caucasian cohorts.",
+   "source": "sharp_text"
+  },
+  "hispanic_african": {
+   "quote": "Initial data from Perry et al. (17) and others suggest that the T1D GRS2 will be discriminative in Hispanics, but possibly less so in Africans",
+   "source": "sharp_text"
+  },
+  "south_asian_unpublished": {
+   "quote": "although our own unpublished work (R.A.O., M.N.W., and C.S. Yajnik, personal communication) suggests that the score works well in South Asian populations",
+   "source": "sharp_text"
+  },
+  "auc_abstract": {
+   "quote": "The T1D GRS2 was highly discriminative for all T1D (area under the curve [AUC] 0.92; P < 0.0001 vs. older scores)",
+   "source": "sharp_text"
+  },
+  "replicated_ukb": {
+   "quote": "replicated our findings in UK Biobank by using the AUC of the ROC",
+   "source": "sharp_text"
+  },
+  "n_variants": {
+   "quote": "The T1D GRS2 used 67 single nucleotide polymorphisms (SNPs) and accounted for interactions between 18 HLA DR-DQ haplotype combinations.",
+   "source": "sharp_text"
+  },
+  "centile_grid": [
+   {
+    "quote": "GRS2-row 5 70.2 11.68 69.5 94.8 30.5 0.643 0.9",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 5.0,
+     "pop_centile": 70.2,
+     "grs2": 11.68
+    }
+   },
+   {
+    "quote": "GRS2-row 10 79.4 12.36 78.9 89.4 21.1 0.683 1.3",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 10.0,
+     "pop_centile": 79.4,
+     "grs2": 12.36
+    }
+   },
+   {
+    "quote": "GRS2-row 25 90.6 13.45 90.4 77.5 9.6 0.679 2.4",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 25.0,
+     "pop_centile": 90.6,
+     "grs2": 13.45
+    }
+   },
+   {
+    "quote": "GRS2-row 50 96.8 14.60 96.7 53.7 3.3 0.505 4.7",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 50.0,
+     "pop_centile": 96.8,
+     "grs2": 14.6
+    }
+   },
+   {
+    "quote": "GRS2-row 75 99.1 15.65 99.1 30.2 0.9 0.293 9.1",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 75.0,
+     "pop_centile": 99.1,
+     "grs2": 15.65
+    }
+   },
+   {
+    "quote": "GRS2-row 90 99.8 16.54 99.8 13.2 0.2 0.130 15.7",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 90.0,
+     "pop_centile": 99.8,
+     "grs2": 16.54
+    }
+   },
+   {
+    "quote": "GRS2-row 95 99.9 17.06 99.9 7.2 0.1 0.072 22.8",
+    "source": "sharp_text",
+    "table": "GRS2_ROW",
+    "values": {
+     "t1d_centile": 95.0,
+     "pop_centile": 99.9,
+     "grs2": 17.06
+    }
+   }
+  ],
+  "hla_haplotypes": [
+   {
+    "id": "03:0X-03:02",
+    "marker": "rs9275490",
+    "row": {
+     "quote": "03:0X 03:02 0.154 rs9275490 0.987 7.99 2.08",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "03:0X",
+      "dqb1": "03:02",
+      "freq": 0.154,
+      "marker": "rs9275490",
+      "or": 7.99,
+      "beta": 2.08
+     }
+    }
+   },
+   {
+    "id": "01:02-06:02",
+    "marker": "rs17843689",
+    "row": {
+     "quote": "01:02 06:02 0.1437 rs17843689 0.968 4.02 1.39",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:02",
+      "dqb1": "06:02",
+      "freq": 0.1437,
+      "marker": "rs17843689",
+      "or": 4.02,
+      "beta": 1.39
+     }
+    }
+   },
+   {
+    "id": "05:01-02:01",
+    "marker": "rs9273369",
+    "row": {
+     "quote": "05:01 02:01 0.1314 rs9273369 0.998 3.54 1.26",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "05:01",
+      "dqb1": "02:01",
+      "freq": 0.1314,
+      "marker": "rs9273369",
+      "or": 3.54,
+      "beta": 1.26
+     }
+    }
+   },
+   {
+    "id": "02:01-02:02",
+    "marker": "rs17211699",
+    "row": {
+     "quote": "02:01 02:02 0.1108 rs17211699 0.985 1.62 0.48",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "02:01",
+      "dqb1": "02:02",
+      "freq": 0.1108,
+      "marker": "rs17211699",
+      "or": 1.62,
+      "beta": 0.48
+     }
+    }
+   },
+   {
+    "id": "05:05-03:01",
+    "marker": "rs9469200",
+    "row": {
+     "quote": "05:05 03:01 0.1106 rs9469200 0.975 0.97 -0.03",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "05:05",
+      "dqb1": "03:01",
+      "freq": 0.1106,
+      "marker": "rs9469200",
+      "or": 0.97,
+      "beta": -0.03
+     }
+    }
+   },
+   {
+    "id": "01:0X-05:01",
+    "marker": "rs10947332",
+    "row": {
+     "quote": "01:0X 05:01 0.1088 rs10947332 0.994 0.63 -0.46",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:0X",
+      "dqb1": "05:01",
+      "freq": 0.1088,
+      "marker": "rs10947332",
+      "or": 0.63,
+      "beta": -0.46
+     }
+    }
+   },
+   {
+    "id": "03:0X-03:01",
+    "marker": "rs1281935",
+    "row": {
+     "quote": "03:0X 03:01 0.0648 rs1281935 0.882 0.53 -0.63",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "03:0X",
+      "dqb1": "03:01",
+      "freq": 0.0648,
+      "marker": "rs1281935",
+      "or": 0.53,
+      "beta": -0.63
+     }
+    }
+   },
+   {
+    "id": "01:03-06:03",
+    "marker": "rs62406889",
+    "row": {
+     "quote": "01:03 06:03 0.0567 rs62406889 0.968 0.52 -0.65",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:03",
+      "dqb1": "06:03",
+      "freq": 0.0567,
+      "marker": "rs62406889",
+      "or": 0.52,
+      "beta": -0.65
+     }
+    }
+   },
+   {
+    "id": "02:01-03:03",
+    "marker": "rs28746898",
+    "row": {
+     "quote": "02:01 03:03 0.0366 rs28746898 0.955 0.47 -0.76",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "02:01",
+      "dqb1": "03:03",
+      "freq": 0.0366,
+      "marker": "rs28746898",
+      "or": 0.47,
+      "beta": -0.76
+     }
+    }
+   },
+   {
+    "id": "04:01-04:02",
+    "marker": "rs12527228",
+    "row": {
+     "quote": "04:01 04:02 0.0227 rs12527228 0.956 0.41 -0.89",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "04:01",
+      "dqb1": "04:02",
+      "freq": 0.0227,
+      "marker": "rs12527228",
+      "or": 0.41,
+      "beta": -0.89
+     }
+    }
+   },
+   {
+    "id": "01:0X-05:03",
+    "marker": "rs1794265",
+    "row": {
+     "quote": "01:0X 05:03 0.0208 rs1794265 0.990 0.27 -1.31",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:0X",
+      "dqb1": "05:03",
+      "freq": 0.0208,
+      "marker": "rs1794265",
+      "or": 0.27,
+      "beta": -1.31
+     }
+    }
+   },
+   {
+    "id": "03:02-03:03",
+    "marker": "rs9405117",
+    "row": {
+     "quote": "03:02 03:03 0.0079 rs9405117 0.956 0.24 -1.43",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "03:02",
+      "dqb1": "03:03",
+      "freq": 0.0079,
+      "marker": "rs9405117",
+      "or": 0.24,
+      "beta": -1.43
+     }
+    }
+   },
+   {
+    "id": "01:02-06:09",
+    "marker": "rs16822632",
+    "row": {
+     "quote": "01:02 06:09 0.0071 rs16822632 0.954 0.11 -2.21",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:02",
+      "dqb1": "06:09",
+      "freq": 0.0071,
+      "marker": "rs16822632",
+      "or": 0.11,
+      "beta": -2.21
+     }
+    }
+   },
+   {
+    "id": "01:03-06:01",
+    "marker": "rs117806464",
+    "row": {
+     "quote": "01:03 06:01 0.0066 rs117806464 0.986 0.09 -2.41",
+     "source": "sharp_supp",
+     "table": "S1",
+     "values": {
+      "dqa1": "01:03",
+      "dqb1": "06:01",
+      "freq": 0.0066,
+      "marker": "rs117806464",
+      "or": 0.09,
+      "beta": -2.41
+     }
+    }
+   }
+  ],
+  "interactions": [
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "03:0X-03:02",
+    "row": {
+     "quote": "05:01 02:01 03:0X 03:02 7.6E-23 37.80 3.63",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:02",
+      "p": "7.6E-23",
+      "or": 37.8,
+      "beta": 3.63
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:01",
+    "hap2": "01:0X-05:01",
+    "row": {
+     "quote": "03:0X 03:01 01:0X 05:01 9.4E-23 22.99 3.14",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:01",
+      "hap2_dqa1": "01:0X",
+      "hap2_dqb1": "05:01",
+      "p": "9.4E-23",
+      "or": 22.99,
+      "beta": 3.14
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:02",
+    "hap2": "03:0X-03:02",
+    "row": {
+     "quote": "03:0X 03:02 03:0X 03:02 1.9E-20 10.06 2.31",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:02",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:02",
+      "p": "1.9E-20",
+      "or": 10.06,
+      "beta": 2.31
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:01",
+    "hap2": "03:0X-03:02",
+    "row": {
+     "quote": "03:0X 03:01 03:0X 03:02 7.6E-19 8.70 2.16",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:01",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:02",
+      "p": "7.6E-19",
+      "or": 8.7,
+      "beta": 2.16
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "03:0X-03:01",
+    "row": {
+     "quote": "05:01 02:01 03:0X 03:01 8.1E-16 2.96 1.08",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:01",
+      "p": "8.1E-16",
+      "or": 2.96,
+      "beta": 1.08
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:01",
+    "hap2": "02:01-02:02",
+    "row": {
+     "quote": "03:0X 03:01 02:01 02:02 1.2E-10 2.90 1.06",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:01",
+      "hap2_dqa1": "02:01",
+      "hap2_dqb1": "02:02",
+      "p": "1.2E-10",
+      "or": 2.9,
+      "beta": 1.06
+     }
+    }
+   },
+   {
+    "hap1": "04:01-04:02",
+    "hap2": "02:01-02:02",
+    "row": {
+     "quote": "04:01 04:02 02:01 02:02 2.9E-09 1.84 0.61",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "04:01",
+      "hap1_dqb1": "04:02",
+      "hap2_dqa1": "02:01",
+      "hap2_dqb1": "02:02",
+      "p": "2.9E-09",
+      "or": 1.84,
+      "beta": 0.61
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "01:0X-05:01",
+    "row": {
+     "quote": "05:01 02:01 01:0X 05:01 5.7E-08 1.19 0.17",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "01:0X",
+      "hap2_dqb1": "05:01",
+      "p": "5.7E-08",
+      "or": 1.19,
+      "beta": 0.17
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "02:01-02:02",
+    "row": {
+     "quote": "05:01 02:01 02:01 02:02 1.7E-07 1.19 0.17",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "02:01",
+      "hap2_dqb1": "02:02",
+      "p": "1.7E-07",
+      "or": 1.19,
+      "beta": 0.17
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "05:01-02:01",
+    "row": {
+     "quote": "05:01 02:01 05:01 02:01 2.9E-07 1.06 0.05",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "05:01",
+      "hap2_dqb1": "02:01",
+      "p": "2.9E-07",
+      "or": 1.06,
+      "beta": 0.05
+     }
+    }
+   },
+   {
+    "hap1": "01:02-06:02",
+    "hap2": "01:02-06:02",
+    "row": {
+     "quote": "01:02 06:02 01:02 06:02 5.9E-07 0.79 -0.24",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "01:02",
+      "hap1_dqb1": "06:02",
+      "hap2_dqa1": "01:02",
+      "hap2_dqb1": "06:02",
+      "p": "5.9E-07",
+      "or": 0.79,
+      "beta": -0.24
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "05:05-03:01",
+    "row": {
+     "quote": "05:01 02:01 05:05 03:01 1.4E-06 0.60 -0.51",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "05:05",
+      "hap2_dqb1": "03:01",
+      "p": "1.4E-06",
+      "or": 0.6,
+      "beta": -0.51
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "01:03-06:03",
+    "row": {
+     "quote": "05:01 02:01 01:03 06:03 1.7E-06 0.52 -0.65",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "01:03",
+      "hap2_dqb1": "06:03",
+      "p": "1.7E-06",
+      "or": 0.52,
+      "beta": -0.65
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:02",
+    "hap2": "01:03-06:03",
+    "row": {
+     "quote": "03:0X 03:02 01:03 06:03 2.9E-06 0.50 -0.69",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:02",
+      "hap2_dqa1": "01:03",
+      "hap2_dqb1": "06:03",
+      "p": "2.9E-06",
+      "or": 0.5,
+      "beta": -0.69
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:01",
+    "hap2": "03:0X-03:01",
+    "row": {
+     "quote": "03:0X 03:01 03:0X 03:01 4.5E-06 0.42 -0.87",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:01",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:01",
+      "p": "4.5E-06",
+      "or": 0.42,
+      "beta": -0.87
+     }
+    }
+   },
+   {
+    "hap1": "03:02-03:03",
+    "hap2": "03:0X-03:02",
+    "row": {
+     "quote": "03:02 03:03 03:0X 03:02 6.3E-05 0.32 -1.15",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:02",
+      "hap1_dqb1": "03:03",
+      "hap2_dqa1": "03:0X",
+      "hap2_dqb1": "03:02",
+      "p": "6.3E-05",
+      "or": 0.32,
+      "beta": -1.15
+     }
+    }
+   },
+   {
+    "hap1": "03:0X-03:01",
+    "hap2": "05:05-03:01",
+    "row": {
+     "quote": "03:0X 03:01 05:05 03:01 1.6E-04 0.23 -1.47",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "03:0X",
+      "hap1_dqb1": "03:01",
+      "hap2_dqa1": "05:05",
+      "hap2_dqb1": "03:01",
+      "p": "1.6E-04",
+      "or": 0.23,
+      "beta": -1.47
+     }
+    }
+   },
+   {
+    "hap1": "05:01-02:01",
+    "hap2": "01:02-06:02",
+    "row": {
+     "quote": "05:01 02:01 01:02 06:02 2.6E-04 0.14 -1.94",
+     "source": "sharp_supp",
+     "table": "S3",
+     "values": {
+      "hap1_dqa1": "05:01",
+      "hap1_dqb1": "02:01",
+      "hap2_dqa1": "01:02",
+      "hap2_dqb1": "06:02",
+      "p": "2.6E-04",
+      "or": 0.14,
+      "beta": -1.94
+     }
+    }
+   }
+  ],
+  "hla_other": [
+   {
+    "rsid": "rs540653847",
+    "row": {
+     "quote": "B*3906 rs540653847 5.94 1.78 GC 0.006",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs540653847",
+      "or": 5.94,
+      "beta": 1.78,
+      "allele": "GC",
+      "maf": 0.006
+     }
+    }
+   },
+   {
+    "rsid": "rs9271346",
+    "row": {
+     "quote": "XL9 Regulatory rs9271346 5.43 1.69 T 0.183",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs9271346",
+      "or": 5.43,
+      "beta": 1.69,
+      "allele": "T",
+      "maf": 0.183
+     }
+    }
+   },
+   {
+    "rsid": "rs116522341",
+    "row": {
+     "quote": "BTNL2 Regulatory rs116522341 3.45 1.24 C 0.025",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs116522341",
+      "or": 3.45,
+      "beta": 1.24,
+      "allele": "C",
+      "maf": 0.025
+     }
+    }
+   },
+   {
+    "rsid": "rs1281934",
+    "row": {
+     "quote": "Intergenic DRB1-DQA1 rs1281934 2.46 0.90 G 0.067",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs1281934",
+      "or": 2.46,
+      "beta": 0.9,
+      "allele": "G",
+      "maf": 0.067
+     }
+    }
+   },
+   {
+    "rsid": "rs2567287",
+    "row": {
+     "quote": "DPB1*1501 rs2567287 2.31 0.84 A 0.009",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs2567287",
+      "or": 2.31,
+      "beta": 0.84,
+      "allele": "A",
+      "maf": 0.009
+     }
+    }
+   },
+   {
+    "rsid": "rs75658393",
+    "row": {
+     "quote": "Intergenic BTNL2-DRA1 rs75658393 2.26 0.81 T 0.018",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs75658393",
+      "or": 2.26,
+      "beta": 0.81,
+      "allele": "T",
+      "maf": 0.018
+     }
+    }
+   },
+   {
+    "rsid": "rs72848653",
+    "row": {
+     "quote": "A*2402 rs72848653 2.17 0.78 T 0.078",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs72848653",
+      "or": 2.17,
+      "beta": 0.78,
+      "allele": "T",
+      "maf": 0.078
+     }
+    }
+   },
+   {
+    "rsid": "rs144530872",
+    "row": {
+     "quote": "A*2902 rs144530872 2.10 0.74 A 0.042",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs144530872",
+      "or": 2.1,
+      "beta": 0.74,
+      "allele": "A",
+      "maf": 0.042
+     }
+    }
+   },
+   {
+    "rsid": "rs9269173",
+    "row": {
+     "quote": "Intergenic DRA1-DRB1 rs9269173 1.95 0.67 A 0.021",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs9269173",
+      "or": 1.95,
+      "beta": 0.67,
+      "allele": "A",
+      "maf": 0.021
+     }
+    }
+   },
+   {
+    "rsid": "rs9500974",
+    "row": {
+     "quote": "A*0205 rs9500974 1.88 0.63 T 0.009",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs9500974",
+      "or": 1.88,
+      "beta": 0.63,
+      "allele": "T",
+      "maf": 0.009
+     }
+    }
+   },
+   {
+    "rsid": "rs12189871",
+    "row": {
+     "quote": "C*0602 rs12189871 1.57 0.45 T 0.091",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs12189871",
+      "or": 1.57,
+      "beta": 0.45,
+      "allele": "T",
+      "maf": 0.091
+     }
+    }
+   },
+   {
+    "rsid": "rs12153924",
+    "row": {
+     "quote": "A*0201 rs12153924 1.56 0.44 A 0.275",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs12153924",
+      "or": 1.56,
+      "beta": 0.44,
+      "allele": "A",
+      "maf": 0.275
+     }
+    }
+   },
+   {
+    "rsid": "rs371250843",
+    "row": {
+     "quote": "B*1801 rs371250843 1.47 0.39 T 0.037",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs371250843",
+      "or": 1.47,
+      "beta": 0.39,
+      "allele": "T",
+      "maf": 0.037
+     }
+    }
+   },
+   {
+    "rsid": "rs9259118",
+    "row": {
+     "quote": "A*0301 rs9259118 1.36 0.31 T 0.142",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs9259118",
+      "or": 1.36,
+      "beta": 0.31,
+      "allele": "T",
+      "maf": 0.142
+     }
+    }
+   },
+   {
+    "rsid": "rs559242105",
+    "row": {
+     "quote": "DPB1*0301 rs559242105 1.27 0.24 CTA 0.117",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs559242105",
+      "or": 1.27,
+      "beta": 0.24,
+      "allele": "CTA",
+      "maf": 0.117
+     }
+    }
+   },
+   {
+    "rsid": "rs17214657",
+    "row": {
+     "quote": "DPB1*0101 rs17214657 0.82 -0.19 C 0.064",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs17214657",
+      "or": 0.82,
+      "beta": -0.19,
+      "allele": "C",
+      "maf": 0.064
+     }
+    }
+   },
+   {
+    "rsid": "rs9378176",
+    "row": {
+     "quote": "DPB1*0501 rs9378176 0.61 -0.49 G 0.023",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs9378176",
+      "or": 0.61,
+      "beta": -0.49,
+      "allele": "G",
+      "maf": 0.023
+     }
+    }
+   },
+   {
+    "rsid": "rs2524277",
+    "row": {
+     "quote": "B*4403 rs2524277 0.55 -0.60 A 0.060",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs2524277",
+      "or": 0.55,
+      "beta": -0.6,
+      "allele": "A",
+      "maf": 0.06
+     }
+    }
+   },
+   {
+    "rsid": "rs6934289",
+    "row": {
+     "quote": "DPB1*0402 rs6934289 0.51 -0.68 C 0.109",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs6934289",
+      "or": 0.51,
+      "beta": -0.68,
+      "allele": "C",
+      "maf": 0.109
+     }
+    }
+   },
+   {
+    "rsid": "rs16899379",
+    "row": {
+     "quote": "B*4501 rs16899379 0.44 -0.83 A 0.006",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs16899379",
+      "or": 0.44,
+      "beta": -0.83,
+      "allele": "A",
+      "maf": 0.006
+     }
+    }
+   },
+   {
+    "rsid": "rs149663102",
+    "row": {
+     "quote": "B*5701 rs149663102 0.39 -0.94 T 0.039",
+     "source": "sharp_supp",
+     "table": "S4",
+     "values": {
+      "snp": "rs149663102",
+      "or": 0.39,
+      "beta": -0.94,
+      "allele": "T",
+      "maf": 0.039
+     }
+    }
+   }
+  ],
+  "non_hla": [
+   {
+    "rsid": "rs3842753",
+    "gene": "INS",
+    "row": {
+     "quote": "INS rs3842753 2.29 0.83 G Internal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs3842753",
+      "or": 2.29,
+      "beta": 0.83,
+      "allele": "G"
+     }
+    }
+   },
+   {
+    "rsid": "rs2476601",
+    "gene": "PTPN22",
+    "row": {
+     "quote": "PTPN22 rs2476601 1.89 0.64 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs2476601",
+      "or": 1.89,
+      "beta": 0.64,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs2289702",
+    "gene": "CTSH",
+    "row": {
+     "quote": "CTSH rs2289702 1.32 0.28 C Internal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs2289702",
+      "or": 1.32,
+      "beta": 0.28,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs653178",
+    "gene": "ATXN2",
+    "row": {
+     "quote": "ATXN2 rs653178 1.30 0.26 C Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs653178",
+      "or": 1.3,
+      "beta": 0.26,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs4948088",
+    "gene": "COBL",
+    "row": {
+     "quote": "COBL rs4948088 1.30 0.26 C Winkler",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs4948088",
+      "or": 1.3,
+      "beta": 0.26,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs9924471",
+    "gene": "IL27",
+    "row": {
+     "quote": "IL27 rs9924471 1.24 0.22 A Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs9924471",
+      "or": 1.24,
+      "beta": 0.22,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs4759229",
+    "gene": "ERBB3",
+    "row": {
+     "quote": "ERBB3 rs4759229 1.24 0.22 A Internal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs4759229",
+      "or": 1.24,
+      "beta": 0.22,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs1893217",
+    "gene": "PTPN2",
+    "row": {
+     "quote": "PTPN2 rs1893217 1.21 0.19 G Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs1893217",
+      "or": 1.21,
+      "beta": 0.19,
+      "allele": "G"
+     }
+    }
+   },
+   {
+    "rsid": "rs72928038",
+    "gene": "BACH2",
+    "row": {
+     "quote": "BACH2 rs72928038 1.20 0.18 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs72928038",
+      "or": 1.2,
+      "beta": 0.18,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs60888743",
+    "gene": "RNLS",
+    "row": {
+     "quote": "RNLS rs60888743 1.20 0.18 A Internal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs60888743",
+      "or": 1.2,
+      "beta": 0.18,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs11170466",
+    "gene": "ITGB7",
+    "row": {
+     "quote": "ITGB7 rs11170466 1.19 0.17 T Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs11170466",
+      "or": 1.19,
+      "beta": 0.17,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs9981624",
+    "gene": "UBASH3A",
+    "row": {
+     "quote": "UBASH3A rs9981624 1.19 0.17 C Interal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs9981624",
+      "or": 1.19,
+      "beta": 0.17,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs9388489",
+    "gene": "CENPW",
+    "row": {
+     "quote": "CENPW rs9388489 1.17 0.16 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs9388489",
+      "or": 1.17,
+      "beta": 0.16,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs5763779",
+    "gene": "HORMAD2",
+    "row": {
+     "quote": "HORMAD2 rs5763779 1.16 0.15 A Internal",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs5763779",
+      "or": 1.16,
+      "beta": 0.15,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs425105",
+    "gene": "PRKD2",
+    "row": {
+     "quote": "PRKD2 rs425105 1.16 0.15 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs425105",
+      "or": 1.16,
+      "beta": 0.15,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs72727394",
+    "gene": "RASGRP1",
+    "row": {
+     "quote": "RASGRP1 rs72727394 1.15 0.14 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs72727394",
+      "or": 1.15,
+      "beta": 0.14,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs17388568",
+    "gene": "ADAD1",
+    "row": {
+     "quote": "ADAD1 rs17388568 1.13 0.12 A Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs17388568",
+      "or": 1.13,
+      "beta": 0.12,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs1615504",
+    "gene": "CD226",
+    "row": {
+     "quote": "CD226 rs1615504 1.13 0.12 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs1615504",
+      "or": 1.13,
+      "beta": 0.12,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs6476839",
+    "gene": "COBL",
+    "row": {
+     "quote": "COBL rs6476839 1.12 0.11 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs6476839",
+      "or": 1.12,
+      "beta": 0.11,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs9585056",
+    "gene": "IRF7",
+    "row": {
+     "quote": "IRF7 rs9585056 1.12 0.11 C Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs9585056",
+      "or": 1.12,
+      "beta": 0.11,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs229541",
+    "gene": "C1QTNF6",
+    "row": {
+     "quote": "C1QTNF6 rs229541 1.11 0.10 A Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs229541",
+      "or": 1.11,
+      "beta": 0.1,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs2281808",
+    "gene": "SIRPG",
+    "row": {
+     "quote": "SIRPG rs2281808 1.11 0.10 C Steck",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs2281808",
+      "or": 1.11,
+      "beta": 0.1,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs1738074",
+    "gene": "TAGAP",
+    "row": {
+     "quote": "TAGAP rs1738074 0.92 -0.08 T Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs1738074",
+      "or": 0.92,
+      "beta": -0.08,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs56994090",
+    "gene": "MEG3",
+    "row": {
+     "quote": "MEG3 rs56994090 0.88 -0.13 C Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs56994090",
+      "or": 0.88,
+      "beta": -0.13,
+      "allele": "C"
+     }
+    }
+   },
+   {
+    "rsid": "rs10492166",
+    "gene": "CLEC1",
+    "row": {
+     "quote": "CLEC1 rs10492166 0.87 -0.14 A Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs10492166",
+      "or": 0.87,
+      "beta": -0.14,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs3024505",
+    "gene": "PTPN22",
+    "row": {
+     "quote": "PTPN22 rs3024505 0.86 -0.15 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs3024505",
+      "or": 0.86,
+      "beta": -0.15,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs2111485",
+    "gene": "IFIH1",
+    "row": {
+     "quote": "IFIH1 rs2111485 0.85 -0.16 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs2111485",
+      "or": 0.85,
+      "beta": -0.16,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs3087243",
+    "gene": "CTLA4",
+    "row": {
+     "quote": "CTLA4 rs3087243 0.84 -0.17 A Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs3087243",
+      "or": 0.84,
+      "beta": -0.17,
+      "allele": "A"
+     }
+    }
+   },
+   {
+    "rsid": "rs12708716",
+    "gene": "CLEC16A",
+    "row": {
+     "quote": "CLEC16A rs12708716 0.83 -0.19 G Poicot",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs12708716",
+      "or": 0.83,
+      "beta": -0.19,
+      "allele": "G"
+     }
+    }
+   },
+   {
+    "rsid": "rs144309607",
+    "gene": "TYK2",
+    "row": {
+     "quote": "TYK2 rs144309607 0.67 -0.40 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs144309607",
+      "or": 0.67,
+      "beta": -0.4,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs61839660",
+    "gene": "IL2RA",
+    "row": {
+     "quote": "IL2RA rs61839660 0.62 -0.48 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs61839660",
+      "or": 0.62,
+      "beta": -0.48,
+      "allele": "T"
+     }
+    }
+   },
+   {
+    "rsid": "rs41295121",
+    "gene": "IL2RA",
+    "row": {
+     "quote": "IL2RA rs41295121 0.49 -0.71 T Onengut",
+     "source": "sharp_supp",
+     "table": "S5",
+     "values": {
+      "snp": "rs41295121",
+      "or": 0.49,
+      "beta": -0.71,
+      "allele": "T"
+     }
+    }
+   }
+  ],
+  "fig_s2_rule": {
+   "quote": "For haplotypes with an interaction the beta is taken from Table S3, without an interaction it is scored independently for each haplotype of the pair.",
+   "source": "sharp_supp"
+  },
+  "marker_is_minor_allele": {
+   "quote": "Minor allele corresponds to the presence of the indicated haplotype",
+   "source": "sharp_supp"
+  },
+  "auc_ukb": {
+   "point": {
+    "quote": "0.891 (0.875 - 0.906) 0.921 (0.907-0.935)",
+    "source": "sharp_supp",
+    "token": "0.921",
+    "value": 0.921
+   },
+   "ci_low": {
+    "quote": "0.891 (0.875 - 0.906) 0.921 (0.907-0.935)",
+    "source": "sharp_supp",
+    "token": "0.907",
+    "value": 0.907
+   },
+   "ci_high": {
+    "quote": "0.891 (0.875 - 0.906) 0.921 (0.907-0.935)",
+    "source": "sharp_supp",
+    "token": "0.935",
+    "value": 0.935
+   },
+   "note": "last of five AUC columns in Table S6 (T1D GRS2 per the table's column order); read from the PDF layout"
+  }
+ },
+ "partition": {
+  "statements": {
+   "grs_construction": {
+    "quote": "GRSs were generated for each cluster by multiplying a variant’s genotype dosage by its cluster weight. Only the top-weighted variants falling above the threshold, as defined above, were included in the GRS for each cluster.",
+    "source": "udler_text"
+   },
+   "cutoff": {
+    "quote": "the top set of strongest-weighted variants for each cluster were included in the model using a cutoff weighting of 0.75",
+    "source": "udler_text"
+   },
+   "european": {
+    "quote": "Because DIAGRAMv3 contains study populations of mostly European ancestry",
+    "source": "udler_text"
+   },
+   "beta_cell_clusters": {
+    "quote": "Two clusters contained variant-trait associations indicative of reduced beta cell function, differing from each other by high versus low proinsulin levels.",
+    "source": "udler_text"
+   },
+   "ir_clusters": {
+    "quote": "The three other clusters displayed features of insulin resistance: obesity mediated (high body mass index [BMI] and waist circumference [WC]), “lipodystrophy-like” fat distribution",
+    "source": "udler_text"
+   },
+   "dosage": {
+    "quote": "SNPs were included in genetic risks scores as allele dosages.",
+    "source": "udler_text"
+   }
+  },
+  "cutoff_claim": {
+   "quote": "the top set of strongest-weighted variants for each cluster were included in the model using a cutoff weighting of 0.75",
+   "source": "udler_text",
+   "token": "0.75",
+   "value": 0.75
+  },
+  "variants": [
+   {
+    "rsid": "rs505922",
+    "population": "Multi-ethnic; European",
+    "s1": {
+     "quote": "S1 ABO rs505922 9_136149229_T_C C Multi-ethnic; European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ABO",
+      "variant": "rs505922",
+      "position_alleles": "9_136149229_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 ABO rs505922 1.16922027031006 0.0398397534222292 0.659373909340446 0.188414332673453 0.443770513619169",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ABO",
+      "snp": "rs505922",
+      "beta_cell": 1.16922027031006,
+      "proinsulin": 0.0398397534222292,
+      "obesity": 0.659373909340446,
+      "lipodystrophy": 0.188414332673453,
+      "liver": 0.443770513619169
+     }
+    }
+   },
+   {
+    "rsid": "rs1996546",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ACSL1 rs1996546 4_185714289_G_T G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ACSL1",
+      "variant": "rs1996546",
+      "position_alleles": "4_185714289_G_T",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 ACSL1 rs1996546 1.34881516594677 0.0576387434251312 0.00141021120124271 0.166892468589783 0.508949888747168",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ACSL1",
+      "snp": "rs1996546",
+      "beta_cell": 1.34881516594677,
+      "proinsulin": 0.0576387434251312,
+      "obesity": 0.00141021120124271,
+      "lipodystrophy": 0.166892468589783,
+      "liver": 0.508949888747168
+     }
+    }
+   },
+   {
+    "rsid": "rs6795735",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ADAMTS9 rs6795735 3_64705365_C_T C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ADAMTS9",
+      "variant": "rs6795735",
+      "position_alleles": "3_64705365_C_T",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 ADAMTS9 rs6795735 0.541694318013502 0.00137414217441613 0.184589531206803 0.949143078190887 0.162666993699622",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ADAMTS9",
+      "snp": "rs6795735",
+      "beta_cell": 0.541694318013502,
+      "proinsulin": 0.00137414217441613,
+      "obesity": 0.184589531206803,
+      "lipodystrophy": 0.949143078190887,
+      "liver": 0.162666993699622
+     }
+    }
+   },
+   {
+    "rsid": "rs11708067",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ADCY5 rs11708067 3_123065778_A_G A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ADCY5",
+      "variant": "rs11708067",
+      "position_alleles": "3_123065778_A_G",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 ADCY5 rs11708067 0.919339872538941 0.107276071294486 0 1.24241975141191 0.179132022440652",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ADCY5",
+      "snp": "rs11708067",
+      "beta_cell": 0.919339872538941,
+      "proinsulin": 0.107276071294486,
+      "obesity": 0.0,
+      "lipodystrophy": 1.24241975141191,
+      "liver": 0.179132022440652
+     }
+    }
+   },
+   {
+    "rsid": "rs516946",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ANK1 rs516946 8_41519248_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ANK1",
+      "variant": "rs516946",
+      "position_alleles": "8_41519248_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 ANK1 rs516946 1.12099201828968 0.622276414989346 0.0484037517502031 0.189938200646535 0.3523321647588",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ANK1",
+      "snp": "rs516946",
+      "beta_cell": 1.12099201828968,
+      "proinsulin": 0.622276414989346,
+      "obesity": 0.0484037517502031,
+      "lipodystrophy": 0.189938200646535,
+      "liver": 0.3523321647588
+     }
+    }
+   },
+   {
+    "rsid": "rs459193",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ANKRD55 rs459193 5_55806751_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ANKRD55",
+      "variant": "rs459193",
+      "position_alleles": "5_55806751_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 ANKRD55 rs459193 0 0 0 1.79894598072143 0.545162985696305",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ANKRD55",
+      "snp": "rs459193",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0,
+      "obesity": 0.0,
+      "lipodystrophy": 1.79894598072143,
+      "liver": 0.545162985696305
+     }
+    }
+   },
+   {
+    "rsid": "rs3843467",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ANKRD55 rs3843467 5_55856375_G_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ANKRD55",
+      "variant": "rs3843467",
+      "position_alleles": "5_55856375_G_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 ANKRD55_2 rs3843467 0.315706303996985 0 0.185762563973817 1.30896543677872 0.147547704915855",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ANKRD55_2",
+      "snp": "rs3843467",
+      "beta_cell": 0.315706303996985,
+      "proinsulin": 0.0,
+      "obesity": 0.185762563973817,
+      "lipodystrophy": 1.30896543677872,
+      "liver": 0.147547704915855
+     }
+    }
+   },
+   {
+    "rsid": "rs1371135",
+    "population": "South_Asian",
+    "s1": {
+     "quote": "S1 AP3S2 rs1371135 15_90391270_T_C T South_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "AP3S2",
+      "variant": "rs1371135",
+      "position_alleles": "15_90391270_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 AP3S2 rs1371135 1.542308863878 0 0.0687645482948377 0.0669959162048044 0.0650933480062072",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "AP3S2",
+      "snp": "rs1371135",
+      "beta_cell": 1.542308863878,
+      "proinsulin": 0.0,
+      "obesity": 0.0687645482948377,
+      "lipodystrophy": 0.0669959162048044,
+      "liver": 0.0650933480062072
+     }
+    }
+   },
+   {
+    "rsid": "rs1552224",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ARAP1 rs1552224 11_72433098_A_C A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ARAP1",
+      "variant": "rs1552224",
+      "position_alleles": "11_72433098_A_C",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 ARAP1 rs1552224 0.423476621863522 4.48400519934046 0 0.0459895247992764 0.0458971283058669",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ARAP1",
+      "snp": "rs1552224",
+      "beta_cell": 0.423476621863522,
+      "proinsulin": 4.48400519934046,
+      "obesity": 0.0,
+      "lipodystrophy": 0.0459895247992764,
+      "liver": 0.0458971283058669
+     }
+    }
+   },
+   {
+    "rsid": "rs702634",
+    "population": "EastAsian+European+Hispanic+SouthAsian",
+    "s1": {
+     "quote": "S1 ARL15 rs702634 5_53271420_G_A A EastAsian+European+Hispanic+SouthAsian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ARL15",
+      "variant": "rs702634",
+      "position_alleles": "5_53271420_G_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 ARL15 rs702634 0.551318865032103 0 0.183218209734933 1.28621530075752 0.491602293846095",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ARL15",
+      "snp": "rs702634",
+      "beta_cell": 0.551318865032103,
+      "proinsulin": 0.0,
+      "obesity": 0.183218209734933,
+      "lipodystrophy": 1.28621530075752,
+      "liver": 0.491602293846095
+     }
+    }
+   },
+   {
+    "rsid": "rs9891146",
+    "population": "European",
+    "s1": {
+     "quote": "S1 C17orf58 rs9891146 17_65988049_T_C T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "C17orf58",
+      "variant": "rs9891146",
+      "position_alleles": "17_65988049_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 C17orf58 rs9891146 0 0.147672933589492 0.591142605948604 1.07817893986356 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "C17orf58",
+      "snp": "rs9891146",
+      "beta_cell": 0.0,
+      "proinsulin": 0.147672933589492,
+      "obesity": 0.591142605948604,
+      "lipodystrophy": 1.07817893986356,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs4502156",
+    "population": "European, East_Asian",
+    "s1": {
+     "quote": "S1 C2CD4A rs4502156 15_62383155_T_C T European, East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "C2CD4A",
+      "variant": "rs4502156",
+      "position_alleles": "15_62383155_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 C2CD4A rs4502156 2.68244985924041 0 6.02164596076205e-07 0 0.635551534324073",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "C2CD4A",
+      "snp": "rs4502156",
+      "beta_cell": 2.68244985924041,
+      "proinsulin": 0.0,
+      "obesity": 6.02164596076205e-07,
+      "lipodystrophy": 0.0,
+      "liver": 0.635551534324073
+     }
+    }
+   },
+   {
+    "rsid": "rs11063069",
+    "population": "Iceland, Denmark, Iran",
+    "s1": {
+     "quote": "S1 CCND2 rs11063069 12_4374373_A_G G Iceland, Denmark, Iran",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CCND2",
+      "variant": "rs11063069",
+      "position_alleles": "12_4374373_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 CCND2 rs11063069 0 0.812262615721723 0.0075230171454315 0.938117873888079 0.127531160612748",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CCND2",
+      "snp": "rs11063069",
+      "beta_cell": 0.0,
+      "proinsulin": 0.812262615721723,
+      "obesity": 0.0075230171454315,
+      "lipodystrophy": 0.938117873888079,
+      "liver": 0.127531160612748
+     }
+    }
+   },
+   {
+    "rsid": "rs11257655",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CDC123/CAMK1D rs11257655 10_12307894_C_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CDC123/CAMK1D",
+      "variant": "rs11257655",
+      "position_alleles": "10_12307894_C_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 CDC123.CAMK1D rs11257655 1.58694505735309 0.780256823681987 0.0532068280473468 0 0.412211795806885",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CDC123.CAMK1D",
+      "snp": "rs11257655",
+      "beta_cell": 1.58694505735309,
+      "proinsulin": 0.780256823681987,
+      "obesity": 0.0532068280473468,
+      "lipodystrophy": 0.0,
+      "liver": 0.412211795806885
+     }
+    }
+   },
+   {
+    "rsid": "rs7756992",
+    "population": "European, East_Asian",
+    "s1": {
+     "quote": "S1 CDKAL1 rs7756992 6_20679709_A_G G European, East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CDKAL1",
+      "variant": "rs7756992",
+      "position_alleles": "6_20679709_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 CDKAL1 rs7756992 3.0488470641256 3.9855659803689e-10 0 0.113390852787941 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CDKAL1",
+      "snp": "rs7756992",
+      "beta_cell": 3.0488470641256,
+      "proinsulin": 3.9855659803689e-10,
+      "obesity": 0.0,
+      "lipodystrophy": 0.113390852787941,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs2184061",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CDKN2A rs2184061 9_22061562_C_A A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CDKN2A",
+      "variant": "rs2184061",
+      "position_alleles": "9_22061562_C_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 CDKN2A_2 rs2184061 0.971468871066862 0 0.0935473467030646 0.323443642468763 0.697218948639512",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CDKN2A_2",
+      "snp": "rs2184061",
+      "beta_cell": 0.971468871066862,
+      "proinsulin": 0.0,
+      "obesity": 0.0935473467030646,
+      "lipodystrophy": 0.323443642468763,
+      "liver": 0.697218948639512
+     }
+    }
+   },
+   {
+    "rsid": "rs10811661",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CDKN2A_B rs10811661 9_22134094_T_C T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CDKN2A_B",
+      "variant": "rs10811661",
+      "position_alleles": "9_22134094_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 CDKN2A_B rs10811661 1.76597630881973 0.196739821591451 0.321100862380665 7.46713567054122e-06 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CDKN2A_B",
+      "snp": "rs10811661",
+      "beta_cell": 1.76597630881973,
+      "proinsulin": 0.196739821591451,
+      "obesity": 0.321100862380665,
+      "lipodystrophy": 7.46713567054122e-06,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs16996148",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CILP2 rs16996148 19_19658472_G_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CILP2",
+      "variant": "rs16996148",
+      "position_alleles": "19_19658472_G_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 CILP2 rs16996148 0 0 0 0.674590623860593 2.05409166148137",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CILP2",
+      "snp": "rs16996148",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0,
+      "obesity": 0.0,
+      "lipodystrophy": 0.674590623860593,
+      "liver": 2.05409166148137
+     }
+    }
+   },
+   {
+    "rsid": "rs2925979",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CMIP rs2925979 16_81534790_T_C T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CMIP",
+      "variant": "rs2925979",
+      "position_alleles": "16_81534790_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 CMIP rs2925979 0 0.137448054833981 0 1.74353922229693 0.303049699099835",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CMIP",
+      "snp": "rs2925979",
+      "beta_cell": 0.0,
+      "proinsulin": 0.137448054833981,
+      "obesity": 0.0,
+      "lipodystrophy": 1.74353922229693,
+      "liver": 0.303049699099835
+     }
+    }
+   },
+   {
+    "rsid": "rs9921586",
+    "population": "European",
+    "s1": {
+     "quote": "S1 CTRB2 rs9921586 16_75245003_G_T G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "CTRB2",
+      "variant": "rs9921586",
+      "position_alleles": "16_75245003_G_T",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 CTRB2 rs9921586 1.0053677468006 0 0.00653291240779413 0.431760677357739 0.189960706288746",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "CTRB2",
+      "snp": "rs9921586",
+      "beta_cell": 1.0053677468006,
+      "proinsulin": 0.0,
+      "obesity": 0.00653291240779413,
+      "lipodystrophy": 0.431760677357739,
+      "liver": 0.189960706288746
+     }
+    }
+   },
+   {
+    "rsid": "rs10276674",
+    "population": "European",
+    "s1": {
+     "quote": "S1 DGKB rs10276674 7_14922007_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "DGKB",
+      "variant": "rs10276674",
+      "position_alleles": "7_14922007_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 DGKB_2 rs10276674 0.46666462012525 1.0006937030918 0.144636065739851 0.1108288544548 0.18978884226199",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "DGKB_2",
+      "snp": "rs10276674",
+      "beta_cell": 0.46666462012525,
+      "proinsulin": 1.0006937030918,
+      "obesity": 0.144636065739851,
+      "lipodystrophy": 0.1108288544548,
+      "liver": 0.18978884226199
+     }
+    }
+   },
+   {
+    "rsid": "rs2334499",
+    "population": "European",
+    "s1": {
+     "quote": "S1 DUSP8 rs2334499 11_1696849_C_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "DUSP8",
+      "variant": "rs2334499",
+      "position_alleles": "11_1696849_C_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 DUSP8 rs2334499 0.958816907393341 0.64152225271272 0.0569635496360444 0.346661181855185 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "DUSP8",
+      "snp": "rs2334499",
+      "beta_cell": 0.958816907393341,
+      "proinsulin": 0.64152225271272,
+      "obesity": 0.0569635496360444,
+      "lipodystrophy": 0.346661181855185,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs17106184",
+    "population": "EastAsian+European+Hispanic+SouthAsian",
+    "s1": {
+     "quote": "S1 FAF1 rs17106184 1_50909985_G_A G EastAsian+European+Hispanic+SouthAsian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "FAF1",
+      "variant": "rs17106184",
+      "position_alleles": "1_50909985_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 FAF1 rs17106184 0.56794673933623 0.350143817344201 0.047099817947346 0.812158610345235 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "FAF1",
+      "snp": "rs17106184",
+      "beta_cell": 0.56794673933623,
+      "proinsulin": 0.350143817344201,
+      "obesity": 0.047099817947346,
+      "lipodystrophy": 0.812158610345235,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs9939609",
+    "population": "European",
+    "s1": {
+     "quote": "S1 FTO rs9939609 16_53820527_T_A A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "FTO",
+      "variant": "rs9939609",
+      "position_alleles": "16_53820527_T_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 FTO rs9939609 0.400616692222826 0 4.96274254686754 0 0.272094427052951",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "FTO",
+      "snp": "rs9939609",
+      "beta_cell": 0.400616692222826,
+      "proinsulin": 0.0,
+      "obesity": 4.96274254686754,
+      "lipodystrophy": 0.0,
+      "liver": 0.272094427052951
+     }
+    }
+   },
+   {
+    "rsid": "rs780094",
+    "population": "European",
+    "s1": {
+     "quote": "S1 GCKR rs780094 2_27741237_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GCKR",
+      "variant": "rs780094",
+      "position_alleles": "2_27741237_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 GCKR rs780094 0.0629628663286061 0 0.579494349877077 4.83432200038668e-08 5.33952961341898",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GCKR",
+      "snp": "rs780094",
+      "beta_cell": 0.0629628663286061,
+      "proinsulin": 0.0,
+      "obesity": 0.579494349877077,
+      "lipodystrophy": 4.83432200038668e-08,
+      "liver": 5.33952961341898
+     }
+    }
+   },
+   {
+    "rsid": "rs15563",
+    "population": "European",
+    "s1": {
+     "quote": "S1 GIP rs15563 17_47005193_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GIP",
+      "variant": "rs15563",
+      "position_alleles": "17_47005193_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 GIP rs15563 0.883230277297763 0.202277913875021 0.140523181358171 0.503668679031314 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GIP",
+      "snp": "rs15563",
+      "beta_cell": 0.883230277297763,
+      "proinsulin": 0.202277913875021,
+      "obesity": 0.140523181358171,
+      "lipodystrophy": 0.503668679031314,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs8108269",
+    "population": "European",
+    "s1": {
+     "quote": "S1 GIPR rs8108269 19_46158513_T_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GIPR",
+      "variant": "rs8108269",
+      "position_alleles": "19_46158513_T_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 GIPR rs8108269 1.25476321682083 0.0405788818601662 0.0333762017160985 0.272179678317376 0.102933192745083",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GIPR",
+      "snp": "rs8108269",
+      "beta_cell": 1.25476321682083,
+      "proinsulin": 0.0405788818601662,
+      "obesity": 0.0333762017160985,
+      "lipodystrophy": 0.272179678317376,
+      "liver": 0.102933192745083
+     }
+    }
+   },
+   {
+    "rsid": "rs10758593",
+    "population": "East_Asian",
+    "s1": {
+     "quote": "S1 GLIS3 rs10758593 9_4292083_G_A A East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GLIS3",
+      "variant": "rs10758593",
+      "position_alleles": "9_4292083_G_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 GLIS3 rs10758593 1.09357070199702 0.271907673989354 8.56488878780243e-10 0.175319792423147 0.439698883951321",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GLIS3",
+      "snp": "rs10758593",
+      "beta_cell": 1.09357070199702,
+      "proinsulin": 0.271907673989354,
+      "obesity": 8.56488878780243e-10,
+      "lipodystrophy": 0.175319792423147,
+      "liver": 0.439698883951321
+     }
+    }
+   },
+   {
+    "rsid": "rs17676067",
+    "population": "European",
+    "s1": {
+     "quote": "S1 GLP2R rs17676067 17_9791375_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GLP2R",
+      "variant": "rs17676067",
+      "position_alleles": "17_9791375_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 GLP2R rs17676067 1.21559722094836 0 0.579852260602225 0 0.260534042875433",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GLP2R",
+      "snp": "rs17676067",
+      "beta_cell": 1.21559722094836,
+      "proinsulin": 0.0,
+      "obesity": 0.579852260602225,
+      "lipodystrophy": 0.0,
+      "liver": 0.260534042875433
+     }
+    }
+   },
+   {
+    "rsid": "rs13389219",
+    "population": "South Asian",
+    "s1": {
+     "quote": "S1 GRB14 rs13389219 2_165528876_C_T C South Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "GRB14",
+      "variant": "rs13389219",
+      "position_alleles": "2_165528876_C_T",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 GRB14 rs13389219 0.0825026229583208 2.10390808389441e-07 0.16529505550117 2.73798500223083 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "GRB14",
+      "snp": "rs13389219",
+      "beta_cell": 0.0825026229583208,
+      "proinsulin": 2.10390808389441e-07,
+      "obesity": 0.16529505550117,
+      "lipodystrophy": 2.73798500223083,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs1111875",
+    "population": "European",
+    "s1": {
+     "quote": "S1 HHEX rs1111875 10_94462882_C_T C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HHEX",
+      "variant": "rs1111875",
+      "position_alleles": "10_94462882_C_T",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 HHEX rs1111875 2.65615020578291 0 0.143583384761167 0.0529509395590442 0.173178505246249",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HHEX",
+      "snp": "rs1111875",
+      "beta_cell": 2.65615020578291,
+      "proinsulin": 0.0,
+      "obesity": 0.143583384761167,
+      "lipodystrophy": 0.0529509395590442,
+      "liver": 0.173178505246249
+     }
+    }
+   },
+   {
+    "rsid": "rs9271775",
+    "population": "European",
+    "s1": {
+     "quote": "S1 HLA-DQA1 rs9271775 6_32594328_C_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HLA-DQA1",
+      "variant": "rs9271775",
+      "position_alleles": "6_32594328_C_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 HLA.DQA1 rs9271775 0 0.520434490737417 0.124319629087376 0.730709177584984 0.975505528519327",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HLA.DQA1",
+      "snp": "rs9271775",
+      "beta_cell": 0.0,
+      "proinsulin": 0.520434490737417,
+      "obesity": 0.124319629087376,
+      "lipodystrophy": 0.730709177584984,
+      "liver": 0.975505528519327
+     }
+    }
+   },
+   {
+    "rsid": "rs7957197",
+    "population": "Hispanic",
+    "s1": {
+     "quote": "S1 HNF1A rs7957197 12_121460686_T_A T Hispanic",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HNF1A",
+      "variant": "rs7957197",
+      "position_alleles": "12_121460686_T_A",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 HNF1A rs7957197 1.55516571064153 0.411847044273377 0.388681602809869 0 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HNF1A",
+      "snp": "rs7957197",
+      "beta_cell": 1.55516571064153,
+      "proinsulin": 0.411847044273377,
+      "obesity": 0.388681602809869,
+      "lipodystrophy": 0.0,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs4430796",
+    "population": "East_Asian",
+    "s1": {
+     "quote": "S1 HNF1B rs4430796 17_36098040_G_A G East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HNF1B",
+      "variant": "rs4430796",
+      "position_alleles": "17_36098040_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 HNF1B rs4430796 1.03812435711579 0.319572997253487 0 0.265789101810255 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HNF1B",
+      "snp": "rs4430796",
+      "beta_cell": 1.03812435711579,
+      "proinsulin": 0.319572997253487,
+      "obesity": 0.0,
+      "lipodystrophy": 0.265789101810255,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs4812829",
+    "population": "South_Asian",
+    "s1": {
+     "quote": "S1 HNF4A rs4812829 20_42989267_G_A A South_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HNF4A",
+      "variant": "rs4812829",
+      "position_alleles": "20_42989267_G_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 HNF4A rs4812829 0.843930148541793 0.793323242438631 0.0822754910678648 0 0.0972139492990206",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HNF4A",
+      "snp": "rs4812829",
+      "beta_cell": 0.843930148541793,
+      "proinsulin": 0.793323242438631,
+      "obesity": 0.0822754910678648,
+      "lipodystrophy": 0.0,
+      "liver": 0.0972139492990206
+     }
+    }
+   },
+   {
+    "rsid": "rs3736505",
+    "population": "European",
+    "s1": {
+     "quote": "S1 HSD17B12 rs3736505 11_43876435_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "HSD17B12",
+      "variant": "rs3736505",
+      "position_alleles": "11_43876435_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 HSD17B12 rs3736505 0.780542750801512 0 1.2397636512353 0.029571920945158 0.209961495048531",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "HSD17B12",
+      "snp": "rs3736505",
+      "beta_cell": 0.780542750801512,
+      "proinsulin": 0.0,
+      "obesity": 1.2397636512353,
+      "lipodystrophy": 0.029571920945158,
+      "liver": 0.209961495048531
+     }
+    }
+   },
+   {
+    "rsid": "rs4402960",
+    "population": "European",
+    "s1": {
+     "quote": "S1 IGF2BP2 rs4402960 3_185511687_G_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "IGF2BP2",
+      "variant": "rs4402960",
+      "position_alleles": "3_185511687_G_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 IGF2BP2 rs4402960 0.564505005801041 0.969492709419557 0.00218444218135047 0.502582418211844 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "IGF2BP2",
+      "snp": "rs4402960",
+      "beta_cell": 0.564505005801041,
+      "proinsulin": 0.969492709419557,
+      "obesity": 0.00218444218135047,
+      "lipodystrophy": 0.502582418211844,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs2943641",
+    "population": "European",
+    "s1": {
+     "quote": "S1 IRS1 rs2943641 2_227093745_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "IRS1",
+      "variant": "rs2943641",
+      "position_alleles": "2_227093745_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 IRS1 rs2943641 0 0 0 3.00777091816413 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "IRS1",
+      "snp": "rs2943641",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0,
+      "obesity": 0.0,
+      "lipodystrophy": 3.00777091816413,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs5215",
+    "population": "European",
+    "s1": {
+     "quote": "S1 KCNJ11 rs5215 11_17408630_C_T C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "KCNJ11",
+      "variant": "rs5215",
+      "position_alleles": "11_17408630_C_T",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 KCNJ11 rs5215 1.19072253237423 0.559966098914301 0.162509875241021 0.0630507919068452 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "KCNJ11",
+      "snp": "rs5215",
+      "beta_cell": 1.19072253237423,
+      "proinsulin": 0.559966098914301,
+      "obesity": 0.162509875241021,
+      "lipodystrophy": 0.0630507919068452,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs233449",
+    "population": "European",
+    "s1": {
+     "quote": "S1 KCNQ1 rs233449 11_2843803_G_A G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "KCNQ1",
+      "variant": "rs233449",
+      "position_alleles": "11_2843803_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 KCNQ1_2 rs233449 1.18444401854808 0.619559097421755 0.241225510796397 0.0321292210037366 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "KCNQ1_2",
+      "snp": "rs233449",
+      "beta_cell": 1.18444401854808,
+      "proinsulin": 0.619559097421755,
+      "obesity": 0.241225510796397,
+      "lipodystrophy": 0.0321292210037366,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs2276853",
+    "population": "European",
+    "s1": {
+     "quote": "S1 KIF9 rs2276853 3_47282303_G_A A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "KIF9",
+      "variant": "rs2276853",
+      "position_alleles": "3_47282303_G_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 KIF9 rs2276853 0 0.0419535270609727 0.312779195428866 0.955533913830241 0.0218883161403332",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "KIF9",
+      "snp": "rs2276853",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0419535270609727,
+      "obesity": 0.312779195428866,
+      "lipodystrophy": 0.955533913830241,
+      "liver": 0.0218883161403332
+     }
+    }
+   },
+   {
+    "rsid": "rs3996352",
+    "population": "European",
+    "s1": {
+     "quote": "S1 KLF14 rs3996352 7_130444934_A_G A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "KLF14",
+      "variant": "rs3996352",
+      "position_alleles": "7_130444934_A_G",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 KLF14 rs3996352 0.464522101279091 4.96610864491731e-08 0 1.62801912788151 0.402727325311386",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "KLF14",
+      "snp": "rs3996352",
+      "beta_cell": 0.464522101279091,
+      "proinsulin": 4.96610864491731e-08,
+      "obesity": 0.0,
+      "lipodystrophy": 1.62801912788151,
+      "liver": 0.402727325311386
+     }
+    }
+   },
+   {
+    "rsid": "rs10503669",
+    "population": "European",
+    "s1": {
+     "quote": "S1 LPL rs10503669 8_19847690_C_A C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "LPL",
+      "variant": "rs10503669",
+      "position_alleles": "8_19847690_C_A",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 LPL rs10503669 0.0609728879382272 0 0.407475265588644 1.53634072545124 0.162739197161173",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "LPL",
+      "snp": "rs10503669",
+      "beta_cell": 0.0609728879382272,
+      "proinsulin": 0.0,
+      "obesity": 0.407475265588644,
+      "lipodystrophy": 1.53634072545124,
+      "liver": 0.162739197161173
+     }
+    }
+   },
+   {
+    "rsid": "rs2820443",
+    "population": "Multi-ethnic",
+    "s1": {
+     "quote": "S1 LYPLAL1 rs2820443 1_219753509_T_C T Multi-ethnic",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "LYPLAL1",
+      "variant": "rs2820443",
+      "position_alleles": "1_219753509_T_C",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 LYPLAL1 rs2820443 0 0 0.276567356750941 1.91855782088013 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "LYPLAL1",
+      "snp": "rs2820443",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0,
+      "obesity": 0.276567356750941,
+      "lipodystrophy": 1.91855782088013,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs2296172",
+    "population": "European",
+    "s1": {
+     "quote": "S1 MACF1 rs2296172 1_39835817_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "MACF1",
+      "variant": "rs2296172",
+      "position_alleles": "1_39835817_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 MACF1 rs2296172 0.0883278815478957 0 0.740151895075007 1.03130446870004 0.0825657386962244",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "MACF1",
+      "snp": "rs2296172",
+      "beta_cell": 0.0883278815478957,
+      "proinsulin": 0.0,
+      "obesity": 0.740151895075007,
+      "lipodystrophy": 1.03130446870004,
+      "liver": 0.0825657386962244
+     }
+    }
+   },
+   {
+    "rsid": "rs12970134",
+    "population": "European",
+    "s1": {
+     "quote": "S1 MC4R rs12970134 18_57884750_G_A A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "MC4R",
+      "variant": "rs12970134",
+      "position_alleles": "18_57884750_G_A",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 MC4R rs12970134 0 0.120120768120778 2.7830962543519 0.373579875512899 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "MC4R",
+      "snp": "rs12970134",
+      "beta_cell": 0.0,
+      "proinsulin": 0.120120768120778,
+      "obesity": 2.7830962543519,
+      "lipodystrophy": 0.373579875512899,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs1106240",
+    "population": "EastAsian+European+Hispanic+SouthAsian",
+    "s1": {
+     "quote": "S1 MPHOSPH9 rs1106240 12_123626982_C_T T EastAsian+European+Hispanic+SouthAsian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "MPHOSPH9",
+      "variant": "rs1106240",
+      "position_alleles": "12_123626982_C_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 MPHOSPH9 rs1106240 0.0986885516164248 0.0989987677838667 0.051011690664555 0.786263295041277 0.485417992836655",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "MPHOSPH9",
+      "snp": "rs1106240",
+      "beta_cell": 0.0986885516164248,
+      "proinsulin": 0.0989987677838667,
+      "obesity": 0.051011690664555,
+      "lipodystrophy": 0.786263295041277,
+      "liver": 0.485417992836655
+     }
+    }
+   },
+   {
+    "rsid": "rs10830961",
+    "population": "European",
+    "s1": {
+     "quote": "S1 MTNR1B rs10830961 11_92694757_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "MTNR1B",
+      "variant": "rs10830961",
+      "position_alleles": "11_92694757_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 MTNR1B rs10830961 3.80580573924507 0 0.273912294516639 0 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "MTNR1B",
+      "snp": "rs10830961",
+      "beta_cell": 3.80580573924507,
+      "proinsulin": 0.0,
+      "obesity": 0.273912294516639,
+      "lipodystrophy": 0.0,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs10146997",
+    "population": "European",
+    "s1": {
+     "quote": "S1 NRXN3 rs10146997 14_79945162_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "NRXN3",
+      "variant": "rs10146997",
+      "position_alleles": "14_79945162_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 NRXN3 rs10146997 0 0.0729548449348328 1.71517902402298 0.368806254973019 0.00396496216771459",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "NRXN3",
+      "snp": "rs10146997",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0729548449348328,
+      "obesity": 1.71517902402298,
+      "lipodystrophy": 0.368806254973019,
+      "liver": 0.00396496216771459
+     }
+    }
+   },
+   {
+    "rsid": "rs738409",
+    "population": "European",
+    "s1": {
+     "quote": "S1 PNPLA3 rs738409 22_44324727_C_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "PNPLA3",
+      "variant": "rs738409",
+      "position_alleles": "22_44324727_C_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 PNPLA3 rs738409 0 0.0436781688974886 0.21702233158191 0.594952304513966 0.84147616597331",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "PNPLA3",
+      "snp": "rs738409",
+      "beta_cell": 0.0,
+      "proinsulin": 0.0436781688974886,
+      "obesity": 0.21702233158191,
+      "lipodystrophy": 0.594952304513966,
+      "liver": 0.84147616597331
+     }
+    }
+   },
+   {
+    "rsid": "rs3132524",
+    "population": "EastAsian+European+Hispanic+SouthAsian",
+    "s1": {
+     "quote": "S1 POU5F1 rs3132524 6_31136714_T_C C EastAsian+European+Hispanic+SouthAsian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "POU5F1",
+      "variant": "rs3132524",
+      "position_alleles": "6_31136714_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 POU5F1 rs3132524 0 0.357849060343166 0.243866814802803 1.05608816304443 0.324079766929456",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "POU5F1",
+      "snp": "rs3132524",
+      "beta_cell": 0.0,
+      "proinsulin": 0.357849060343166,
+      "obesity": 0.243866814802803,
+      "lipodystrophy": 1.05608816304443,
+      "liver": 0.324079766929456
+     }
+    }
+   },
+   {
+    "rsid": "rs1801282",
+    "population": "European",
+    "s1": {
+     "quote": "S1 PPARG rs1801282 3_12393125_C_G,A C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "PPARG",
+      "variant": "rs1801282",
+      "position_alleles": "3_12393125_C_G,A",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 PPARG rs1801282 0.143471502972356 0.0559922898570616 0 2.10695269099128 0.075037838877538",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "PPARG",
+      "snp": "rs1801282",
+      "beta_cell": 0.143471502972356,
+      "proinsulin": 0.0559922898570616,
+      "obesity": 0.0,
+      "lipodystrophy": 2.10695269099128,
+      "liver": 0.075037838877538
+     }
+    }
+   },
+   {
+    "rsid": "rs12899811",
+    "population": "European",
+    "s1": {
+     "quote": "S1 PRC1 rs12899811 15_91544076_A_G G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "PRC1",
+      "variant": "rs12899811",
+      "position_alleles": "15_91544076_A_G",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 PRC1 rs12899811 1.26205406770235 0 0.137908017189937 0 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "PRC1",
+      "snp": "rs12899811",
+      "beta_cell": 1.26205406770235,
+      "proinsulin": 0.0,
+      "obesity": 0.137908017189937,
+      "lipodystrophy": 0.0,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs6742799",
+    "population": "European",
+    "s1": {
+     "quote": "S1 RBMS1 rs6742799 2_161317460_A_C A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "RBMS1",
+      "variant": "rs6742799",
+      "position_alleles": "2_161317460_A_C",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 RBMS1 rs6742799 0.0332185255488228 0 1.03626650368386 0.688523124123851 0.264883984093275",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "RBMS1",
+      "snp": "rs6742799",
+      "beta_cell": 0.0332185255488228,
+      "proinsulin": 0.0,
+      "obesity": 1.03626650368386,
+      "lipodystrophy": 0.688523124123851,
+      "liver": 0.264883984093275
+     }
+    }
+   },
+   {
+    "rsid": "rs3802177",
+    "population": "East_Asian",
+    "s1": {
+     "quote": "S1 SLC30A8 rs3802177 8_118185025_G_A G East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "SLC30A8",
+      "variant": "rs3802177",
+      "position_alleles": "8_118185025_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 SLC30A8 rs3802177 2.40698885089076 0.0855205725131825 0 0.218340843339546 0.225369715682305",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "SLC30A8",
+      "snp": "rs3802177",
+      "beta_cell": 2.40698885089076,
+      "proinsulin": 0.0855205725131825,
+      "obesity": 0.0,
+      "lipodystrophy": 0.218340843339546,
+      "liver": 0.225369715682305
+     }
+    }
+   },
+   {
+    "rsid": "rs1359790",
+    "population": "East Asian",
+    "s1": {
+     "quote": "S1 SPRY2 rs1359790 13_80717156_G_A G East Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "SPRY2",
+      "variant": "rs1359790",
+      "position_alleles": "13_80717156_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 SPRY2 rs1359790 0.392565359622264 1.0732855787751 0.200117432442832 0.267216174696071 0.0555351973201206",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "SPRY2",
+      "snp": "rs1359790",
+      "beta_cell": 0.392565359622264,
+      "proinsulin": 1.0732855787751,
+      "obesity": 0.200117432442832,
+      "lipodystrophy": 0.267216174696071,
+      "liver": 0.0555351973201206
+     }
+    }
+   },
+   {
+    "rsid": "rs7903146",
+    "population": "European",
+    "s1": {
+     "quote": "S1 TCF7L2 rs7903146 10_114758349_C_T T European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "TCF7L2",
+      "variant": "rs7903146",
+      "position_alleles": "10_114758349_C_T",
+      "risk_allele": "T"
+     }
+    },
+    "s3": {
+     "quote": "S3 TCF7L2 rs7903146 2.46773037103572 0.291458944408593 0 0.737309718910763 0.139266573748666",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "TCF7L2",
+      "snp": "rs7903146",
+      "beta_cell": 2.46773037103572,
+      "proinsulin": 0.291458944408593,
+      "obesity": 0.0,
+      "lipodystrophy": 0.737309718910763,
+      "liver": 0.139266573748666
+     }
+    }
+   },
+   {
+    "rsid": "rs17791513",
+    "population": "European",
+    "s1": {
+     "quote": "S1 TLE4 rs17791513 9_81905590_A_G A European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "TLE4",
+      "variant": "rs17791513",
+      "position_alleles": "9_81905590_A_G",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 TLE4 rs17791513 0.7763496028946 0.0137808097641686 0.227401650089193 0 0.169382992068885",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "TLE4",
+      "snp": "rs17791513",
+      "beta_cell": 0.7763496028946,
+      "proinsulin": 0.0137808097641686,
+      "obesity": 0.227401650089193,
+      "lipodystrophy": 0.0,
+      "liver": 0.169382992068885
+     }
+    }
+   },
+   {
+    "rsid": "rs7961581",
+    "population": "European",
+    "s1": {
+     "quote": "S1 TSPAN8/LGR5 rs7961581 12_71663102_C_T C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "TSPAN8/LGR5",
+      "variant": "rs7961581",
+      "position_alleles": "12_71663102_C_T",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 TSPAN8.LGR5 rs7961581 0.543757890408635 0 0 0.174084015613087 0.832409200931551",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "TSPAN8.LGR5",
+      "snp": "rs7961581",
+      "beta_cell": 0.543757890408635,
+      "proinsulin": 0.0,
+      "obesity": 0.0,
+      "lipodystrophy": 0.174084015613087,
+      "liver": 0.832409200931551
+     }
+    }
+   },
+   {
+    "rsid": "rs1496653",
+    "population": "East_Asian",
+    "s1": {
+     "quote": "S1 UBE2E2 rs1496653 3_23454790_A_G A East_Asian",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "UBE2E2",
+      "variant": "rs1496653",
+      "position_alleles": "3_23454790_A_G",
+      "risk_allele": "A"
+     }
+    },
+    "s3": {
+     "quote": "S3 UBE2E2 rs1496653 1.34983457137296 0.233325891651545 0 0.0610817944016029 0.154690786244189",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "UBE2E2",
+      "snp": "rs1496653",
+      "beta_cell": 1.34983457137296,
+      "proinsulin": 0.233325891651545,
+      "obesity": 0.0,
+      "lipodystrophy": 0.0610817944016029,
+      "liver": 0.154690786244189
+     }
+    }
+   },
+   {
+    "rsid": "rs4457053",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ZBED3 rs4457053 5_76424949_G_A G European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ZBED3",
+      "variant": "rs4457053",
+      "position_alleles": "5_76424949_G_A",
+      "risk_allele": "G"
+     }
+    },
+    "s3": {
+     "quote": "S3 ZBED3 rs4457053 0.388106232259777 0.299302405146402 0.0426247825626627 0.964186868172349 0",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ZBED3",
+      "snp": "rs4457053",
+      "beta_cell": 0.388106232259777,
+      "proinsulin": 0.299302405146402,
+      "obesity": 0.0426247825626627,
+      "lipodystrophy": 0.964186868172349,
+      "liver": 0.0
+     }
+    }
+   },
+   {
+    "rsid": "rs17265513",
+    "population": "European",
+    "s1": {
+     "quote": "S1 ZHX3 rs17265513 20_39832628_T_C C European",
+     "source": "udler_s1",
+     "table": "S1",
+     "values": {
+      "locus": "ZHX3",
+      "variant": "rs17265513",
+      "position_alleles": "20_39832628_T_C",
+      "risk_allele": "C"
+     }
+    },
+    "s3": {
+     "quote": "S3 ZHX3 rs17265513 1.36929238605485 0 0.557539061287268 0 0.0770146103955341",
+     "source": "udler_s3",
+     "table": "S3",
+     "values": {
+      "locus": "ZHX3",
+      "snp": "rs17265513",
+      "beta_cell": 1.36929238605485,
+      "proinsulin": 0.0,
+      "obesity": 0.557539061287268,
+      "lipodystrophy": 0.0,
+      "liver": 0.0770146103955341
+     }
+    }
+   }
+  ],
+  "header": {
+   "quote": "S3 Loci SNP Beta-Cell Proinsulin Obesity Lipodystrophy Liver",
+   "source": "udler_s3"
+  }
+ },
+ "monogenic": {
+  "gene_validity": [
+   {
+    "quote": "GENE=ABCC8 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=SD CLASSIFICATION=Definitive DATE=2022-07-24 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=AGPAT2 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=AIRE DISEASE=autoimmune polyendocrine syndrome type 1 MONDO=MONDO:0009411 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-07 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=BLK DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2023-01-17 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=BSCL2 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2024-11-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=CEL DISEASE=maturity-onset diabetes of the young type 8 MONDO=MONDO:0012348 MOI=AD CLASSIFICATION=Moderate DATE=2023-09-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=HNF4A DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2019-02-27 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=INS DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AR CLASSIFICATION=Definitive DATE=2020-05-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=INS DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2020-05-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=KCNJ11 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2023-01-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=LMNA DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=SD CLASSIFICATION=Definitive DATE=2024-10-09 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=PAX4 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2022-12-13 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=PDX1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Moderate DATE=2022-06-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=PDX1 DISEASE=pancreatic agenesis 1 MONDO=MONDO:0024547 MOI=AR CLASSIFICATION=Definitive DATE=2022-06-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=PPARG DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=SD CLASSIFICATION=Definitive DATE=2024-08-14 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=RFX6 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2024-05-10 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=HNF1A DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Definitive DATE=2018-10-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=HNF1B DISEASE=renal cysts and diabetes syndrome MONDO=MONDO:0007669 MOI=AD CLASSIFICATION=Definitive DATE=2021-01-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=KLF11 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2023-02-08 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=CAVIN1 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AR CLASSIFICATION=Definitive DATE=2025-01-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=POLD1 DISEASE=mandibular hypoplasia-deafness-progeroid syndrome MONDO=MONDO:0014157 MOI=AD CLASSIFICATION=Definitive DATE=2025-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=SIRT1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Limited DATE=2025-04-18 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=CAV1 DISEASE=congenital generalized lipodystrophy type 3 MONDO=MONDO:0012923 MOI=AR CLASSIFICATION=Definitive DATE=2025-06-11 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=CAV1 DISEASE=lipodystrophy MONDO=MONDO:0006573 MOI=AD CLASSIFICATION=Limited DATE=2025-07-16 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=MFN2 DISEASE=multiple symmetric lipomatosis with partial lipodystrophy MONDO=MONDO:1060153 MOI=AR CLASSIFICATION=Definitive DATE=2025-09-10 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=LIPE DISEASE=LIPE-related familial partial lipodystrophy MONDO=MONDO:0014431 MOI=AR CLASSIFICATION=Definitive DATE=2025-12-30 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=ABCC8 DISEASE=hyperinsulinism MONDO=MONDO:0002177 MOI=AD CLASSIFICATION=Definitive DATE=2026-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=ABCC8 DISEASE=hyperinsulinemic hypoglycemia, familial, 1 MONDO=MONDO:0009734 MOI=AR CLASSIFICATION=Definitive DATE=2026-01-20 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=AKT2 DISEASE=AKT2-related familial partial lipodystrophy MONDO=MONDO:0019192 MOI=AD CLASSIFICATION=Limited DATE=2026-01-21 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=APPL1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Refuted DATE=2026-02-23 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=NEUROD1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AD CLASSIFICATION=Moderate DATE=2026-02-23 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=KCNJ11 DISEASE=hyperinsulinemic hypoglycemia, familial, 2 MONDO=MONDO:0011153 MOI=AR CLASSIFICATION=Definitive DATE=2026-03-03 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=AKT2 DISEASE=hypoinsulinemic hypoglycemia and body hemihypertrophy MONDO=MONDO:0009416 MOI=AD CLASSIFICATION=Definitive DATE=2026-03-06 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=INSR DISEASE=Donohue syndrome MONDO=MONDO:0009517 MOI=AR CLASSIFICATION=Definitive DATE=2026-04-08 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=GCK DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=SD CLASSIFICATION=Definitive DATE=2026-06-02 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=KCNJ11 DISEASE=hyperinsulinemic hypoglycemia, familial, 2 MONDO=MONDO:0011153 MOI=AD CLASSIFICATION=Limited DATE=2026-06-02 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=GCK DISEASE=hyperinsulinism due to glucokinase deficiency MONDO=MONDO:0011236 MOI=AD CLASSIFICATION=Definitive DATE=2026-06-17 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=INSR DISEASE=insulin-resistance syndrome type A MONDO=MONDO:0012520 MOI=AD CLASSIFICATION=Definitive DATE=2026-06-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=CIDEC DISEASE=CIDEC-related familial partial lipodystrophy MONDO=MONDO:0014098 MOI=AR CLASSIFICATION=Moderate DATE=2026-07-19 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=NEUROD1 DISEASE=monogenic diabetes MONDO=MONDO:0015967 MOI=AR CLASSIFICATION=Moderate DATE=2026-10-25 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   },
+   {
+    "quote": "GENE=PLIN1 DISEASE=PLIN1-related familial partial lipodystrophy MONDO=MONDO:0013478 MOI=AD CLASSIFICATION=Definitive DATE=2026-12-05 GCEP=Monogenic Diabetes Gene Curation Expert Panel",
+    "source": "clingen_gv"
+   }
+  ],
+  "specifications": [
+   {
+    "quote": "SPEC=GN017 GENE=HNF1A VERSION=3.1 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for HNF1A Version 3.1",
+    "source": "cspec_mdep"
+   },
+   {
+    "quote": "SPEC=GN085 GENE=HNF4A VERSION=4.0 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for HNF4A Version 4.0",
+    "source": "cspec_mdep"
+   },
+   {
+    "quote": "SPEC=GN086 GENE=GCK VERSION=3.1 STATUS=Released UPDATED=2025-10-10 LABEL=ClinGen Monogenic Diabetes Expert Panel Specifications to the ACMG/AMP Variant Interpretation Guidelines for GCK Version 3.1",
+    "source": "cspec_mdep"
+   }
+  ]
+ },
+ "clinical": {
+  "neonatal": {
+   "quote": "All infants diagnosed under 6 months should have genetic testing for a monogenic cause, regardless of islet autoantibody status.",
+   "source": "ispad2022"
+  },
+  "mody_scenario": {
+   "quote": "A family history of diabetes in a parent and first‐degree relatives of that affected parent in persons with diabetes who lack the characteristics of T1D and T2D",
+   "source": "ispad2022"
+  },
+  "no_autoantibodies": {
+   "quote": "Absence of islet autoantibodies, especially if checked at diagnosis.",
+   "source": "ispad2022"
+  },
+  "preserved_c_peptide": {
+   "quote": "Preserved β‐cell function, with low insulin requirements and detectable C‐peptide (either in blood or urine) over an extended partial remission phase (at least 5 years after diagnosis)",
+   "source": "ispad2022"
+  },
+  "obesity_not_exclusion": {
+   "quote": "highlighting the importance of considering a monogenic cause even when obesity may be present.",
+   "source": "ispad2022"
+  },
+  "referral": {
+   "quote": "Referral to a specialist in monogenic diabetes or an interested clinical genetics unit",
+   "source": "ispad2022"
+  }
+ }
+}

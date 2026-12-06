@@ -1,0 +1,94 @@
+# source: Sharp SA et al. 2019, Supplementary Data (Tables S1, S3, S4, S5, S6 and Fig. S2 legend).
+# doi: 10.2337/dc18-1785  pmcid: PMC6341291  pmid: 
+# retrieved: 2026-12-06
+# licence: http://www.diabetesjournals.org/content/licenseReaders may use this article as long as the work is properly cited, the use is educational and not for profit, and the work is not altered. More information is available at http://www.diabetesjournals.org/content/license.
+# rendering: lines are verbatim from the source, whitespace normalised
+# Excerpt only: the lines that back a curated value. The full source is not redistributed; see the DOI/URL.
+03:0X 03:02 0.154 rs9275490 0.987 7.99 2.08
+01:02 06:02 0.1437 rs17843689 0.968 4.02 1.39
+05:01 02:01 0.1314 rs9273369 0.998 3.54 1.26
+02:01 02:02 0.1108 rs17211699 0.985 1.62 0.48
+05:05 03:01 0.1106 rs9469200 0.975 0.97 -0.03
+01:0X 05:01 0.1088 rs10947332 0.994 0.63 -0.46
+03:0X 03:01 0.0648 rs1281935 0.882 0.53 -0.63
+01:03 06:03 0.0567 rs62406889 0.968 0.52 -0.65
+02:01 03:03 0.0366 rs28746898 0.955 0.47 -0.76
+04:01 04:02 0.0227 rs12527228 0.956 0.41 -0.89
+01:0X 05:03 0.0208 rs1794265 0.990 0.27 -1.31
+03:02 03:03 0.0079 rs9405117 0.956 0.24 -1.43
+01:02 06:09 0.0071 rs16822632 0.954 0.11 -2.21
+01:03 06:01 0.0066 rs117806464 0.986 0.09 -2.41
+05:01 02:01 03:0X 03:02 7.6E-23 37.80 3.63
+03:0X 03:01 01:0X 05:01 9.4E-23 22.99 3.14
+03:0X 03:02 03:0X 03:02 1.9E-20 10.06 2.31
+03:0X 03:01 03:0X 03:02 7.6E-19 8.70 2.16
+05:01 02:01 03:0X 03:01 8.1E-16 2.96 1.08
+03:0X 03:01 02:01 02:02 1.2E-10 2.90 1.06
+04:01 04:02 02:01 02:02 2.9E-09 1.84 0.61
+05:01 02:01 01:0X 05:01 5.7E-08 1.19 0.17
+05:01 02:01 02:01 02:02 1.7E-07 1.19 0.17
+05:01 02:01 05:01 02:01 2.9E-07 1.06 0.05
+01:02 06:02 01:02 06:02 5.9E-07 0.79 -0.24
+05:01 02:01 05:05 03:01 1.4E-06 0.60 -0.51
+05:01 02:01 01:03 06:03 1.7E-06 0.52 -0.65
+03:0X 03:02 01:03 06:03 2.9E-06 0.50 -0.69
+03:0X 03:01 03:0X 03:01 4.5E-06 0.42 -0.87
+03:02 03:03 03:0X 03:02 6.3E-05 0.32 -1.15
+03:0X 03:01 05:05 03:01 1.6E-04 0.23 -1.47
+05:01 02:01 01:02 06:02 2.6E-04 0.14 -1.94
+B*3906 rs540653847 5.94 1.78 GC 0.006
+XL9 Regulatory rs9271346 5.43 1.69 T 0.183
+BTNL2 Regulatory rs116522341 3.45 1.24 C 0.025
+Intergenic DRB1-DQA1 rs1281934 2.46 0.90 G 0.067
+DPB1*1501 rs2567287 2.31 0.84 A 0.009
+Intergenic BTNL2-DRA1 rs75658393 2.26 0.81 T 0.018
+A*2402 rs72848653 2.17 0.78 T 0.078
+A*2902 rs144530872 2.10 0.74 A 0.042
+Intergenic DRA1-DRB1 rs9269173 1.95 0.67 A 0.021
+A*0205 rs9500974 1.88 0.63 T 0.009
+C*0602 rs12189871 1.57 0.45 T 0.091
+A*0201 rs12153924 1.56 0.44 A 0.275
+B*1801 rs371250843 1.47 0.39 T 0.037
+A*0301 rs9259118 1.36 0.31 T 0.142
+DPB1*0301 rs559242105 1.27 0.24 CTA 0.117
+DPB1*0101 rs17214657 0.82 -0.19 C 0.064
+DPB1*0501 rs9378176 0.61 -0.49 G 0.023
+B*4403 rs2524277 0.55 -0.60 A 0.060
+DPB1*0402 rs6934289 0.51 -0.68 C 0.109
+B*4501 rs16899379 0.44 -0.83 A 0.006
+B*5701 rs149663102 0.39 -0.94 T 0.039
+INS rs3842753 2.29 0.83 G Internal
+PTPN22 rs2476601 1.89 0.64 A Onengut
+CTSH rs2289702 1.32 0.28 C Internal
+ATXN2 rs653178 1.30 0.26 C Onengut
+COBL rs4948088 1.30 0.26 C Winkler
+IL27 rs9924471 1.24 0.22 A Poicot
+ERBB3 rs4759229 1.24 0.22 A Internal
+PTPN2 rs1893217 1.21 0.19 G Onengut
+BACH2 rs72928038 1.20 0.18 A Onengut
+RNLS rs60888743 1.20 0.18 A Internal
+ITGB7 rs11170466 1.19 0.17 T Poicot
+UBASH3A rs9981624 1.19 0.17 C Interal
+CENPW rs9388489 1.17 0.16 A Onengut
+HORMAD2 rs5763779 1.16 0.15 A Internal
+PRKD2 rs425105 1.16 0.15 T Onengut
+RASGRP1 rs72727394 1.15 0.14 T Onengut
+ADAD1 rs17388568 1.13 0.12 A Poicot
+CD226 rs1615504 1.13 0.12 T Onengut
+COBL rs6476839 1.12 0.11 T Onengut
+IRF7 rs9585056 1.12 0.11 C Onengut
+C1QTNF6 rs229541 1.11 0.10 A Poicot
+SIRPG rs2281808 1.11 0.10 C Steck
+TAGAP rs1738074 0.92 -0.08 T Poicot
+MEG3 rs56994090 0.88 -0.13 C Onengut
+CLEC1 rs10492166 0.87 -0.14 A Poicot
+PTPN22 rs3024505 0.86 -0.15 A Onengut
+IFIH1 rs2111485 0.85 -0.16 A Onengut
+CTLA4 rs3087243 0.84 -0.17 A Onengut
+CLEC16A rs12708716 0.83 -0.19 G Poicot
+TYK2 rs144309607 0.67 -0.40 T Onengut
+IL2RA rs61839660 0.62 -0.48 T Onengut
+IL2RA rs41295121 0.49 -0.71 T Onengut
+For haplotypes with an interaction the beta is taken from Table S3, without an interaction it is scored independently for each haplotype of the pair.
+Minor allele corresponds to the presence of the indicated haplotype
+0.891 (0.875 - 0.906) 0.921 (0.907-0.935)

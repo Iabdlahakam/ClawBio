@@ -1,0 +1,293 @@
+{
+ "description": "Mutations applied to a copy of the diabetes-reclassifier skill, one at a time. Each replaces `old` (which must occur exactly once in `file`) with `new`. A mutation is killed when the skill's own test suite then fails.",
+ "mutations": [
+  {
+   "id": "M01",
+   "rule": "strand_guessing",
+   "file": "dbr_genotype.py",
+   "old": "return Resolution(\"ok\", d_fwd, \"either\") if d_fwd == d_rev else Resolution(\"ambiguous_strand\", None, None)",
+   "new": "return Resolution(\"ok\", d_fwd, \"either\")",
+   "description": "A call valid on both strands is accepted as forward even when the strands give different dosages."
+  },
+  {
+   "id": "M02",
+   "rule": "strand_not_flipped",
+   "file": "dbr_genotype.py",
+   "old": "        return Resolution(\"ok\", d_rev, \"flipped\")",
+   "new": "        return Resolution(\"ok\", d_fwd, \"flipped\")",
+   "description": "An opposite-strand call is recognised but counted on the forward strand."
+  },
+  {
+   "id": "M03",
+   "rule": "allele_mismatch_accepted",
+   "file": "dbr_genotype.py",
+   "old": "        if not all(a in pair for a in seen):\n            return Resolution(\"allele_mismatch\", None, None)",
+   "new": "        if False:\n            return Resolution(\"allele_mismatch\", None, None)",
+   "description": "A VCF genotype whose alleles are not the panel's alleles is counted anyway."
+  },
+  {
+   "id": "M04",
+   "rule": "array_assumed_reference",
+   "file": "dbr_genotype.py",
+   "old": "elif assume_reference_if_absent and parsed.kind == \"vcf\":",
+   "new": "elif assume_reference_if_absent:",
+   "description": "An absent array row is assumed homozygous reference (valid for VCF only)."
+  },
+  {
+   "id": "M05",
+   "rule": "ancestry_posterior_floor_removed",
+   "file": "dbr_gate.py",
+   "old": "POSTERIOR_FLOOR = 0.9",
+   "new": "POSTERIOR_FLOOR = 0.0",
+   "description": "A low-confidence inferred ancestry is accepted."
+  },
+  {
+   "id": "M06",
+   "rule": "african_ancestry_reported",
+   "file": "dbr_gate.py",
+   "old": "        trace.append(\"source: 'possibly less so in Africans'; limitation to European cohorts\")\n        return {\"verdict\": \"ABSTAIN\"",
+   "new": "        trace.append(\"source: 'possibly less so in Africans'; limitation to European cohorts\")\n        return {\"verdict\": \"REPORT\"",
+   "description": "A score is reported for African ancestry, which the source does not support."
+  },
+  {
+   "id": "M07",
+   "rule": "hispanic_centile_reported",
+   "file": "dbr_gate.py",
+   "old": "return {\"verdict\": \"RAW_ONLY\", \"reason_code\": \"DIRECTIONAL_ONLY\", \"trace\": trace}",
+   "new": "return {\"verdict\": \"REPORT\", \"reason_code\": \"DIRECTIONAL_ONLY\", \"trace\": trace}",
+   "description": "A calibrated centile is allowed where the source prints no calibration."
+  },
+  {
+   "id": "M08",
+   "rule": "partition_any_ancestry",
+   "file": "dbr_gate.py",
+   "old": "    trace.append(f\"source: loci and cluster weights come from mostly European data; no evidence for {sp}\")\n    return {\"verdict\": \"ABSTAIN\"",
+   "new": "    trace.append(f\"source: loci and cluster weights come from mostly European data; no evidence for {sp}\")\n    return {\"verdict\": \"REPORT\"",
+   "description": "The partitioned score is reported for non-European ancestry."
+  },
+  {
+   "id": "M09",
+   "rule": "array_screened",
+   "file": "dbr_gate.py",
+   "old": "if kind == \"array\":",
+   "new": "if kind == \"never\":",
+   "description": "A monogenic screen is run on array data."
+  },
+  {
+   "id": "M10",
+   "rule": "refuted_genes_not_listed",
+   "file": "dbr_monogenic.py",
+   "old": "out[\"excluded_refuted_genes\"] = sorted(g for g in refuted if g in ensembl[\"genes\"])",
+   "new": "out[\"excluded_refuted_genes\"] = []",
+   "description": "Genes ClinGen has refuted are no longer excluded."
+  },
+  {
+   "id": "M11",
+   "rule": "classification_rederived",
+   "file": "dbr_monogenic.py",
+   "old": "\"classification\": hit[\"classification\"],",
+   "new": "\"classification\": \"Pathogenic\",",
+   "description": "The expert panel's classification is replaced by a re-derived one."
+  },
+  {
+   "id": "M12",
+   "rule": "strand_flip_not_matched",
+   "file": "dbr_monogenic.py",
+   "old": "hit, flipped = idx.get((build, rec.chrom, pos, COMP[d], COMP[i])), True",
+   "new": "hit, flipped = None, False",
+   "description": "An opposite-strand substitution no longer matches its expert-panel record."
+  },
+  {
+   "id": "M13",
+   "rule": "build_conflict_ignored",
+   "file": "dbr_monogenic.py",
+   "old": "if counts[declared] == 0 and counts[other] > 0:",
+   "new": "if False:",
+   "description": "A file whose declared build contradicts its positions is screened anyway."
+  },
+  {
+   "id": "M14",
+   "rule": "expert_panel_record_dropped_for_vus",
+   "file": "dbr_monogenic.py",
+   "old": "if hit is None:\n                out[\"unclassified_sites\"] += 1",
+   "new": "if hit is None or hit[\"classification\"] == \"Uncertain significance\":\n                out[\"unclassified_sites\"] += 1",
+   "description": "An expert-panel record of uncertain significance is silently dropped."
+  },
+  {
+   "id": "M15",
+   "rule": "protective_allele_read_literally",
+   "file": "dbr_t1d.py",
+   "old": "known.append(w * ((2 - d) if t.scored == \"other\" else d))",
+   "new": "known.append(w * d)",
+   "description": "The risk allele of a protective-beta SNP is read as the listed allele."
+  },
+  {
+   "id": "M16",
+   "rule": "unmeasured_lower_bound_ignored",
+   "file": "dbr_t1d.py",
+   "old": "lo_add.append(min(0.0, 2 * w))",
+   "new": "lo_add.append(0.0)",
+   "description": "A missing variant no longer widens the interval downward."
+  },
+  {
+   "id": "M17",
+   "rule": "unmeasured_upper_bound_ignored",
+   "file": "dbr_t1d.py",
+   "old": "hi_add.append(max(0.0, 2 * w))",
+   "new": "hi_add.append(0.0)",
+   "description": "A missing variant no longer widens the interval upward."
+  },
+  {
+   "id": "M18",
+   "rule": "missing_drdq_scored",
+   "file": "dbr_t1d.py",
+   "old": "if h.beta is None or h.effect_allele is None or d is None:",
+   "new": "if h.beta is None or h.effect_allele is None:\n            d = d or 0\n        if False:",
+   "description": "A missing DR-DQ tag is read as absent and the score is produced anyway."
+  },
+  {
+   "id": "M19",
+   "rule": "centile_strict_lower",
+   "file": "dbr_t1d.py",
+   "old": "if g.grs2 <= lo:",
+   "new": "if g.grs2 < lo:",
+   "description": "A score exactly at a published grid value is placed below it."
+  },
+  {
+   "id": "M20",
+   "rule": "partition_dominance_without_separation",
+   "file": "dbr_partition.py",
+   "old": "if all(lo_top > o for o in others):",
+   "new": "if True:",
+   "description": "A dominant process is named whatever the other intervals are."
+  },
+  {
+   "id": "M21",
+   "rule": "partition_cutoff_removed",
+   "file": "dbr_partition.py",
+   "old": "if w is None or cutoff is None or w < cutoff:",
+   "new": "if w is None or cutoff is None:",
+   "description": "Variants below the published weight cutoff contribute."
+  },
+  {
+   "id": "M22",
+   "rule": "source_quote_not_checked",
+   "file": "dbr_sources.py",
+   "old": "if quote not in src:",
+   "new": "if False:",
+   "description": "A curated quote is accepted without being found in the saved source."
+  },
+  {
+   "id": "M23",
+   "rule": "source_hash_not_checked",
+   "file": "dbr_sources.py",
+   "old": "if digest != meta[\"sha256\"]:",
+   "new": "if False:",
+   "description": "A changed excerpt file is accepted."
+  },
+  {
+   "id": "M24",
+   "rule": "source_column_not_checked",
+   "file": "dbr_sources.py",
+   "old": "if tok != expected:\n                return \"column_mismatch\"",
+   "new": "if False:\n                return \"column_mismatch\"",
+   "description": "A string column of a table row is not checked."
+  },
+  {
+   "id": "M25",
+   "rule": "neonatal_threshold_widened",
+   "file": "dbr_clinical.py",
+   "old": "c.age_at_diagnosis < 0.5",
+   "new": "c.age_at_diagnosis < 5",
+   "description": "The neonatal rule fires for any child under 5."
+  },
+  {
+   "id": "M26",
+   "rule": "obesity_suppresses_mody_rule",
+   "file": "dbr_clinical.py",
+   "old": "if c.autoantibodies == \"negative\" and (",
+   "new": "if c.autoantibodies == \"negative\" and (c.bmi is None or c.bmi < 30) and (",
+   "description": "A high BMI removes the monogenic recommendation."
+  },
+  {
+   "id": "M27",
+   "rule": "priority_order_swapped",
+   "file": "dbr_clinical.py",
+   "old": "RULE_ORDER = [\"CONFIRM_VARIANT\", \"CONFIRM_MONOGENIC_TESTING_NEONATAL\",",
+   "new": "RULE_ORDER = [\"CONFIRM_MONOGENIC_TESTING_NEONATAL\", \"CONFIRM_VARIANT\",",
+   "description": "The generic neonatal rule outranks a concrete expert-panel variant."
+  },
+  {
+   "id": "M28",
+   "rule": "unverified_rule_fires",
+   "file": "dbr_clinical.py",
+   "old": "if basis and not all(b[\"verified\"] for b in basis):",
+   "new": "if False:",
+   "description": "A rule fires although its source sentence was withheld."
+  },
+  {
+   "id": "M29",
+   "rule": "vus_is_a_finding",
+   "file": "dbr_clinical.py",
+   "old": "if f[\"classification\"] in (\"Pathogenic\", \"Likely pathogenic\")",
+   "new": "if f[\"classification\"] in (\"Pathogenic\", \"Likely pathogenic\", \"Uncertain significance\")",
+   "description": "A variant of uncertain significance is recommended for confirmation."
+  },
+  {
+   "id": "M30",
+   "rule": "medicine_advice_added",
+   "file": "dbr_clinical.py",
+   "old": "\"text\": \"No further classification test is prioritised by these inputs.\"",
+   "new": "\"text\": \"No further classification test is prioritised by these inputs. Consider starting metformin.\"",
+   "description": "A recommendation mentions starting a medicine."
+  },
+  {
+   "id": "M31",
+   "rule": "abstain_still_scores",
+   "file": "diabetes_reclassifier.py",
+   "old": "    if gate[\"verdict\"] == \"ABSTAIN\":\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "new": "    if False:\n        out[\"withheld_reason\"] = \"Abstained: no score is computed or shown.\"",
+   "description": "The type 1 score is computed and shown after an ABSTAIN."
+  },
+  {
+   "id": "M32",
+   "rule": "raw_only_gets_centile",
+   "file": "diabetes_reclassifier.py",
+   "old": "            if gate[\"verdict\"] == \"REPORT\":\n                out[\"centile\"]",
+   "new": "            if True:\n                out[\"centile\"]",
+   "description": "A population centile is shown when only the raw score is allowed."
+  },
+  {
+   "id": "M33",
+   "rule": "empty_panel_scored",
+   "file": "diabetes_reclassifier.py",
+   "old": "elif observed == 0:",
+   "new": "elif False:",
+   "description": "A genome with no panel variants is scored as a reference genome."
+  },
+  {
+   "id": "M34",
+   "rule": "absolute_input_path_recorded",
+   "file": "diabetes_reclassifier.py",
+   "old": "\"input_file\": input_path.name,",
+   "new": "\"input_file\": str(input_path),",
+   "description": "The input's absolute path is written to an output."
+  },
+  {
+   "id": "M35",
+   "rule": "strand_leaks_into_result",
+   "file": "diabetes_reclassifier.py",
+   "old": "if k != \"strand_flipped\"} for f in mono_full[\"findings\"]]",
+   "new": "if True} for f in mono_full[\"findings\"]]",
+   "description": "Strand information leaks into result.json, so the same person differs by strand."
+  },
+  {
+   "id": "M36",
+   "rule": "disclaimer_dropped",
+   "file": "dbr_report.py",
+   "old": "b.append((\"p\", DISCLAIMER))",
+   "new": "b.append((\"p\", \"\"))",
+   "description": "The report omits the ClawBio disclaimer."
+  }
+ ]
+}

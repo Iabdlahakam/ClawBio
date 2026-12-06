@@ -610,6 +610,16 @@ SKILLS = {
         "no_input_required": True,
         "accepts_genotypes": False,  # needs a genotype FILE (23andMe, AncestryDNA or VCF), not a genotype dict
     },
+    "diabetes-reclass": {
+        "script": SKILLS_DIR / "diabetes-reclassifier" / "diabetes_reclassifier.py",
+        "demo_args": ["--demo"],
+        "description": "Diabetes reclassifier: type 1 genetic risk score (GRS2) with interval and published centile bracket, ClinGen MDEP monogenic diabetes screen (VCF only, expert-panel classifications returned unchanged), partitioned polygenic scores, and one prioritised confirm-next recommendation; abstains where the ancestry is unsupported; never advises on medicines",
+        "allowed_extra_flags": {
+            "--age-at-diagnosis", "--bmi", "--autoantibodies", "--c-peptide", "--family-history", "--diabetes-duration-years", "--self-reported-ancestry",
+        },
+        "no_input_required": True,
+        "accepts_genotypes": False,  # needs a genotype FILE (VCF or 23andMe / AncestryDNA), not a genotype dict
+    },
     "clinpgx": {
         "script": SKILLS_DIR / "clinpgx" / "clinpgx.py",
         "demo_args": ["--demo"],

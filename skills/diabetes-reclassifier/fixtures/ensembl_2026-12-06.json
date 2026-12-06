@@ -1,0 +1,3496 @@
+{
+ "retrieved": "2026-12-06",
+ "source": "Ensembl REST (rest.ensembl.org GRCh38; grch37.rest.ensembl.org GRCh37): /variation/human?pops=1 and /lookup/symbol",
+ "variants": {
+  "rs2334499": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 1696849,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 1675619,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.573559,
+    "T": 0.426441
+   }
+  },
+  "rs17211699": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32626037,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32658260,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.904573,
+    "T": 0.095427
+   }
+  },
+  "rs2925979": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 81534790,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 81501185,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.28827,
+    "C": 0.71173
+   }
+  },
+  "rs2184061": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 22061562,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 22061563,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.397614,
+    "A": 0.602386
+   }
+  },
+  "rs1552224": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 72433098,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 72722053,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.150099,
+    "A": 0.849901
+   }
+  },
+  "rs11257655": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 12307894,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 12265895,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.77336,
+    "T": 0.22664
+   }
+  },
+  "rs1281935": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32583820,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32616043,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.947316,
+    "T": 0.052684
+   }
+  },
+  "rs10842994": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 27965150,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 27812217,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.792247,
+    "T": 0.207753
+   }
+  },
+  "rs12454712": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 60845884,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 63178651,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.614314,
+    "C": 0.385686
+   }
+  },
+  "rs11227234": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 65365171,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 65597700,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.255467,
+    "G": 0.744533
+   }
+  },
+  "rs10923931": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 120517959,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 119975336,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.109344,
+    "G": 0.890656
+   }
+  },
+  "rs229541": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 37591318,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 37195278,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.575547,
+    "A": 0.424453
+   }
+  },
+  "rs16822632": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32411712,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32443935,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.992048,
+    "A": 0.007952
+   }
+  },
+  "rs2191349": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 15064309,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 15024684,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.49503,
+    "T": 0.50497
+   }
+  },
+  "rs2476601": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 114377568,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 113834946,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.905567,
+    "A": 0.094433
+   }
+  },
+  "rs1111875": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 94462882,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 92703125,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.575547,
+    "T": 0.424453
+   }
+  },
+  "rs10840595": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2231273,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2210043,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.842942,
+    "T": 0.157058
+   }
+  },
+  "rs15563": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 47005193,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 48927831,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.441352,
+    "G": 0.558648
+   }
+  },
+  "rs11708067": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 123065778,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 123346931,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.829026,
+    "G": 0.170974
+   }
+  },
+  "rs2237892": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2839751,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2818521,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.937376,
+    "T": 0.062624
+   }
+  },
+  "rs2524277": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31407579,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31439802,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.06163,
+    "G": 0.93837
+   }
+  },
+  "rs116522341": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32367697,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32399920,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.961233,
+    "G": 0.038767
+   }
+  },
+  "rs2820443": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 219753509,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 219580167,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.286282,
+    "T": 0.713718
+   }
+  },
+  "rs1802295": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 70931474,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 69171718,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.710736,
+    "T": 0.289264
+   }
+  },
+  "rs3132524": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31136714,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31168937,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.780318,
+    "T": 0.219682
+   }
+  },
+  "rs12899811": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 91544076,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 91000846,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.306163,
+    "A": 0.693837
+   }
+  },
+  "rs10492166": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 9885999,
+    "allele_string": "G/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 9733403,
+    "allele_string": "G/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.503976,
+    "A": 0.496024
+   }
+  },
+  "rs16996148": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 19658472,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 19547663,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.925447,
+    "T": 0.074553
+   }
+  },
+  "rs1359790": {
+   "GRCh37": {
+    "chrom": "13",
+    "pos": 80717156,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "13",
+    "pos": 80143021,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.732604,
+    "A": 0.267396
+   }
+  },
+  "rs2296172": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 39835817,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 39370145,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.805169,
+    "G": 0.194831
+   }
+  },
+  "rs1615504": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 67526644,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 69859408,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.478131,
+    "C": 0.521869
+   }
+  },
+  "rs10886471": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 121149403,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 119389891,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.477137,
+    "C": 0.522863
+   }
+  },
+  "rs233449": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2843803,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2822573,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.740557,
+    "A": 0.259443
+   }
+  },
+  "rs12708716": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 11179873,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 11086016,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.358847,
+    "A": 0.641153
+   }
+  },
+  "rs2796441": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 84308948,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 81694033,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.584493,
+    "A": 0.415507
+   }
+  },
+  "rs3087243": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 204738919,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 203874196,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.529821,
+    "A": 0.470179
+   }
+  },
+  "rs2281808": {
+   "GRCh37": {
+    "chrom": "20",
+    "pos": 1610551,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "20",
+    "pos": 1629905,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.657058,
+    "T": 0.342942
+   }
+  },
+  "rs11170466": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 53585859,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 53192075,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.937376,
+    "T": 0.062624
+   }
+  },
+  "rs10203174": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 43690030,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 43462891,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.904573,
+    "T": 0.095427
+   }
+  },
+  "rs12153924": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29914089,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29946312,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.312127,
+    "G": 0.687873
+   }
+  },
+  "rs11063069": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 4374373,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 4265207,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.798211,
+    "G": 0.201789
+   }
+  },
+  "rs11065756": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 111338794,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 110900990,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.075547,
+    "C": 0.924453
+   }
+  },
+  "rs3024505": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 206939904,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 206766559,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.832008,
+    "A": 0.167992
+   }
+  },
+  "rs2421016": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 124167512,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 122407996,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.465209,
+    "C": 0.534791
+   }
+  },
+  "rs10146997": {
+   "GRCh37": {
+    "chrom": "14",
+    "pos": 79945162,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "14",
+    "pos": 79478819,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.790258,
+    "G": 0.209742
+   }
+  },
+  "rs1106240": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 123626982,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 123142435,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.776342,
+    "C": 0.223658
+   }
+  },
+  "rs10758593": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 4292083,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 4292083,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.442346,
+    "G": 0.557654
+   }
+  },
+  "rs1800961": {
+   "GRCh37": {
+    "chrom": "20",
+    "pos": 43042364,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "20",
+    "pos": 44413724,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.963221,
+    "T": 0.036779
+   }
+  },
+  "rs2307111": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 75003678,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 75707853,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.604374,
+    "C": 0.395626
+   }
+  },
+  "rs10757282": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 22133984,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 22133985,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.562624,
+    "C": 0.437376
+   }
+  },
+  "rs17106184": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 50909985,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 50444313,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.903579,
+    "A": 0.096421
+   }
+  },
+  "rs1738074": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 159465977,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 159044945,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.5666,
+    "T": 0.4334
+   }
+  },
+  "rs340874": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 214159256,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 213985913,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.530815,
+    "T": 0.469185
+   }
+  },
+  "rs1371135": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 90391270,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 89848038,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.732604,
+    "T": 0.267396
+   }
+  },
+  "rs2567287": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33049185,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33081408,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.992048,
+    "A": 0.007952
+   }
+  },
+  "rs1801282": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 12393125,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 12351626,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.120278,
+    "C": 0.879722
+   }
+  },
+  "rs10830961": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 92694757,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 92961591,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.419483,
+    "A": 0.580517
+   }
+  },
+  "rs231361": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2691500,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2670270,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.243539,
+    "G": 0.756461
+   }
+  },
+  "rs17265513": {
+   "GRCh37": {
+    "chrom": "20",
+    "pos": 39832628,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "20",
+    "pos": 41203988,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.805169,
+    "C": 0.194831
+   }
+  },
+  "rs2111485": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 163110536,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 162254026,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.397614,
+    "G": 0.602386
+   }
+  },
+  "rs17584499": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 8879118,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 8879118,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.816103,
+    "T": 0.183897
+   }
+  },
+  "rs10276674": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 14922007,
+    "allele_string": "T/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 14882382,
+    "allele_string": "T/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.176938,
+    "T": 0.823062
+   }
+  },
+  "rs28746898": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32648594,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32680817,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.961233,
+    "G": 0.038767
+   }
+  },
+  "rs10503669": {
+   "GRCh37": {
+    "chrom": "8",
+    "pos": 19847690,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "8",
+    "pos": 19990179,
+    "allele_string": "C/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.129225,
+    "C": 0.870775
+   }
+  },
+  "rs1182397": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 157031407,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 157238713,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.829026,
+    "T": 0.170974
+   }
+  },
+  "rs10219509": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 4300809,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 4191643,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.177932,
+    "T": 0.822068
+   }
+  },
+  "rs1281934": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32584382,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32616605,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.970179,
+    "G": 0.029821
+   }
+  },
+  "rs243021": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 60584819,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 60357684,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.447316,
+    "G": 0.552684
+   }
+  },
+  "rs16861329": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 186666461,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 186948673,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.133201,
+    "C": 0.866799
+   }
+  },
+  "rs12970134": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 57884750,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 60217517,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.732604,
+    "A": 0.267396
+   }
+  },
+  "rs17214657": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33047173,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33079396,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.957256,
+    "C": 0.042744
+   }
+  },
+  "rs10811661": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 22134094,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 22134095,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.167992,
+    "T": 0.832008
+   }
+  },
+  "rs17676067": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 9791375,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 9888058,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.276342,
+    "T": 0.723658
+   }
+  },
+  "rs16899379": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31343267,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31375490,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.994036,
+    "A": 0.005964
+   }
+  },
+  "rs2261181": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 66212318,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 65818538,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.882704,
+    "T": 0.117296
+   }
+  },
+  "rs35658696": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 102338811,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 103003107,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.960239,
+    "G": 0.039761
+   }
+  },
+  "rs10947332": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32677440,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32709663,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.136183,
+    "G": 0.863817
+   }
+  },
+  "rs12527228": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32679992,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32712215,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.94334,
+    "T": 0.05666
+   }
+  },
+  "rs36608": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 30342191,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 29946202,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.937376,
+    "G": 0.062624
+   }
+  },
+  "rs1996546": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 185714289,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 184793135,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.868787,
+    "T": 0.131213
+   }
+  },
+  "rs12025518": {
+   "GRCh37": {
+    "chrom": "1",
+    "pos": 154340789,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "1",
+    "pos": 154368313,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.249503,
+    "A": 0.750497
+   }
+  },
+  "rs117806464": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32626447,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32658670,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.997018,
+    "A": 0.002982
+   }
+  },
+  "rs12571751": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 80942631,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 79182874,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.450298,
+    "A": 0.549702
+   }
+  },
+  "rs1794265": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32674737,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32706960,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": null
+  },
+  "rs12189871": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31251924,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31284147,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.90159,
+    "T": 0.09841
+   }
+  },
+  "rs13389219": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 165528876,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 164672366,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.564612,
+    "T": 0.435388
+   }
+  },
+  "rs2866367": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 80365745,
+    "allele_string": "T/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 80073403,
+    "allele_string": "T/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.66998,
+    "T": 0.33002
+   }
+  },
+  "rs2032844": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 46847364,
+    "allele_string": "C/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 48770002,
+    "allele_string": "C/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.244533,
+    "C": 0.755467
+   }
+  },
+  "rs149663102": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31344183,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31376406,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "GGGG": 0.04175,
+    "GGGGG": 0.95825
+   }
+  },
+  "rs2074356": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 112645401,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 112207597,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 1
+   }
+  },
+  "rs17388568": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 123329362,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 122408207,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.707753,
+    "A": 0.292247
+   }
+  },
+  "rs2289702": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 79237293,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 78944951,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.105368,
+    "C": 0.894632
+   }
+  },
+  "rs144530872": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29863887,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29896110,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.044732,
+    "G": 0.955268
+   }
+  },
+  "rs17843689": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32622047,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32654270,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.166004,
+    "C": 0.833996
+   }
+  },
+  "rs144309607": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 10492274,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 10381598,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.969185,
+    "T": 0.030815
+   }
+  },
+  "rs2943641": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 227093745,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 226229029,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.373757,
+    "C": 0.626243
+   }
+  },
+  "rs2276853": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 47282303,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 47240813,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.400596,
+    "A": 0.599404
+   }
+  },
+  "rs1496653": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 23454790,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 23413299,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.22167,
+    "A": 0.77833
+   }
+  },
+  "rs17791513": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 81905590,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 79290675,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.939364,
+    "G": 0.060636
+   }
+  },
+  "rs1893217": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 12809340,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 12809341,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.141153,
+    "A": 0.858847
+   }
+  },
+  "rs9585056": {
+   "GRCh37": {
+    "chrom": "13",
+    "pos": 100081766,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "13",
+    "pos": 99429512,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.234592,
+    "T": 0.765408
+   }
+  },
+  "rs6808574": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 187740523,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 188022735,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.605368,
+    "T": 0.394632
+   }
+  },
+  "rs9378176": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33049309,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33081532,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.976143,
+    "G": 0.023857
+   }
+  },
+  "rs3843467": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 55856375,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 56560548,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.191849,
+    "G": 0.808151
+   }
+  },
+  "rs4759229": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 56474480,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 56080696,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.335984,
+    "G": 0.664016
+   }
+  },
+  "rs384037": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2912553,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2891323,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.455268,
+    "A": 0.544732
+   }
+  },
+  "rs9273369": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32626484,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32658707,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.102386,
+    "T": 0.897614
+   }
+  },
+  "rs3734621": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 39304211,
+    "allele_string": "A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 39336435,
+    "allele_string": "A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.035785,
+    "A": 0.964215
+   }
+  },
+  "rs9275490": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32673385,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32705608,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": null
+  },
+  "rs6819243": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 1293245,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 1299457,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.028827,
+    "T": 0.971173
+   }
+  },
+  "rs371250843": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31324737,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31356960,
+    "allele_string": "GGGGG/GGGG/GGGGGG",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "GGGGG": 0.962227,
+    "GGGG": 0.037773
+   }
+  },
+  "rs4430796": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 36098040,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 37738049,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.524851,
+    "G": 0.475149
+   }
+  },
+  "rs9891146": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 65988049,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 67991933,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.271372,
+    "C": 0.728628
+   }
+  },
+  "rs4502156": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 62383155,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 62090956,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.418489,
+    "T": 0.581511
+   }
+  },
+  "rs4402960": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 185511687,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 185793899,
+    "allele_string": "G/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.695825,
+    "T": 0.304175
+   }
+  },
+  "rs738409": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 44324727,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 43928847,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.774354,
+    "G": 0.225646
+   }
+  },
+  "rs6934289": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33044956,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33077179,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.11829,
+    "T": 0.88171
+   }
+  },
+  "rs780094": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 27741237,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 27518370,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.410537,
+    "C": 0.589463
+   }
+  },
+  "rs6723108": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 135479980,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 134722410,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.652087,
+    "G": 0.347913
+   }
+  },
+  "rs4812829": {
+   "GRCh37": {
+    "chrom": "20",
+    "pos": 42989267,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "20",
+    "pos": 44360627,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.16004,
+    "G": 0.83996
+   }
+  },
+  "rs864745": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 28180556,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 28140937,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.519881,
+    "T": 0.480119
+   }
+  },
+  "rs3786897": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 33893008,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 33402102,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.597416,
+    "G": 0.402584
+   }
+  },
+  "rs9388489": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 126698719,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 126377573,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.549702,
+    "G": 0.450298
+   }
+  },
+  "rs702634": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 53271420,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 53975590,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.306163,
+    "A": 0.693837
+   }
+  },
+  "rs7903146": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 114758349,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 112998590,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.682903,
+    "T": 0.317097
+   }
+  },
+  "rs72848653": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29836602,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29868825,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.910537,
+    "T": 0.089463
+   }
+  },
+  "rs9921586": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 75245003,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 75211105,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.895626,
+    "T": 0.104374
+   }
+  },
+  "rs72928038": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 90976768,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 90267049,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.82008,
+    "A": 0.17992
+   }
+  },
+  "rs8108269": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 46158513,
+    "allele_string": "T/A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 45655255,
+    "allele_string": "T/A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.295229,
+    "T": 0.704771
+   }
+  },
+  "rs4948088": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 51027194,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 50959497,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.026839,
+    "C": 0.973161
+   }
+  },
+  "rs62406889": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32672214,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32704437,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.06163,
+    "G": 0.93837
+   }
+  },
+  "rs540653847": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 31274794,
+    "allele_string": "CC/CCC",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 31307017,
+    "allele_string": "CC/CCC",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "CC": 0.99503,
+    "CCC": 0.00497
+   }
+  },
+  "rs7178572": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 77747190,
+    "allele_string": "A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 77454848,
+    "allele_string": "A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.692843,
+    "A": 0.307157
+   }
+  },
+  "rs3736505": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 43876435,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 43854885,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.678926,
+    "G": 0.321074
+   }
+  },
+  "rs9500974": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29728253,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29760476,
+    "allele_string": "G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.993042,
+    "T": 0.006958
+   }
+  },
+  "rs9469200": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32603212,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32635435,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.102386,
+    "T": 0.897614
+   }
+  },
+  "rs516946": {
+   "GRCh37": {
+    "chrom": "8",
+    "pos": 41519248,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "8",
+    "pos": 41661730,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.769384,
+    "T": 0.230616
+   }
+  },
+  "rs7572857": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 65296798,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 65069664,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.829026,
+    "A": 0.170974
+   }
+  },
+  "rs665268": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 40722029,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 42570011,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.265408,
+    "A": 0.734592
+   }
+  },
+  "rs3996352": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 130444934,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 130760175,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.55169,
+    "G": 0.44831
+   }
+  },
+  "rs505922": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 136149229,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 133273813,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.367793,
+    "T": 0.632207
+   }
+  },
+  "rs391300": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 2216258,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 2312964,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.614314,
+    "T": 0.385686
+   }
+  },
+  "rs9924471": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 28591530,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 28580209,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.851889,
+    "A": 0.148111
+   }
+  },
+  "rs4457053": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 76424949,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 77129124,
+    "allele_string": "G/A/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.66998,
+    "G": 0.33002
+   }
+  },
+  "rs7957197": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 121460686,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 121022883,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.198807,
+    "T": 0.801193
+   }
+  },
+  "rs5763779": {
+   "GRCh37": {
+    "chrom": "22",
+    "pos": 30504652,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "22",
+    "pos": 30108663,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.615308,
+    "A": 0.384692
+   }
+  },
+  "rs3764002": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 108618630,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 108224853,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.259443,
+    "C": 0.740557
+   }
+  },
+  "rs61839660": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 6094697,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 6052734,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.069583,
+    "C": 0.930417
+   }
+  },
+  "rs831571": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 64048297,
+    "allele_string": "T/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 64062621,
+    "allele_string": "T/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.792247,
+    "T": 0.207753
+   }
+  },
+  "rs9552911": {
+   "GRCh37": {
+    "chrom": "13",
+    "pos": 23864657,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "13",
+    "pos": 23290518,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 1
+   }
+  },
+  "rs7127082": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 68822023,
+    "allele_string": "G/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 69054555,
+    "allele_string": "G/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.208748,
+    "G": 0.791252
+   }
+  },
+  "rs9271775": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32594328,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32626551,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.181909,
+    "T": 0.818091
+   }
+  },
+  "rs3802177": {
+   "GRCh37": {
+    "chrom": "8",
+    "pos": 118185025,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "8",
+    "pos": 117172786,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.7167,
+    "A": 0.2833
+   }
+  },
+  "rs9981624": {
+   "GRCh37": {
+    "chrom": "21",
+    "pos": 43825722,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "21",
+    "pos": 42405613,
+    "allele_string": "G/A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.305169,
+    "G": 0.694831
+   }
+  },
+  "rs459193": {
+   "GRCh37": {
+    "chrom": "5",
+    "pos": 55806751,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "5",
+    "pos": 56510924,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.708748,
+    "A": 0.291252
+   }
+  },
+  "rs9948462": {
+   "GRCh37": {
+    "chrom": "18",
+    "pos": 7076836,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "18",
+    "pos": 7076837,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.372763,
+    "C": 0.627237
+   }
+  },
+  "rs6813195": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 153520475,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 152599323,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.291252,
+    "C": 0.708748
+   }
+  },
+  "rs9470794": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 38106844,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 38139068,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.905567,
+    "C": 0.094433
+   }
+  },
+  "rs559242105": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 33071028,
+    "allele_string": "TATATATA/TATATATATA/TATATATATATA",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 33103251,
+    "allele_string": "TATATATA/TATATATATA/TATATATATATA",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "TATATATATA": 0.171968,
+    "TATATATA": 0.828032
+   }
+  },
+  "rs4746890": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 71470390,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 69710634,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.792247,
+    "C": 0.207753
+   }
+  },
+  "rs56994090": {
+   "GRCh37": {
+    "chrom": "14",
+    "pos": 101306447,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "14",
+    "pos": 100840110,
+    "allele_string": "T/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.40159,
+    "T": 0.59841
+   }
+  },
+  "rs4407733": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 137299152,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 136978015,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.510934,
+    "G": 0.489066
+   }
+  },
+  "rs5215": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 17408630,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 17387083,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.647117,
+    "C": 0.352883
+   }
+  },
+  "rs72727394": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 38847022,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 38554821,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.801193,
+    "T": 0.198807
+   }
+  },
+  "rs4607517": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 44235668,
+    "allele_string": "G/A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 44196069,
+    "allele_string": "G/A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.824056,
+    "A": 0.175944
+   }
+  },
+  "rs563": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 139296485,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 136402033,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.766402,
+    "G": 0.233598
+   }
+  },
+  "rs8068804": {
+   "GRCh37": {
+    "chrom": "17",
+    "pos": 3985864,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "17",
+    "pos": 4082570,
+    "allele_string": "G/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.678926,
+    "A": 0.321074
+   }
+  },
+  "rs7403531": {
+   "GRCh37": {
+    "chrom": "15",
+    "pos": 38822905,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "15",
+    "pos": 38530704,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.2167,
+    "C": 0.7833
+   }
+  },
+  "rs791595": {
+   "GRCh37": {
+    "chrom": "7",
+    "pos": 127862802,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "pos": 128222749,
+    "allele_string": "A/C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.177932,
+    "G": 0.822068
+   }
+  },
+  "rs7845219": {
+   "GRCh37": {
+    "chrom": "8",
+    "pos": 95937502,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "8",
+    "pos": 94925274,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.473161,
+    "C": 0.526839
+   }
+  },
+  "rs6795735": {
+   "GRCh37": {
+    "chrom": "3",
+    "pos": 64705365,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "pos": 64719689,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.564612,
+    "T": 0.435388
+   }
+  },
+  "rs9502570": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 7258617,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 7258384,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.275348,
+    "C": 0.724652
+   }
+  },
+  "rs6742799": {
+   "GRCh37": {
+    "chrom": "2",
+    "pos": 161317460,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "pos": 160460949,
+    "allele_string": "A/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.185885,
+    "A": 0.814115
+   }
+  },
+  "rs3842753": {
+   "GRCh37": {
+    "chrom": "11",
+    "pos": 2181060,
+    "allele_string": "T/A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "11",
+    "pos": 2159830,
+    "allele_string": "T/A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.725646,
+    "T": 0.274354
+   }
+  },
+  "rs7756992": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 20679709,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 20679478,
+    "allele_string": "A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.718688,
+    "G": 0.281312
+   }
+  },
+  "rs653178": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 112007756,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 111569952,
+    "allele_string": "C/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.533797,
+    "C": 0.466203
+   }
+  },
+  "rs7961581": {
+   "GRCh37": {
+    "chrom": "12",
+    "pos": 71663102,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "pos": 71269322,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.701789,
+    "C": 0.298211
+   }
+  },
+  "rs75658393": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32395517,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32427740,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.982107,
+    "C": 0.017893
+   }
+  },
+  "rs9269173": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32447188,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32479411,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.027833,
+    "T": 0.972167
+   }
+  },
+  "rs425105": {
+   "GRCh37": {
+    "chrom": "19",
+    "pos": 47208481,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "19",
+    "pos": 46705224,
+    "allele_string": "T/C",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.172962,
+    "T": 0.827038
+   }
+  },
+  "rs60888743": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 90051317,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 88291560,
+    "allele_string": "A/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.752485,
+    "G": 0.247515
+   }
+  },
+  "rs9259118": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 29850909,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 29883132,
+    "allele_string": "T/A/C/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.847913,
+    "T": 0.152087
+   }
+  },
+  "rs9405117": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32602751,
+    "allele_string": "C/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32634974,
+    "allele_string": "C/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.010934,
+    "C": 0.989066
+   }
+  },
+  "rs9271346": {
+   "GRCh37": {
+    "chrom": "6",
+    "pos": 32583468,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "6",
+    "pos": 32615691,
+    "allele_string": "C/A/G/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "C": 0.164016,
+    "T": 0.835984
+   }
+  },
+  "rs9939609": {
+   "GRCh37": {
+    "chrom": "16",
+    "pos": 53820527,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "16",
+    "pos": 53786615,
+    "allele_string": "T/A",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.413519,
+    "T": 0.586481
+   }
+  },
+  "rs6476839": {
+   "GRCh37": {
+    "chrom": "9",
+    "pos": 4290823,
+    "allele_string": "A/C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "9",
+    "pos": 4290823,
+    "allele_string": "A/C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "A": 0.552684,
+    "T": 0.447316
+   }
+  },
+  "rs4458523": {
+   "GRCh37": {
+    "chrom": "4",
+    "pos": 6289986,
+    "allele_string": "T/G",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "4",
+    "pos": 6288259,
+    "allele_string": "T/G",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "G": 0.632207,
+    "T": 0.367793
+   }
+  },
+  "rs41295121": {
+   "GRCh37": {
+    "chrom": "10",
+    "pos": 6129643,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "GRCh38": {
+    "chrom": "10",
+    "pos": 6087680,
+    "allele_string": "C/T",
+    "strand": 1
+   },
+   "eur_freq_1000g": {
+    "T": 0.011928,
+    "C": 0.988072
+   }
+  }
+ },
+ "genes": {
+  "GCK": {
+   "GRCh37": {
+    "chrom": "7",
+    "start": 44183872,
+    "end": 44237769,
+    "strand": -1,
+    "hgnc": "GCK"
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "start": 44143213,
+    "end": 44198170,
+    "strand": -1,
+    "hgnc": "GCK"
+   }
+  },
+  "HNF1A": {
+   "GRCh37": {
+    "chrom": "12",
+    "start": 121416346,
+    "end": 121440315,
+    "strand": 1,
+    "hgnc": "HNF1A"
+   },
+   "GRCh38": {
+    "chrom": "12",
+    "start": 120978543,
+    "end": 121002512,
+    "strand": 1,
+    "hgnc": "HNF1A"
+   }
+  },
+  "HNF4A": {
+   "GRCh37": {
+    "chrom": "20",
+    "start": 42984340,
+    "end": 43061485,
+    "strand": 1,
+    "hgnc": "HNF4A"
+   },
+   "GRCh38": {
+    "chrom": "20",
+    "start": 44355439,
+    "end": 44432845,
+    "strand": 1,
+    "hgnc": "HNF4A"
+   }
+  },
+  "BLK": {
+   "GRCh37": {
+    "chrom": "8",
+    "start": 11351510,
+    "end": 11422113,
+    "strand": 1,
+    "hgnc": "BLK"
+   },
+   "GRCh38": {
+    "chrom": "8",
+    "start": 11486894,
+    "end": 11564599,
+    "strand": 1,
+    "hgnc": "BLK"
+   }
+  },
+  "KLF11": {
+   "GRCh37": {
+    "chrom": "2",
+    "start": 10182976,
+    "end": 10194963,
+    "strand": 1,
+    "hgnc": "KLF11"
+   },
+   "GRCh38": {
+    "chrom": "2",
+    "start": 10042849,
+    "end": 10054958,
+    "strand": 1,
+    "hgnc": "KLF11"
+   }
+  },
+  "PAX4": {
+   "GRCh37": {
+    "chrom": "7",
+    "start": 127250346,
+    "end": 127255982,
+    "strand": -1,
+    "hgnc": "PAX4"
+   },
+   "GRCh38": {
+    "chrom": "7",
+    "start": 127610292,
+    "end": 127618142,
+    "strand": -1,
+    "hgnc": "PAX4"
+   }
+  },
+  "APPL1": {
+   "GRCh37": {
+    "chrom": "3",
+    "start": 57261765,
+    "end": 57307496,
+    "strand": 1,
+    "hgnc": "APPL1"
+   },
+   "GRCh38": {
+    "chrom": "3",
+    "start": 57227708,
+    "end": 57289540,
+    "strand": 1,
+    "hgnc": "APPL1"
+   }
+  }
+ }
+}
