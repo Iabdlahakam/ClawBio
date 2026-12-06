@@ -1,0 +1,3038 @@
+{
+ "retrieved": "2026-12-06",
+ "source": "PGS Catalog REST API https://www.pgscatalog.org/rest/ (trait/search, score/search, performance/search) and harmonised scoring files from https://ftp.ebi.ac.uk/pub/databases/spot/pgs/",
+ "search_term": "type 1 diabetes",
+ "trait": {
+  "id": "MONDO_0005147",
+  "label": "type 1 diabetes mellitus"
+ },
+ "n_scores_in_catalogue_for_trait": 34,
+ "performance_scan": {
+  "n_scores": 34,
+  "n_records": 175,
+  "metric_names": [
+   "AUROC",
+   "AUROC (without covariates)",
+   "C-index",
+   "HR",
+   "Hazard ratio (HR, high vs low tertile)",
+   "Incremental AUROC (full-covars)",
+   "Nagelkerke R2",
+   "OR",
+   "PGS AUROC (no covariates)",
+   "PGS R2 (no covariates)",
+   "PPV (+PRS)",
+   "PPV (reference)",
+   "Partial Correlation (partial-r)",
+   "R²",
+   "Youden index",
+   "delta AUC (sex‑specific-all‑samples)",
+   "p-value (inferior to)",
+   "β"
+  ],
+  "distribution_metrics_found": []
+ },
+ "candidates": [
+  {
+   "id": "PGS000021",
+   "name": "GRS1",
+   "variants_number": 33,
+   "genome_build": "NR",
+   "weight_type": "NR",
+   "method_name": "SNP associations curated from the literature",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2019-10-14",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000011",
+    "title": "A Type 1 Diabetes Genetic Risk Score Can Aid Discrimination Between Type 1 and Type 2 Diabetes in Young Adults.",
+    "doi": "10.2337/dc15-1111",
+    "PMID": 26577414,
+    "journal": "Diabetes Care",
+    "firstauthor": "Oram RA",
+    "date_publication": "2015-11-17"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 3852,
+   "dev_cohorts": [
+    "WTCCC"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "AFR": 16.7,
+    "EUR": 66.7,
+    "MAE": 16.7
+   },
+   "eval_cohorts": [
+    "P2ID",
+    "SEARCH",
+    "BDC",
+    "CLEAR",
+    "GoKinD",
+    "NYCP",
+    "T1DGC",
+    "UAB",
+    "UKB",
+    "WTCCC",
+    "FDS"
+   ],
+   "performance": {
+    "n_records": 15,
+    "metric_names": [
+     "AUROC",
+     "AUROC (without covariates)",
+     "Hazard ratio (HR, high vs low tertile)"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM000041",
+      "estimate": 0.96,
+      "phenotype": "Severe insulin deficiency",
+      "n": 223,
+      "ancestry": "European",
+      "cohorts": [
+       "P2ID"
+      ]
+     },
+     {
+      "ppm": "PPM000046",
+      "estimate": 0.798,
+      "phenotype": "Type 1 diabetes",
+      "n": 3949,
+      "ancestry": "African unspecified",
+      "cohorts": [
+       "SEARCH",
+       "BDC",
+       "CLEAR",
+       "GoKinD",
+       "NYCP",
+       "T1DGC",
+       "UAB"
+      ]
+     },
+     {
+      "ppm": "PPM000049",
+      "estimate": 0.893,
+      "phenotype": "Type 1 diabetes",
+      "n": 374000,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM000132",
+      "estimate": 0.87,
+      "phenotype": "Type 1 diabetes aetiology (non-monogenic)",
+      "n": 2768,
+      "ancestry": "European",
+      "cohorts": [
+       "WTCCC"
+      ]
+     },
+     {
+      "ppm": "PPM030709",
+      "estimate": 0.662,
+      "phenotype": "Type 1 diabetes vs latent autoimmune diabetes/type 2 diabetes",
+      "n": 158,
+      "ancestry": "European",
+      "cohorts": [
+       "FDS"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 8,
+   "scoreable_rows": 25,
+   "mhc_snps": 0,
+   "files": {
+    "GRCh37": {
+     "file": "pgs_scoring_PGS000021_hmPOS_GRCh37_2026-12-06.txt.gz",
+     "sha256": "83545908d7ebd87c1fc43f8d850ac7a0cc8cfe5e0d645bf4fbd2b37df336f2b4",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000021/ScoringFiles/Harmonized/PGS000021_hmPOS_GRCh37.txt.gz"
+    },
+    "GRCh38": {
+     "file": "pgs_scoring_PGS000021_hmPOS_GRCh38_2026-12-06.txt.gz",
+     "sha256": "5ed6465468e4c3485a3c2ebc9309cda8b6ac5e1280149d1570869b899939b1d4",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000021/ScoringFiles/Harmonized/PGS000021_hmPOS_GRCh38.txt.gz"
+    }
+   }
+  },
+  {
+   "id": "PGS000022",
+   "name": "T1D_GRS",
+   "variants_number": 37,
+   "genome_build": "NR",
+   "weight_type": "NR",
+   "method_name": "Genome-wide significant variants",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2019-10-14",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000012",
+    "title": "Application of a Genetic Risk Score to Racially Diverse Type 1 Diabetes Populations Demonstrates the Need for Diversity in Risk-Modeling.",
+    "doi": "10.1038/s41598-018-22574-5",
+    "PMID": 29540798,
+    "journal": "Sci Rep",
+    "firstauthor": "Perry DJ",
+    "date_publication": "2018-03-14"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "AFR": 33.3,
+    "AMR": 33.3,
+    "EUR": 33.3
+   },
+   "eval_cohorts": [
+    "UFDI"
+   ],
+   "performance": {
+    "n_records": 3,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM000042",
+      "estimate": 0.8508,
+      "phenotype": "Type 1 diabetes",
+      "n": 1447,
+      "ancestry": "European",
+      "cohorts": [
+       "UFDI"
+      ]
+     },
+     {
+      "ppm": "PPM000043",
+      "estimate": 0.9003,
+      "phenotype": "Type 1 diabetes",
+      "n": 252,
+      "ancestry": "Hispanic or Latin American",
+      "cohorts": [
+       "UFDI"
+      ]
+     },
+     {
+      "ppm": "PPM000044",
+      "estimate": 0.7522,
+      "phenotype": "Type 1 diabetes",
+      "n": 299,
+      "ancestry": "African American or Afro-Caribbean",
+      "cohorts": [
+       "UFDI"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 9,
+   "scoreable_rows": 28,
+   "mhc_snps": 0
+  },
+  {
+   "id": "PGS000023",
+   "name": "AA_GRS",
+   "variants_number": 7,
+   "genome_build": "NR",
+   "weight_type": "NR",
+   "method_name": "Genome-wide significant variants",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2019-10-14",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000013",
+    "title": "Type 1 Diabetes Risk in African-Ancestry Participants and Utility of an Ancestry-Specific Genetic Risk Score.",
+    "doi": "10.2337/dc18-1727",
+    "PMID": 30659077,
+    "journal": "Diabetes Care",
+    "firstauthor": "Onengut-Gumuscu S",
+    "date_publication": "2019-01-18"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "AFR": 25,
+    "EUR": 25,
+    "MAE": 25,
+    "MAO": 25
+   },
+   "eval_cohorts": [
+    "SEARCH",
+    "BDC",
+    "CLEAR",
+    "GoKinD",
+    "NYCP",
+    "T1DGC",
+    "UAB",
+    "UOF",
+    "MGBB",
+    "BioMe",
+    "BBofA"
+   ],
+   "performance": {
+    "n_records": 8,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "PPV (+PRS)",
+     "PPV (reference)"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM000045",
+      "estimate": 0.87,
+      "phenotype": "Type 1 diabetes",
+      "n": 3949,
+      "ancestry": "African unspecified",
+      "cohorts": [
+       "SEARCH",
+       "BDC",
+       "CLEAR",
+       "GoKinD",
+       "NYCP",
+       "T1DGC",
+       "UAB"
+      ]
+     },
+     {
+      "ppm": "PPM000047",
+      "estimate": 0.779,
+      "phenotype": "Type 1 diabetes",
+      "n": 145,
+      "ancestry": "African unspecified",
+      "cohorts": [
+       "UOF"
+      ]
+     },
+     {
+      "ppm": "PPM018536",
+      "estimate": 0.781,
+      "phenotype": "Type 1 diabetes",
+      "n": 39820,
+      "ancestry": "European; African American or Afro-Caribbean; Hispanic or Latin American; Native American, Asian unspecified, Oceanian, Other",
+      "cohorts": [
+       "MGBB"
+      ]
+     },
+     {
+      "ppm": "PPM018537",
+      "estimate": 0.817,
+      "phenotype": "Type 1 diabetes",
+      "n": 57643,
+      "ancestry": "European; African American or Afro-Caribbean; Hispanic or Latin American; East Asian, South East Asian, Native American, South Asian, Other",
+      "cohorts": [
+       "BioMe"
+      ]
+     },
+     {
+      "ppm": "PPM021725",
+      "estimate": 0.77,
+      "phenotype": "Type 1 diabetes mellitus",
+      "n": 8417,
+      "ancestry": "European",
+      "cohorts": [
+       "BBofA"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 7,
+   "mhc_snps": 5,
+   "files": {
+    "GRCh37": {
+     "file": "pgs_scoring_PGS000023_hmPOS_GRCh37_2026-12-06.txt.gz",
+     "sha256": "1088d9d178e24c342f855599aa5c6eeef38916c93adb605b7ddc18749dfc3962",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000023/ScoringFiles/Harmonized/PGS000023_hmPOS_GRCh37.txt.gz"
+    },
+    "GRCh38": {
+     "file": "pgs_scoring_PGS000023_hmPOS_GRCh38_2026-12-06.txt.gz",
+     "sha256": "d8bd315deec8f5e00fa1f5e0b4ae856314726008f1d83d30228307db1729119c",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS000023/ScoringFiles/Harmonized/PGS000023_hmPOS_GRCh38.txt.gz"
+    }
+   }
+  },
+  {
+   "id": "PGS000024",
+   "name": "GRS2",
+   "variants_number": 85,
+   "genome_build": "NR",
+   "weight_type": "log(OR)",
+   "method_name": "Genome-wide significant associations and interaction modelling",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2019-10-14",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000014",
+    "title": "Development and Standardization of an Improved Type 1 Diabetes Genetic Risk Score for Use in Newborn Screening and Incident Diagnosis.",
+    "doi": "10.2337/dc18-1785",
+    "PMID": 30655379,
+    "journal": "Diabetes Care",
+    "firstauthor": "Sharp SA",
+    "date_publication": "2019-02-01"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "NR": 15.8,
+    "AFR": 5.3,
+    "AMR": 5.3,
+    "EUR": 57.9,
+    "MAE": 10.5,
+    "MAO": 5.3
+   },
+   "eval_cohorts": [
+    "UKB",
+    "TEDDY",
+    "SEARCH",
+    "MGBB",
+    "BioMe"
+   ],
+   "performance": {
+    "n_records": 26,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "PPV (+PRS)",
+     "PPV (reference)",
+     "Youden index",
+     "p-value (inferior to)",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM000048",
+      "estimate": 0.921,
+      "phenotype": "Type 1 diabetes",
+      "n": 374000,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM000750",
+      "estimate": 0.73,
+      "phenotype": "Type 1 diabetes (by age 8; landmark age 2 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM000751",
+      "estimate": 0.96,
+      "phenotype": "Type 1 diabetes (1 year horizon time; landmark age 2 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM000752",
+      "estimate": 0.94,
+      "phenotype": "Type 1 diabetes (3 years horizon time; landmark age 2 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM000753",
+      "estimate": 0.93,
+      "phenotype": "Type 1 diabetes (5 years horizon time; landmark age 2 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM000754",
+      "estimate": 0.87,
+      "phenotype": "Type 1 diabetes (8 years horizon time; landmark age 2 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM000755",
+      "estimate": 0.96,
+      "phenotype": "Type 1 diabetes (5 years horizon time; landmark age 4 years)",
+      "n": 7798,
+      "ancestry": "NR",
+      "cohorts": [
+       "TEDDY"
+      ]
+     },
+     {
+      "ppm": "PPM014801",
+      "estimate": 0.864,
+      "phenotype": "Diabetes autoantibody positive insulin sensitive",
+      "n": 1168,
+      "ancestry": "European",
+      "cohorts": [
+       "SEARCH"
+      ]
+     },
+     {
+      "ppm": "PPM014803",
+      "estimate": 0.851,
+      "phenotype": "Diabetes autoantibody positive insulin sensitive",
+      "n": 366,
+      "ancestry": "African American or Afro-Caribbean",
+      "cohorts": [
+       "SEARCH"
+      ]
+     },
+     {
+      "ppm": "PPM014805",
+      "estimate": 0.935,
+      "phenotype": "Diabetes autoantibody positive insulin sensitive",
+      "n": 412,
+      "ancestry": "Hispanic or Latin American",
+      "cohorts": [
+       "SEARCH"
+      ]
+     },
+     {
+      "ppm": "PPM014807",
+      "estimate": 0.79,
+      "phenotype": "Diabetes autoantibody positive insulin sensitive",
+      "n": 99,
+      "ancestry": "Not reported",
+      "cohorts": [
+       "SEARCH"
+      ]
+     },
+     {
+      "ppm": "PPM018532",
+      "estimate": 0.875,
+      "phenotype": "Type 1 diabetes",
+      "n": 39820,
+      "ancestry": "European; African American or Afro-Caribbean; Hispanic or Latin American; Native American, Asian unspecified, Oceanian, Other",
+      "cohorts": [
+       "MGBB"
+      ]
+     },
+     {
+      "ppm": "PPM018533",
+      "estimate": 0.822,
+      "phenotype": "Type 1 diabetes",
+      "n": 57643,
+      "ancestry": "European; African American or Afro-Caribbean; Hispanic or Latin American; East Asian, South East Asian, Native American, South Asian, Other",
+      "cohorts": [
+       "BioMe"
+      ]
+     },
+     {
+      "ppm": "PPM018534",
+      "estimate": 0.888,
+      "phenotype": "Type 1 diabetes",
+      "n": 34939,
+      "ancestry": "European",
+      "cohorts": [
+       "MGBB"
+      ]
+     },
+     {
+      "ppm": "PPM018535",
+      "estimate": 0.858,
+      "phenotype": "Type 1 diabetes",
+      "n": 34939,
+      "ancestry": "European",
+      "cohorts": [
+       "MGBB"
+      ]
+     },
+     {
+      "ppm": "PPM021124",
+      "estimate": 0.87,
+      "phenotype": "Type 1 diabetes",
+      "n": 9465,
+      "ancestry": "European",
+      "cohorts": []
+     },
+     {
+      "ppm": "PPM021125",
+      "estimate": 0.862,
+      "phenotype": "Type 1 diabetes",
+      "n": 9450,
+      "ancestry": "European",
+      "cohorts": []
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 32,
+   "scoreable_rows": 51,
+   "mhc_snps": 19
+  },
+  {
+   "id": "PGS000833",
+   "name": "T1D",
+   "variants_number": 66,
+   "genome_build": "GRCh37",
+   "weight_type": "NR",
+   "method_name": "Genome-wide significant variants",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2021-11-04",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000211",
+    "title": "Genome-wide association analyses highlight etiological differences underlying newly defined subtypes of diabetes",
+    "doi": "10.1038/s41588-021-00948-2",
+    "PMID": 34737425,
+    "journal": "Nat Genet",
+    "firstauthor": "Aly DM",
+    "date_publication": "2021-11-04"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "OR"
+    ],
+    "auroc": [],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 0,
+   "mhc_snps": 0
+  },
+  {
+   "id": "PGS000869",
+   "name": "T1D_48",
+   "variants_number": 48,
+   "genome_build": "hg19",
+   "weight_type": "log(OR)",
+   "method_name": "Genome-wide significant variants",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2021-08-26",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000214",
+    "title": "Genetic Modifiers of Cystic Fibrosis-Related Diabetes Have Extensive Overlap With Type 2 Diabetes and Related Traits.",
+    "doi": "10.1210/clinem/dgz102",
+    "PMID": 31697830,
+    "journal": "J Clin Endocrinol Metab",
+    "firstauthor": "Aksit MA",
+    "date_publication": "2020-05-01"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "NR": 100
+   },
+   "eval_cohorts": [],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "HR"
+    ],
+    "auroc": [],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 48,
+   "mhc_snps": 0
+  },
+  {
+   "id": "PGS001296",
+   "name": "GBE_HC648",
+   "variants_number": 356,
+   "genome_build": "GRCh37",
+   "weight_type": "NR",
+   "method_name": "snpnet",
+   "trait_reported": "Insulin-dependent diabetes mellitus (time-to-event)",
+   "date_release": "2021-10-21",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000244",
+    "title": "Significant sparse polygenic risk scores across 813 traits in UK Biobank.",
+    "doi": "10.1371/journal.pgen.1010105",
+    "PMID": 35324888,
+    "journal": "PLoS Genet",
+    "firstauthor": "Tanigawa Y",
+    "date_publication": "2022-03-24"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 269704,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "AFR": 20,
+    "EAS": 20,
+    "EUR": 40,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "Incremental AUROC (full-covars)",
+     "PGS AUROC (no covariates)",
+     "PGS R2 (no covariates)",
+     "R²"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM008978",
+      "estimate": 0.66885,
+      "phenotype": "TTE insulin-dependent diabetes mellitus",
+      "n": 6497,
+      "ancestry": "African unspecified",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008979",
+      "estimate": 0.89264,
+      "phenotype": "TTE insulin-dependent diabetes mellitus",
+      "n": 1704,
+      "ancestry": "East Asian",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008980",
+      "estimate": 0.70536,
+      "phenotype": "TTE insulin-dependent diabetes mellitus",
+      "n": 24905,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008981",
+      "estimate": 0.67679,
+      "phenotype": "TTE insulin-dependent diabetes mellitus",
+      "n": 7831,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008982",
+      "estimate": 0.65986,
+      "phenotype": "TTE insulin-dependent diabetes mellitus",
+      "n": 67425,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 334,
+   "mhc_snps": 22
+  },
+  {
+   "id": "PGS001297",
+   "name": "GBE_HC337",
+   "variants_number": 69,
+   "genome_build": "GRCh37",
+   "weight_type": "NR",
+   "method_name": "snpnet",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2021-10-21",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000244",
+    "title": "Significant sparse polygenic risk scores across 813 traits in UK Biobank.",
+    "doi": "10.1371/journal.pgen.1010105",
+    "PMID": 35324888,
+    "journal": "PLoS Genet",
+    "firstauthor": "Tanigawa Y",
+    "date_publication": "2022-03-24"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 269704,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "AFR": 25,
+    "EUR": 50,
+    "SAS": 25
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 4,
+    "metric_names": [
+     "AUROC",
+     "Incremental AUROC (full-covars)",
+     "PGS AUROC (no covariates)",
+     "PGS R2 (no covariates)",
+     "R²"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM008983",
+      "estimate": 0.78146,
+      "phenotype": "Type 1 diabetes",
+      "n": 6497,
+      "ancestry": "African unspecified",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008984",
+      "estimate": 0.79737,
+      "phenotype": "Type 1 diabetes",
+      "n": 24905,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008985",
+      "estimate": 0.81031,
+      "phenotype": "Type 1 diabetes",
+      "n": 7831,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM008986",
+      "estimate": 0.7643,
+      "phenotype": "Type 1 diabetes",
+      "n": 67425,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 65,
+   "mhc_snps": 14
+  },
+  {
+   "id": "PGS001817",
+   "name": "portability-PLR_250.1",
+   "variants_number": 825,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "Penalized regression (bigstatsr)",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2022-01-10",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000263",
+    "title": "Portability of 245 polygenic scores when derived from the UK Biobank and applied to 9 ancestry groups from the same cohort",
+    "doi": "10.1016/j.ajhg.2021.11.008",
+    "PMID": 34995502,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Privé F",
+    "date_publication": "2022-01-06"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 391124,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "AFR": 22.2,
+    "EAS": 11.1,
+    "EUR": 44.4,
+    "GME": 11.1,
+    "SAS": 11.1
+   },
+   "eval_cohorts": [],
+   "performance": {
+    "n_records": 9,
+    "metric_names": [
+     "Partial Correlation (partial-r)",
+     "β"
+    ],
+    "auroc": [],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 825,
+   "mhc_snps": 140
+  },
+  {
+   "id": "PGS002025",
+   "name": "portability-ldpred2_250.1",
+   "variants_number": 106800,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LDpred2 (bigsnpr)",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2022-01-10",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000263",
+    "title": "Portability of 245 polygenic scores when derived from the UK Biobank and applied to 9 ancestry groups from the same cohort",
+    "doi": "10.1016/j.ajhg.2021.11.008",
+    "PMID": 34995502,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Privé F",
+    "date_publication": "2022-01-06"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 391124,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "AFR": 22.2,
+    "EAS": 11.1,
+    "EUR": 44.4,
+    "GME": 11.1,
+    "SAS": 11.1
+   },
+   "eval_cohorts": [],
+   "performance": {
+    "n_records": 9,
+    "metric_names": [
+     "Partial Correlation (partial-r)",
+     "β"
+    ],
+    "auroc": [],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS003749",
+   "name": "ModelT1D_under25",
+   "variants_number": 6612,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "Genome-wide significant SNPs",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-06-22",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000472",
+    "title": "Evaluation of polygenic risk scores to differentiate between type 1 and type 2 diabetes.",
+    "doi": "10.1002/gepi.22521",
+    "PMID": 36821788,
+    "journal": "Genet Epidemiol",
+    "firstauthor": "Shoaib M",
+    "date_publication": "2023-02-23"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 178911,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB",
+    "MGI"
+   ],
+   "performance": {
+    "n_records": 3,
+    "metric_names": [
+     "AUROC",
+     "Nagelkerke R2"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM018508",
+      "estimate": 0.797,
+      "phenotype": "Type 1 diabetes with age of diagnosis under 25",
+      "n": 119273,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM018512",
+      "estimate": 0.792,
+      "phenotype": "Discrimination of Type 1 diabetes from Type 2 diabetes",
+      "n": 7067,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     },
+     {
+      "ppm": "PPM018514",
+      "estimate": 0.686,
+      "phenotype": "Discrimination of Type 1 diabetes from Type 2 diabetes",
+      "n": 2494,
+      "ancestry": "European",
+      "cohorts": [
+       "MGI"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS003750",
+   "name": "ModelT1D",
+   "variants_number": 7835,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "Genome-wide significant SNPs",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-06-22",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000472",
+    "title": "Evaluation of polygenic risk scores to differentiate between type 1 and type 2 diabetes.",
+    "doi": "10.1002/gepi.22521",
+    "PMID": 36821788,
+    "journal": "Genet Epidemiol",
+    "firstauthor": "Shoaib M",
+    "date_publication": "2023-02-23"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 180045,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC",
+     "Nagelkerke R2"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM018509",
+      "estimate": 0.64,
+      "phenotype": "Type 1 diabetes",
+      "n": 120028,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS003993",
+   "name": "dbslmm.auto.GCST90013445.T1D",
+   "variants_number": 63182,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "DBSLMM-auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019950",
+      "estimate": 0.69730221,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019951",
+      "estimate": 0.73363858,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019952",
+      "estimate": 0.49305644,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019953",
+      "estimate": 0.58091771,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019954",
+      "estimate": 0.74379609,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004009",
+   "name": "lassosum.auto.GCST90013445.T1D",
+   "variants_number": 4031,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "lassosum.auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019995",
+      "estimate": 0.69542436,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019996",
+      "estimate": 0.73426579,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019997",
+      "estimate": 0.51064934,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019998",
+      "estimate": 0.58718639,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019999",
+      "estimate": 0.74137506,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004020",
+   "name": "lassosum.CV.GCST90013445.T1D",
+   "variants_number": 6682,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "lassosum.CV",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019990",
+      "estimate": 0.69706731,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019991",
+      "estimate": 0.7376236,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019992",
+      "estimate": 0.5100251,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019993",
+      "estimate": 0.59001149,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019994",
+      "estimate": 0.74450121,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004035",
+   "name": "ldpred2.auto.GCST90013445.T1D",
+   "variants_number": 56562,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "LDpred2-auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019965",
+      "estimate": 0.71195387,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019966",
+      "estimate": 0.69175836,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019967",
+      "estimate": 0.50968213,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019968",
+      "estimate": 0.58369623,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019969",
+      "estimate": 0.74858281,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004063",
+   "name": "megaprs.auto.GCST90013445.T1D",
+   "variants_number": 56288,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "megaprs.auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019970",
+      "estimate": 0.68844839,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019971",
+      "estimate": 0.71356686,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019972",
+      "estimate": 0.50551597,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019973",
+      "estimate": 0.57505092,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019974",
+      "estimate": 0.73582572,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004078",
+   "name": "megaprs.CV.GCST90013445.T1D",
+   "variants_number": 56288,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "megaprs.CV",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019975",
+      "estimate": 0.69474515,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019976",
+      "estimate": 0.70512558,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019977",
+      "estimate": 0.50146258,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019978",
+      "estimate": 0.5875584,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019979",
+      "estimate": 0.75807884,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004093",
+   "name": "prscs.auto.GCST90013445.T1D",
+   "variants_number": 61651,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "PRS-CS-auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019985",
+      "estimate": 0.69109007,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019986",
+      "estimate": 0.74220929,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019987",
+      "estimate": 0.49721197,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019988",
+      "estimate": 0.58947624,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019989",
+      "estimate": 0.74365419,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004102",
+   "name": "prscs.CV.GCST90013445.T1D",
+   "variants_number": 61651,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "PRS-CS.CV",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019980",
+      "estimate": 0.69367564,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019981",
+      "estimate": 0.74071767,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019982",
+      "estimate": 0.50261966,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019983",
+      "estimate": 0.59074307,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019984",
+      "estimate": 0.74704743,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004117",
+   "name": "pt_clump.auto.GCST90013445.T1D",
+   "variants_number": 131,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "pt_clump.auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019940",
+      "estimate": 0.61038412,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019941",
+      "estimate": 0.65681081,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019942",
+      "estimate": 0.51564673,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019943",
+      "estimate": 0.55539305,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019944",
+      "estimate": 0.67866686,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 131,
+   "mhc_snps": 9
+  },
+  {
+   "id": "PGS004132",
+   "name": "pt_clump_nested.CV.GCST90013445.T1D",
+   "variants_number": 354,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "pt_clump_nested.CV",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019945",
+      "estimate": 0.61637052,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019946",
+      "estimate": 0.66566349,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019947",
+      "estimate": 0.52426303,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019948",
+      "estimate": 0.55719975,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019949",
+      "estimate": 0.67436957,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 354,
+   "mhc_snps": 14
+  },
+  {
+   "id": "PGS004147",
+   "name": "sbayesr.auto.GCST90013445.T1D",
+   "variants_number": 45996,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "SBayesR-auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019955",
+      "estimate": 0.63151003,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019956",
+      "estimate": 0.69901452,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019957",
+      "estimate": 0.50592394,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019958",
+      "estimate": 0.5779005,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019959",
+      "estimate": 0.6585995,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004162",
+   "name": "UKBB_EnsPGS.GCST90013445.T1D",
+   "variants_number": 62645,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "UKBB-EUR.MultiPRS.CV",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2023-12-19",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000517",
+    "title": "Evaluation of polygenic scoring methods in five biobanks shows larger variation between biobanks than methods and finds benefits of ensemble learning.",
+    "doi": "10.1016/j.ajhg.2024.06.003",
+    "PMID": 38908374,
+    "journal": "Am J Hum Genet",
+    "firstauthor": "Monti R",
+    "date_publication": "2024-06-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 804,
+   "dev_cohorts": [
+    "UKB"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 80,
+    "SAS": 20
+   },
+   "eval_cohorts": [
+    "EB",
+    "FinnGen",
+    "G&H",
+    "HUNT",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 5,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "R²",
+     "β"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM019960",
+      "estimate": 0.71754382,
+      "phenotype": "T1D",
+      "n": 199274,
+      "ancestry": "European",
+      "cohorts": [
+       "EB"
+      ]
+     },
+     {
+      "ppm": "PPM019961",
+      "estimate": 0.71872811,
+      "phenotype": "T1D",
+      "n": 322349,
+      "ancestry": "European",
+      "cohorts": [
+       "FinnGen"
+      ]
+     },
+     {
+      "ppm": "PPM019962",
+      "estimate": 0.50465519,
+      "phenotype": "T1D",
+      "n": 44057,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "G&H"
+      ]
+     },
+     {
+      "ppm": "PPM019963",
+      "estimate": 0.58478727,
+      "phenotype": "T1D",
+      "n": 66865,
+      "ancestry": "European",
+      "cohorts": [
+       "HUNT"
+      ]
+     },
+     {
+      "ppm": "PPM019964",
+      "estimate": 0.77123669,
+      "phenotype": "T1D",
+      "n": 90274,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS004171",
+   "name": "t1d_1",
+   "variants_number": 520,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LASSO",
+   "trait_reported": "Type 1 diabetes",
+   "date_release": "2023-12-15",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000520",
+    "title": "Biobank-scale methods and projections for sparse polygenic prediction from machine learning.",
+    "doi": "10.1038/s41598-023-37580-5",
+    "PMID": 37468507,
+    "journal": "Sci Rep",
+    "firstauthor": "Raben TG",
+    "date_publication": "2023-07-19"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 200000,
+   "dev_cohorts": [],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM020104",
+      "estimate": 0.7,
+      "phenotype": "Type 1 diabetes",
+      "n": 45334,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 520,
+   "mhc_snps": 32
+  },
+  {
+   "id": "PGS004172",
+   "name": "t1d_2",
+   "variants_number": 70,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LASSO",
+   "trait_reported": "Type 1 diabetes",
+   "date_release": "2023-12-15",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000520",
+    "title": "Biobank-scale methods and projections for sparse polygenic prediction from machine learning.",
+    "doi": "10.1038/s41598-023-37580-5",
+    "PMID": 37468507,
+    "journal": "Sci Rep",
+    "firstauthor": "Raben TG",
+    "date_publication": "2023-07-19"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 200000,
+   "dev_cohorts": [],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM020105",
+      "estimate": 0.71,
+      "phenotype": "Type 1 diabetes",
+      "n": 45334,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 69,
+   "mhc_snps": 19
+  },
+  {
+   "id": "PGS004173",
+   "name": "t1d_3",
+   "variants_number": 295,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LASSO",
+   "trait_reported": "Type 1 diabetes",
+   "date_release": "2023-12-15",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000520",
+    "title": "Biobank-scale methods and projections for sparse polygenic prediction from machine learning.",
+    "doi": "10.1038/s41598-023-37580-5",
+    "PMID": 37468507,
+    "journal": "Sci Rep",
+    "firstauthor": "Raben TG",
+    "date_publication": "2023-07-19"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 200000,
+   "dev_cohorts": [],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM020106",
+      "estimate": 0.71,
+      "phenotype": "Type 1 diabetes",
+      "n": 45334,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 295,
+   "mhc_snps": 29
+  },
+  {
+   "id": "PGS004174",
+   "name": "t1d_4",
+   "variants_number": 49,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LASSO",
+   "trait_reported": "Type 1 diabetes",
+   "date_release": "2023-12-15",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000520",
+    "title": "Biobank-scale methods and projections for sparse polygenic prediction from machine learning.",
+    "doi": "10.1038/s41598-023-37580-5",
+    "PMID": 37468507,
+    "journal": "Sci Rep",
+    "firstauthor": "Raben TG",
+    "date_publication": "2023-07-19"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 200000,
+   "dev_cohorts": [],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM020107",
+      "estimate": 0.71,
+      "phenotype": "Type 1 diabetes",
+      "n": 45334,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 49,
+   "mhc_snps": 21,
+   "files": {
+    "GRCh37": {
+     "file": "pgs_scoring_PGS004174_hmPOS_GRCh37_2026-12-06.txt.gz",
+     "sha256": "f457b34d424d1657e2db76be92d100a59cf29938b62846a431fcad8926e08ed6",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS004174/ScoringFiles/Harmonized/PGS004174_hmPOS_GRCh37.txt.gz"
+    },
+    "GRCh38": {
+     "file": "pgs_scoring_PGS004174_hmPOS_GRCh38_2026-12-06.txt.gz",
+     "sha256": "09fab94d19e0bdafded2dd1a0a0d2f136ef12adfc3ea1e340e5f619bc4cc4028",
+     "url": "https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS004174/ScoringFiles/Harmonized/PGS004174_hmPOS_GRCh38.txt.gz"
+    }
+   }
+  },
+  {
+   "id": "PGS004175",
+   "name": "t1d_5",
+   "variants_number": 315,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "LASSO",
+   "trait_reported": "Type 1 diabetes",
+   "date_release": "2023-12-15",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000520",
+    "title": "Biobank-scale methods and projections for sparse polygenic prediction from machine learning.",
+    "doi": "10.1038/s41598-023-37580-5",
+    "PMID": 37468507,
+    "journal": "Sci Rep",
+    "firstauthor": "Raben TG",
+    "date_publication": "2023-07-19"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 200000,
+   "dev_cohorts": [],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM020108",
+      "estimate": 0.7,
+      "phenotype": "Type 1 diabetes",
+      "n": 45334,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": true,
+   "hla_rows": 0,
+   "scoreable_rows": 314,
+   "mhc_snps": 31
+  },
+  {
+   "id": "PGS004874",
+   "name": "INTERVENE_MegaPRS_T1D",
+   "variants_number": 56916,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "megaprs.auto",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2024-06-27",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000618",
+    "title": "A unified framework for estimating country-specific cumulative incidence for 18 diseases stratified by polygenic risk.",
+    "doi": "10.1038/s41467-024-48938-2",
+    "PMID": 38866767,
+    "journal": "Nat Commun",
+    "firstauthor": "Jermy B",
+    "date_publication": "2024-06-12"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 404,
+   "dev_cohorts": [
+    "1000G"
+   ],
+   "dev_ancestry": {
+    "EUR": 100
+   },
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [],
+   "performance": {
+    "n_records": 8,
+    "metric_names": [
+     "C-index",
+     "HR"
+    ],
+    "auroc": [],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS005398",
+   "name": "T1D_PRS_combined",
+   "variants_number": 645391,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "Pruning and Thresholding (P+T)",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2026-02-26",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000781",
+    "title": "Sex specific genomic insights into type 1 diabetes through GWAS and single cell transcriptome analysis.",
+    "doi": "10.1016/j.diabres.2026.113181",
+    "PMID": 41724362,
+    "journal": "Diabetes Res Clin Pract",
+    "firstauthor": "Qu HQ",
+    "date_publication": "2026-02-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "CHOP"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC",
+     "OR"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM023441",
+      "estimate": 0.629,
+      "phenotype": "Type 1 diabetes diagnosis",
+      "n": 2771,
+      "ancestry": "European",
+      "cohorts": [
+       "CHOP"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS005399",
+   "name": "T1D_PRS_male",
+   "variants_number": 264227,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "Pruning and Thresholding (P+T)",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2026-02-26",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000781",
+    "title": "Sex specific genomic insights into type 1 diabetes through GWAS and single cell transcriptome analysis.",
+    "doi": "10.1016/j.diabres.2026.113181",
+    "PMID": 41724362,
+    "journal": "Diabetes Res Clin Pract",
+    "firstauthor": "Qu HQ",
+    "date_publication": "2026-02-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "CHOP"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "delta AUC (sex‑specific-all‑samples)"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM023442",
+      "estimate": 0.668,
+      "phenotype": "Type 1 diabetes diagnosis",
+      "n": 1435,
+      "ancestry": "European",
+      "cohorts": [
+       "CHOP"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS005400",
+   "name": "T1D_PRS_female",
+   "variants_number": 128279,
+   "genome_build": "GRCh38",
+   "weight_type": "beta",
+   "method_name": "Pruning and Thresholding (P+T)",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2026-02-26",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000781",
+    "title": "Sex specific genomic insights into type 1 diabetes through GWAS and single cell transcriptome analysis.",
+    "doi": "10.1016/j.diabres.2026.113181",
+    "PMID": 41724362,
+    "journal": "Diabetes Res Clin Pract",
+    "firstauthor": "Qu HQ",
+    "date_publication": "2026-02-20"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": null,
+   "dev_cohorts": [],
+   "dev_ancestry": null,
+   "eval_ancestry": {
+    "EUR": 100
+   },
+   "eval_cohorts": [
+    "CHOP"
+   ],
+   "performance": {
+    "n_records": 1,
+    "metric_names": [
+     "AUROC",
+     "OR",
+     "delta AUC (sex‑specific-all‑samples)"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM023443",
+      "estimate": 0.719,
+      "phenotype": "Type 1 diabetes diagnosis",
+      "n": 1336,
+      "ancestry": "European",
+      "cohorts": [
+       "CHOP"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  },
+  {
+   "id": "PGS012555",
+   "name": "TA-PS",
+   "variants_number": 1116345,
+   "genome_build": "GRCh37",
+   "weight_type": "beta",
+   "method_name": "PRS-CSx",
+   "trait_reported": "Type 1 diabetes (T1D)",
+   "date_release": "2026-05-07",
+   "matches_publication": true,
+   "publication": {
+    "id": "PGP000798",
+    "title": "Development and validation of a trans-ancestry polygenic risk score for type 1 diabetes.",
+    "doi": "10.1007/s00125-026-06706-5",
+    "PMID": 41795035,
+    "journal": "Diabetologia",
+    "firstauthor": "Jumentier B",
+    "date_publication": "2026-03-07"
+   },
+   "license": "PGS obtained from the Catalog should be cited appropriately, and used in accordance with any licensing restrictions set by the authors. See EBI Terms of Use (https://www.ebi.ac.uk/about/terms-of-use/) for additional details.",
+   "dev_n": 4657,
+   "dev_cohorts": [
+    "MCH_montreal"
+   ],
+   "dev_ancestry": {
+    "AFR": 3,
+    "AMR": 5.1,
+    "EAS": 1.2,
+    "EUR": 88.1,
+    "SAS": 2.7
+   },
+   "eval_ancestry": {
+    "AFR": 20,
+    "AMR": 10,
+    "EAS": 10,
+    "EUR": 30,
+    "MAE": 10,
+    "OTH": 10,
+    "SAS": 10
+   },
+   "eval_cohorts": [
+    "CHOP",
+    "GRACE",
+    "AllofUs",
+    "UKB"
+   ],
+   "performance": {
+    "n_records": 10,
+    "metric_names": [
+     "AUROC"
+    ],
+    "auroc": [
+     {
+      "ppm": "PPM030675",
+      "estimate": 0.729,
+      "phenotype": "type 1 diabetes",
+      "n": 1687,
+      "ancestry": "African American or Afro-Caribbean",
+      "cohorts": [
+       "CHOP"
+      ]
+     },
+     {
+      "ppm": "PPM030676",
+      "estimate": 0.777,
+      "phenotype": "type 1 diabetes",
+      "n": 2828,
+      "ancestry": "European",
+      "cohorts": [
+       "CHOP"
+      ]
+     },
+     {
+      "ppm": "PPM030677",
+      "estimate": 0.736,
+      "phenotype": "type 1 diabetes",
+      "n": 315,
+      "ancestry": "South Asian",
+      "cohorts": [
+       "CHOP"
+      ]
+     },
+     {
+      "ppm": "PPM030678",
+      "estimate": 0.72,
+      "phenotype": "type 1 diabetes",
+      "n": 1285,
+      "ancestry": "Other admixed ancestry",
+      "cohorts": [
+       "CHOP"
+      ]
+     },
+     {
+      "ppm": "PPM030679",
+      "estimate": 0.81,
+      "phenotype": "type 1 diabetes",
+      "n": 596,
+      "ancestry": "East Asian",
+      "cohorts": [
+       "GRACE"
+      ]
+     },
+     {
+      "ppm": "PPM030680",
+      "estimate": 0.821,
+      "phenotype": "type 1 diabetes",
+      "n": 52283,
+      "ancestry": "European",
+      "cohorts": [
+       "AllofUs"
+      ]
+     },
+     {
+      "ppm": "PPM030681",
+      "estimate": 0.688,
+      "phenotype": "type 1 diabetes",
+      "n": 18753,
+      "ancestry": "Hispanic or Latin American",
+      "cohorts": [
+       "AllofUs"
+      ]
+     },
+     {
+      "ppm": "PPM030682",
+      "estimate": 0.652,
+      "phenotype": "type 1 diabetes",
+      "n": 14974,
+      "ancestry": "African American or Afro-Caribbean",
+      "cohorts": [
+       "AllofUs"
+      ]
+     },
+     {
+      "ppm": "PPM030683",
+      "estimate": 0.752,
+      "phenotype": "type 1 diabetes",
+      "n": 86010,
+      "ancestry": "African American or Afro-Caribbean; Hispanic or Latin American; European",
+      "cohorts": [
+       "AllofUs"
+      ]
+     },
+     {
+      "ppm": "PPM030684",
+      "estimate": 0.857,
+      "phenotype": "type 1 diabetes",
+      "n": 406390,
+      "ancestry": "European",
+      "cohorts": [
+       "UKB"
+      ]
+     }
+    ],
+    "distribution_metrics": []
+   },
+   "inspected": false,
+   "hla_rows": null,
+   "scoreable_rows": null,
+   "mhc_snps": null,
+   "not_inspected_reason": "more than 1,000 variants"
+  }
+ ]
+}

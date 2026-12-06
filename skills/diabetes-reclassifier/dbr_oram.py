@@ -6,7 +6,7 @@ Until each of the 30 is a verified quote the score is WITHHELD: one unverified w
 published discrimination (AUC 0.88 T1D vs T2D, Oram; AUC 0.87 MODY vs T1D, Patel) and the two published T1D-centile cut-offs.
 
 Given verified weights the score is the sum of weight x risk-allele count over the observed variants. No missing variant is imputed:
-each widens an interval by [0, 2 x weight]. Below MIN_COVERAGE of the 30 variants observed the score is refused and the missing
+each widens an interval by [min(0, 2w), max(0, 2w)]. Below MIN_COVERAGE of the 30 variants observed the score is refused and the missing
 rsIDs are named. A published cut-off is applied only when the score scale is verified to be the paper's (`scale_verified`).
 
 Public surface: load_verified_oram, published, published_claims, build_model, score, cutoff_bracket, withheld_explanation,
@@ -134,7 +134,9 @@ def score(model: OramModel, dosages: dict, min_coverage: float = MIN_COVERAGE) -
     if not seen or cov < min_coverage:
         return OramResult("REFUSED_COVERAGE", "COVERAGE_BELOW_THRESHOLD", detail={"min_coverage": min_coverage}, **base)
     known = math.fsum(v.weight * dosages[v.rsid] for v in seen)
-    return OramResult("SCORED", None, known, known, known + 2 * math.fsum(v.weight for v in miss), **base)
+    lo = known + math.fsum(min(0.0, 2 * v.weight) for v in miss)      # a missing protective variant (negative weight) can only lower the score
+    hi = known + math.fsum(max(0.0, 2 * v.weight) for v in miss)
+    return OramResult("SCORED", None, known, lo, hi, **base)
 
 
 def cutoff_bracket(model: OramModel, lo: float, hi: float) -> dict:

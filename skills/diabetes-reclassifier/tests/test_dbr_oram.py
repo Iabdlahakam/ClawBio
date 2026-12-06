@@ -175,6 +175,16 @@ def test_no_observed_variant_is_never_a_score(oram):
     assert oram.score(m, {}).status == "REFUSED_COVERAGE"
 
 
+def test_a_missing_protective_variant_bounds_the_interval_downwards(oram):
+    """A negative weight (protective allele) contributes between 2w and 0 when it is missing, never above 0."""
+    vs = [oram.Variant(rsid=f"rsN{i}", effect="A", weight=w, chrom="1", GRCh37=1 + i, GRCh38=1 + i, ref="G", alts=["A"]) for i, w in enumerate([0.5, -0.4, 0.3, 0.2, 0.1, 0.6, 0.7, 0.2, 0.3, 0.1])]
+    m = oram.OramModel(variants=vs, n_expected=10, withheld_reason=None)
+    d = {v.rsid: 1 for v in vs}
+    d["rsN1"] = None
+    r = oram.score(m, d, min_coverage=0.9)
+    assert r.status == "SCORED" and r.lo == pytest.approx(r.known - 0.8) and r.hi == pytest.approx(r.known)
+
+
 def test_cutoff_bracket_is_off_unless_the_scale_is_verified(oram):
     m = synth_model(oram, scale_verified=False)
     assert oram.cutoff_bracket(m, 0.1, 0.1)["text"] is None
@@ -244,24 +254,3 @@ def test_array_input_names_the_missing_variants_and_refuses_below_threshold(oram
     r = oram.score(m, {k: c.dosage for k, c in vc.calls.items()})
     assert r.status == status
     assert r.missing == [f"rsS{i:02d}" for i in range(n_present, 30)]
-
-
-# --- inside the pipeline ---------------------------------------------------------------------------------------------
-
-def test_pipeline_reports_module_one_as_withheld_with_published_context(pipeline, clinical, tmp_path):
-    from dbr_testkit import SKILL_DIR
-    d = pipeline.run(SKILL_DIR / "examples" / "synthetic_t1d_high.vcf", tmp_path / "o", clinical=clinical.Clinical(), self_reported_ancestry="EUR", label="x")
-    o = d["t1d_oram"]
-    assert o["score"]["status"] == "WITHHELD" and o["score"]["known"] is None
-    assert o["gate"]["verdict"] == "REPORT"
-    assert o["published"]["auc_mody_vs_t1d"] == 0.87
-    md = (tmp_path / "o" / "report.md").read_text()
-    assert "Oram" in md and "WITHHELD" in md and "not open access" in md.lower()
-    assert json.loads((tmp_path / "o" / "result.json").read_text())["data"]["t1d_oram"]["score"]["status"] == "WITHHELD"
-
-
-def test_pipeline_abstains_the_gate_for_a_non_european_person(pipeline, clinical, tmp_path):
-    from dbr_testkit import SKILL_DIR
-    d = pipeline.run(SKILL_DIR / "examples" / "synthetic_t1d_high.vcf", tmp_path / "o", clinical=clinical.Clinical(), self_reported_ancestry="AFR", label="x")
-    assert d["t1d_oram"]["gate"]["verdict"] == "ABSTAIN"
-    assert "validated" in (tmp_path / "o" / "report.md").read_text().lower()

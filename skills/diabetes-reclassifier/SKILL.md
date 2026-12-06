@@ -203,16 +203,17 @@ Status: SCREENED.
 *ClawBio is a research and educational tool. It is not a medical device and does not provide clinical diagnoses. Consult a healthcare professional before making any medical decisions.*
 ```
 
-## Module 1b: Oram 2016 30-variant T1D-GRS (weights withheld)
+## Module 1b: type 1 diabetes score from the PGS Catalog
 
-`dbr_oram.py` implements the 30-variant T1D-GRS of Oram 2016 (Diabetes Care 39:337-44) with Patel 2016 (Diabetes 65:2094-9) for MODY versus T1D. It sits beside the GRS2 above and never replaces it.
+`dbr_pgs.py` scores a type 1 diabetes polygenic score taken from the PGS Catalog harmonised scoring file. It sits beside the GRS2 above and replaces the earlier attempt to curate the Oram 2016 weights from the paper (both papers are not open access: only their PubMed abstracts can be quoted, and they print no weight).
 
-- **Status: the score is WITHHELD.** Both papers are not open access, and Europe PMC serves no full text or supplement for them (evidence and date in `curation/oram.json`, `weights.access`). The abstracts are the only quotable text and print no weight and no rsID, so none of the 30 weights is curated. One unverified weight withholds all of the score; nothing is reconstructed from memory and the GRS2 is not shown in its place.
-- **Verified from the PubMed abstracts** (each with its quote, link and licence): AUC 0.88 for T1D vs T2D (Oram, 30 variants, WTCCC), AUC 0.87 for MODY (n = 805) vs T1D (n = 1,963) (Patel), and the published T1D-centile cut-offs 0.280 (50th) and 0.234 (5th).
-- **Ancestry gate** (`dbr_gate.oram_verdict`): REPORT only for EUR; every other ancestry abstains with the verified "white European" sentence and the statement that these scores were validated in European cohorts. Unknown or uncertain ancestry abstains.
-- **Coverage** (built, tested with synthetic weights only): VCF preferred; a 23andMe array is accepted, the missing variants are named, and the score is refused below 27 of 30 observed (a design choice, not a published rule). Missing variants are never imputed; they widen an interval.
-- **Cut-off comparison** is off until the paper's score scale is verified, because a differently normalised score is not comparable to 0.280 and 0.234.
-- **To unlock**: save the open-access weights table as an excerpt, add one number claim per variant under `weights.variants`, pin its sha256, run the tests. Maintainer tools: `dbr_fetch.py --only pubmed`, `dbr_curate_oram.py`.
+- **Candidates**: all 34 catalogue scores for MONDO_0005147 (retrieved 2026-12-06), listed in every report and in `tables/pgs_candidates.tsv` with PGS ID, variant count, HLA rows, development and evaluation cohorts and ancestry, publication and the catalogue's licence statement.
+- **Choice** (`select_candidate`, five rules, then fewest variants): the scoring file was read; every row is a single-nucleotide variant with an rsID and position (an imputed HLA row cannot be scored from a genotype file); at least one variant in the MHC; the catalogue reports an AUROC; at least 50% European development ancestry (design choice: the gate admits only Europeans). Result: **PGS004174** (t1d_4, 49 variants, Raben 2023, European development and evaluation). The catalogue's own Oram score, PGS000021, is not chosen: 8 of its 33 rows are imputed HLA rows, so coverage can never exceed 76%. PGS000023 (AA_GRS, 7 variants) is not chosen: it is an African-ancestry score with no reported development ancestry.
+- **Scoring**: sum of catalogue `effect_weight` x allele count, with strand and build resolved by `dbr_genotype.call_panel` (the gwas-prs skill matches by rsID string only and mis-scores opposite-strand files; the test suite uses it as an oracle on forward-strand files). Weights are LASSO betas on the catalogue's scale, so the score has no units of its own.
+- **Coverage**: variants found as an explicit call, over all catalogue rows; minimum 90% (a design choice). Missing variants are named with a reason (`ambiguous_strand`, `not_on_array`, `assumed_reference`) and widen an interval; none is imputed. A site absent from a VCF counts as missing.
+- **Percentile**: none. The catalogue's performance records (175 for the 34 scores) hold only AUROC, OR, HR, R-squared and similar, no score distribution, so the report says none is available.
+- **Kept from before**: the verified Oram/Patel abstract quotes (AUC 0.88 T1D vs T2D, AUC 0.87 MODY vs T1D, cut-offs 0.280 and 0.234) are shown as published context, not applied (a different score on a different scale); the European-only ancestry gate is unchanged.
+- **Refresh**: `uv run python skills/diabetes-reclassifier/dbr_fetch_pgs.py --work DIR --date YYYY-MM-DD` (network; uses the gwas-prs `PGSCatalogClient`), then re-run the tests.
 
 ## Output Structure
 
@@ -224,6 +225,7 @@ output_directory/
 ├── input_qc.json          # File name, SHA-256, build, strand, call statuses
 ├── tables/
 │   ├── monogenic_findings.tsv
+│   ├── pgs_candidates.tsv       # all catalogue candidates with their rule results
 │   └── partitioned_scores.tsv   # (optional) only when the partitioned score is reported
 └── reproducibility/
     ├── commands.sh         # Replays the run and verifies every checksum
@@ -242,7 +244,9 @@ With `--demo` the same tree is written once per scenario folder, plus an index `
 ## Gotchas
 
 - **Do not read the supplement's "beta x listed allele" literally for non-HLA SNPs.** A negative beta means the listed allele is protective, so the term is |beta| x (2 - copies). The literal reading is off by about 5 score units at every Table 1 centile; the scale-check test pins the reading that matches within 0.5.
-- **Do not fill in the Oram 2016 weights.** The model will want to recall the 30 weights or fall back to the GRS2. Do not: the weights are not verifiable from open-access text, so the score is WITHHELD and says why. A remembered weight is an invented one.
+- **Do not fill in the Oram 2016 weights.** The model will want to recall the 30 weights from memory. Do not: they are not verifiable from open-access text. The score comes from the PGS Catalog file instead, and a remembered weight is an invented one.
+- **Do not score a catalogue file with the gwas-prs skill.** It matches rsIDs without strand, build or VCF handling and gives a wrong number on an opposite-strand file. Use `dbr_pgs.score_from_calls`.
+- **Do not assume reference for a missing site or read a score from a different population.** An absent VCF site is missing, and the chosen score must have been developed in European samples because the gate admits only Europeans.
 - **Do not interpolate a centile.** Table 1 covers the 70th to 99.9th only; the report gives a bracket between published points, or "below the 70.2th".
 - **Do not classify a variant that has no expert-panel record.** The model will want to apply ACMG criteria; a gene-specific specification overrides them and this skill implements none. Unmatched variants are counted only.
 - **Do not read "no finding" as "negative".** A refused screen (array), a gene with no records, and a VCF with no records in the genes are NOT_ASSESSABLE or REFUSED, never clear.
